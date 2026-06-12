@@ -1,17 +1,233 @@
 ---
+/**
+ * Homepage — /
+ * Primary conversion page. Targets startup founders.
+ * H1 is board-approved and locked: "Your startup's financial partner from day one."
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import TrustBar from '../components/TrustBar.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import { getCollection } from 'astro:content';
+
+const CALENDLY_URL = 'https://calendly.com/femi-dieni/1-to-1';
+
+// Latest 3 blog posts for the homepage news preview
+const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 3);
+const dateFmt = (d: Date) =>
+  d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+// LocalBusiness + AccountingService schema
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": ["AccountingService", "LocalBusiness"],
+  "name": "Beacon & Ledger Consulting Ltd",
+  "description": "Startup business advisor and Xero partner accountant. ACCA-qualified. AAT Licensed. We help founders establish, structure, and scale, from incorporation to fundraise.",
+  "url": "https://beaconledger.com",
+  "telephone": "+44800000000", // [PLACEHOLDER: real phone]
+  "email": "hello@beaconledger.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Manchester",
+    "addressCountry": "GB"
+  },
+  "areaServed": ["London", "Manchester", "United Kingdom"],
+  "priceRange": "££",
+  "hasCredential": [
+    { "@type": "EducationalOccupationalCredential", "credentialCategory": "AAT Licensed Accountant" },
+    { "@type": "EducationalOccupationalCredential", "credentialCategory": "ACCA Qualified" }
+  ],
+  "knowsAbout": ["Startup accounting", "Xero", "VAT", "Payroll", "Annual Accounts", "Corporation Tax", "Management Accounts", "Business Advisory"]
+};
+
+// Services preview data
+const featuredServices = [
+  {
+    title: "For Startups",
+    description: "From incorporation to your first fundraise. We're the financial partner every startup founder needs. Xero setup, bookkeeping, VAT, payroll, and ongoing advisory in one package.",
+    href: "/services/for-startups",
+    featured: true,
+  },
+  {
+    title: "For Established Businesses",
+    description: "Already trading and ready to grow? We handle the financial complexity so you can focus on what you do best.",
+    href: "/services/for-established",
+    featured: true,
+  },
+];
+
+const services = [
+  { title: "Bookkeeping", description: "Xero-first bookkeeping that keeps your numbers current and accurate every month.", href: "/services/bookkeeping" },
+  { title: "VAT Returns", description: "MTD-compliant VAT registration and quarterly returns filed accurately and on time.", href: "/services/vat-returns" },
+  { title: "Payroll", description: "PAYE, payslips, RTI submissions, and pension auto-enrolment handled for you.", href: "/services/payroll" },
+  { title: "Corporation Tax", description: "Annual accounts and CT600 filing for Ltd companies. No nasty surprises.", href: "/services/corporation-tax" },
+  { title: "Management Accounts", description: "Monthly financial insights that help you make better decisions and impress investors.", href: "/services/management-accounts" },
+  { title: "Business Advisory", description: "Strategic financial guidance from an advisor who knows the startup journey.", href: "/services/business-advisory" },
+];
 
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Beacon & Ledger | Startup Accountants & Business Advisors UK"
+  description="Your startup's financial partner from day one. ACCA-qualified, Xero Partner, AAT Licensed. Based in Manchester, working UK-wide. Book a free 30-minute call."
+  structuredData={structuredData}
+>
+
+  <!-- 1. Hero — H1 locked by board -->
+  <HeroSection />
+
+  <!-- 2. Trust bar — professional body credentials above the fold -->
+  <TrustBar />
+
+  <!-- 3. Services preview -->
+  <section class="py-16 lg:py-20" style="background-color: #F4F5F7;" aria-labelledby="services-heading">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <h2
+        id="services-heading"
+        class="text-2xl lg:text-3xl font-bold mb-3"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+      >
+        What we do
+      </h2>
+      <p class="text-base mb-10 max-w-2xl" style="color: #5C6478;">
+        Whether you're pre-revenue or scaling fast, we've got the expertise and the tools to support your financial journey.
+      </p>
+
+      <!-- Client-type featured cards (NN-7) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        {featuredServices.map(s => (
+          <ServiceCard title={s.title} description={s.description} href={s.href} featured={true} />
+        ))}
+      </div>
+
+      <!-- Standard service cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {services.map(s => (
+          <ServiceCard title={s.title} description={s.description} href={s.href} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Why Beacon & Ledger -->
+  <section class="py-16 lg:py-20" style="background-color: #15213C;" aria-labelledby="why-heading">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <h2
+        id="why-heading"
+        class="text-2xl lg:text-3xl font-bold mb-10 text-white"
+        style="font-family: 'Plus Jakarta Sans', sans-serif;"
+      >
+        Why founders choose Beacon &amp; Ledger
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="border-l-4 pl-5" style="border-color: #53E9C5;">
+          <h3 class="font-semibold text-lg text-white mb-2" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+            We're in your corner
+          </h3>
+          <p class="text-sm leading-relaxed" style="color: rgba(255,255,255,0.7);">
+            Most accountants show up once a year. We work closely alongside you, throughout the year, throughout the journey. Femi picks up the phone, knows your business, and gives you advice that's actually relevant to where you are right now.
+          </p>
+        </div>
+        <div class="border-l-4 pl-5" style="border-color: #53E9C5;">
+          <h3 class="font-semibold text-lg text-white mb-2" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+            Built around you, not a package
+          </h3>
+          <p class="text-sm leading-relaxed" style="color: rgba(255,255,255,0.7);">
+            No two founders are on the same journey, so no two clients look alike. We don't fit you into a standard package. We build your engagement around your stage, your goals, and what you actually need.
+          </p>
+        </div>
+        <div class="border-l-4 pl-5" style="border-color: #53E9C5;">
+          <h3 class="font-semibold text-lg text-white mb-2" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+            We care about your growth
+          </h3>
+          <p class="text-sm leading-relaxed" style="color: rgba(255,255,255,0.7);">
+            Compliance is the floor, not the ceiling. We're here because we want to see your business grow, and we bring the financial clarity, forward-thinking advice, and genuine investment in your success to help make that happen.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4b. Lead magnet banner -->
+  <section class="py-14 bg-white" aria-labelledby="lead-magnet-heading">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="rounded-2xl p-8 lg:p-10 flex flex-col lg:flex-row items-center gap-8" style="background-color: #F4F5F7; border: 1px solid #e5e7eb;">
+        <div class="flex-1">
+          <span class="inline-block text-xs font-semibold px-3 py-1.5 rounded-full mb-4" style="background: rgba(83,233,197,0.15); color: #15213C;">
+            Free download
+          </span>
+          <h2 id="lead-magnet-heading" class="text-2xl font-bold mb-2" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">
+            The Startup Finance Checklist
+          </h2>
+          <p class="text-sm leading-relaxed max-w-xl" style="color: #5C6478;">
+            15 things to get right before you start trading. The plain-English checklist we wish every founder had on day one. Free, no strings.
+          </p>
+        </div>
+        <a
+          href="/resources/startup-finance-checklist"
+          class="shrink-0 inline-flex items-center font-semibold text-base px-7 py-3.5 rounded-lg transition-all duration-150"
+          style="background-color: #15213C; color: white;"
+        >
+          Get the free checklist →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. News preview -->
+  <section class="py-16 lg:py-20 bg-white" aria-labelledby="news-preview-heading">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <h2
+        id="news-preview-heading"
+        class="text-2xl lg:text-3xl font-bold mb-8"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+      >
+        Latest from Beacon &amp; Ledger
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {latestPosts.map(post => (
+          <a
+            href={`/blog/${post.id}`}
+            class="group flex flex-col bg-white rounded-xl p-6 border hover:shadow-md transition-shadow"
+            style="border-color: #e5e7eb;"
+          >
+            <p class="text-xs mb-3 font-semibold" style="color: #53E9C5;">{post.data.category}</p>
+            <h3 class="font-bold text-sm leading-snug mb-2 group-hover:text-teal transition-colors" style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;">{post.data.title}</h3>
+            <p class="text-xs mb-4" style="color: #5C6478;">{post.data.description}</p>
+            <p class="text-xs mt-auto" style="color: #8892a4;">{dateFmt(post.data.pubDate)}</p>
+          </a>
+        ))}
+      </div>
+      <div class="mt-8">
+        <a href="/news" class="text-sm font-semibold" style="color: #53E9C5;">See all articles →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Final CTA banner -->
+  <section class="py-16 lg:py-20" style="background-color: #53E9C5;" aria-labelledby="cta-heading">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12 text-center">
+      <h2
+        id="cta-heading"
+        class="text-2xl lg:text-3xl font-bold mb-3"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+      >
+        Ready to sort your finances?
+      </h2>
+      <p class="text-base mb-8" style="color: rgba(21,33,60,0.7);">
+        Book a free 30-minute consultation. No obligation. No jargon. Just clear advice.
+      </p>
+      <button
+        onclick={`bookCall('${CALENDLY_URL}'); return false;`}
+        class="inline-flex items-center font-semibold text-base px-8 py-3.5 rounded-lg transition-all duration-150 cursor-pointer"
+        style="background-color: #15213C; color: white;"
+        type="button"
+      >
+        Book now
+      </button>
+    </div>
+  </section>
+
+</BaseLayout>

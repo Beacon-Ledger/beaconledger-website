@@ -1,0 +1,233 @@
+---
+/**
+ * Startup advisory hub — /services/for-startups
+ * Primary ICP page. Target keyword: "accountant for startups UK".
+ * Xero Partner badge must appear prominently (NN-9).
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BookingSection from '../../components/BookingSection.astro';
+const CALENDLY_URL = 'https://calendly.com/femi-dieni/1-to-1';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Startup Accounting and Advisory, Beacon & Ledger",
+  "description": "Accounting and business advisory services for UK startups. From incorporation to fundraise: Xero setup, bookkeeping, VAT, payroll, management accounts, and ongoing strategic guidance.",
+  "provider": {
+    "@type": "AccountingService",
+    "name": "Beacon & Ledger Consulting Ltd",
+    "url": "https://beaconledger.com"
+  },
+  "areaServed": "United Kingdom",
+  "url": "https://beaconledger.com/services/for-startups"
+};
+
+// Startup services — links to individual service pages where they exist
+const startupServices = [
+  { name: "Incorporation support", desc: "Ltd company setup, Companies House filing, registered office advice." },
+  { name: "Xero setup & migration", desc: "Full Xero configuration as a certified Xero Partner: chart of accounts, bank feeds, everything." },
+  { name: "Monthly bookkeeping", desc: "Reconciliation, transaction coding, and monthly reporting. You're always current." },
+  { name: "Payroll & PAYE setup", desc: "From your first hire: PAYE registration, payslips, RTI, auto-enrolment." },
+  { name: "VAT registration & returns", desc: "MTD-compliant VAT registration and quarterly filing. Flat rate vs standard: we advise correctly." },
+  { name: "Management accounts", desc: "Monthly financial insights for decision-making, fundraising, and investor reporting." },
+  { name: "Corporation tax & annual accounts", desc: "CT600 and statutory accounts filed accurately and on time." },
+  { name: "Business advisory", desc: "Ongoing strategic guidance: salary strategy, cashflow planning, investor prep." },
+];
+
+// FAQ — FAQPage schema
+const faqs = [
+  {
+    q: "Do I need an accountant before I have any revenue?",
+    a: "Yes. Getting your structure right before trading saves significant money and complexity later. We work with pre-revenue founders on incorporation, Xero setup, and financial planning so you start on solid ground.",
+  },
+  {
+    q: "What makes Beacon & Ledger different from other accountants?",
+    a: "We position ourselves as a business advisor and financial partner, not just a compliance service. We show up before the problem, not after the deadline. Femi is ACCA-qualified with direct startup experience and a Xero Partner certification.",
+  },
+  {
+    q: "How does pricing work for startups?",
+    a: "We tailor quotes to each business. From a setup package for pre-revenue founders to full ongoing advisory as you grow. Book a free intro call and we'll give you a clear picture of what it costs.",
+  },
+  {
+    q: "Can you help us prepare for fundraising?",
+    a: "Yes. Management accounts, investor-ready reporting, and financial modelling support are part of our advisory service for growing startups.",
+  },
+];
+
+---
+
+<BaseLayout
+  title="Startup Accountant UK | Accounting & Advisory for Founders | Beacon & Ledger"
+  description="Startup accounting and business advisory from day one. Xero Partner, ACCA-qualified. Incorporation, bookkeeping, VAT, payroll, management accounts. Based in Manchester, UK-wide."
+  structuredData={structuredData}
+>
+
+  <!-- Page hero -->
+  <section class="py-16 lg:py-24" style="background-color: #15213C;">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl">
+        <!-- Xero badge — NN-9 above fold -->
+        <span
+          class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border mb-6"
+          style="border-color: rgba(83,233,197,0.5); color: #53E9C5; background: rgba(83,233,197,0.08);"
+        >
+          ✓ Xero Certified Partner
+        </span>
+
+        <h1
+          class="text-4xl lg:text-5xl font-bold text-white mb-5"
+          style="font-family: 'Plus Jakarta Sans', sans-serif;"
+        >
+          Accounting and advisory for startups
+        </h1>
+        <p class="text-lg text-white/75 leading-relaxed mb-8">
+          From incorporation to your first hires, your first VAT return to your Series A: Beacon &amp; Ledger is the financial partner for founders who need more than a bookkeeper.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <button
+            onclick={`bookCall('${CALENDLY_URL}'); return false;`}
+            class="inline-flex items-center justify-center font-semibold text-base px-7 py-3.5 rounded-lg transition-all duration-150 cursor-pointer"
+            style="background-color: #53E9C5; color: #15213C;"
+            type="button"
+          >
+            Book a free call
+          </button>
+          <a
+            href="/contact"
+            class="inline-flex items-center justify-center font-semibold text-base px-7 py-3.5 rounded-lg border-2 transition-all duration-150"
+            style="border-color: rgba(255,255,255,0.4); color: white;"
+          >
+            Get a quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What startups get -->
+  <section class="py-16 bg-white" aria-labelledby="startup-services-heading">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <h2
+        id="startup-services-heading"
+        class="text-2xl font-bold mb-8"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+      >
+        Everything a startup needs in one place
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {startupServices.map(s => (
+          <div class="flex gap-4 p-5 rounded-xl border" style="border-color: #e5e7eb;">
+            <div class="shrink-0 w-2 h-2 rounded-full mt-2" style="background-color: #53E9C5;"></div>
+            <div>
+              <h3 class="font-semibold text-sm mb-1" style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;">{s.name}</h3>
+              <p class="text-sm leading-relaxed" style="color: #5C6478;">{s.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why B&L for startups -->
+  <section class="py-16" style="background-color: #F4F5F7;" aria-labelledby="why-startups-heading">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2
+            id="why-startups-heading"
+            class="text-2xl font-bold mb-5"
+            style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+          >
+            Why startup founders choose Beacon &amp; Ledger
+          </h2>
+          <div class="space-y-4">
+            {[
+              "We're a Xero Partner. We configure, run, and explain your Xero account from day one.",
+              "ACCA-qualified with direct experience supporting early-stage businesses, not just compliance expertise.",
+              "We speak founder language. No jargon. No monthly mystery in your P&L.",
+              "We work with pre-revenue startups. You don't need to be making money to need an advisor.",
+              "Based in Manchester. Working with founders UK-wide via Xero and Zoom.",
+            ].map(point => (
+              <div class="flex gap-3">
+                <span class="shrink-0 font-bold" style="color: #53E9C5;">✓</span>
+                <p class="text-sm leading-relaxed" style="color: #5C6478;">{point}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <!-- Xero partner callout -->
+        <div class="rounded-xl p-8 text-center" style="background-color: #15213C;">
+          <!-- [PLACEHOLDER: replace with Xero Partner badge SVG] -->
+          <div class="text-4xl mb-4">🔷</div>
+          <p class="text-2xl font-bold text-white mb-2" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+            Xero Certified Partner
+          </p>
+          <p class="text-sm leading-relaxed" style="color: rgba(255,255,255,0.7);">
+            As a Xero Partner, we set up your Xero account correctly, run your bookkeeping inside it, and give you real-time financial visibility. Your investors will thank you.
+          </p>
+          {/* [PLACEHOLDER: swap placeholder icon for official Xero Partner badge SVG from Xero partner portal] */}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <BookingSection
+    heading="Talk to your startup advisor"
+    subheading="Book a free 30-minute discovery call. We'll discuss your setup and tell you exactly what you need."
+  />
+
+  <!-- FAQ -->
+  <section class="py-16 bg-white" aria-labelledby="faq-heading">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12">
+      <h2
+        id="faq-heading"
+        class="text-2xl font-bold mb-8"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+      >
+        Common questions
+      </h2>
+
+      <!-- FAQPage schema -->
+      <script type="application/ld+json" set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": faqs.map(f => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a }
+        }))
+      })} />
+
+      <div class="space-y-6">
+        {faqs.map(faq => (
+          <div class="border-b pb-6" style="border-color: #e5e7eb;">
+            <h3 class="font-semibold text-base mb-2" style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;">{faq.q}</h3>
+            <p class="text-sm leading-relaxed" style="color: #5C6478;">{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA banner -->
+  <section class="py-14" style="background-color: #53E9C5;">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12 text-center">
+      <h2 class="text-2xl font-bold mb-3" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">
+        Ready to build on solid financial ground?
+      </h2>
+      <p class="text-sm mb-6" style="color: rgba(21,33,60,0.7);">
+        Free 30-minute call. No obligation.
+      </p>
+      <button
+        onclick={`bookCall('${CALENDLY_URL}'); return false;`}
+        class="inline-flex items-center font-semibold text-base px-8 py-3.5 rounded-lg transition-all duration-150 cursor-pointer"
+        style="background-color: #15213C; color: white;"
+        type="button"
+      >
+        Book a free call
+      </button>
+    </div>
+  </section>
+
+</BaseLayout>
