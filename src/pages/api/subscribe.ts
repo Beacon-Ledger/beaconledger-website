@@ -52,6 +52,15 @@ export const POST: APIRoute = async ({ request }) => {
     );
   }
 
+  // Check API key is configured
+  if (!BREVO_API_KEY) {
+    console.error('[subscribe] Missing BREVO_API_KEY env var');
+    return new Response(
+      JSON.stringify({ ok: false, error: 'Server configuration error.' }),
+      { status: 500, headers },
+    );
+  }
+
   // Determine which Brevo list to add the contact to
   const listId = list === 'lead-magnet' ? BREVO_LEAD_MAGNET_LIST_ID : BREVO_NEWSLETTER_LIST_ID;
 
