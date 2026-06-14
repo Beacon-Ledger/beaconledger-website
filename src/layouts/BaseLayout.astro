@@ -93,6 +93,28 @@ const breadcrumbSchema =
     <Footer />
     <Analytics />
 
+    <!--
+      Chatbase AI Chat Widget
+      To activate: replace CHATBASE_BOT_ID below with the actual bot ID from https://chatbase.co
+      Once replaced, the script will load automatically. While the placeholder value
+      remains, the widget script is not loaded.
+    -->
+    <script is:inline>
+      (function() {
+        var botId = "CHATBASE_BOT_ID";
+        if (botId !== "CHATBASE_BOT_ID") {
+          window.embeddedChatbotConfig = {
+            chatbotId: botId,
+            domain: "www.chatbase.co"
+          };
+          var s = document.createElement("script");
+          s.src = "https://www.chatbase.co/embed.min.js";
+          s.defer = true;
+          document.head.appendChild(s);
+        }
+      })();
+    </script>
+
     <!-- WhatsApp floating contact button — on all pages -->
     <a
       href="https://wa.me/447983027099"

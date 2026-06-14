@@ -16,7 +16,7 @@ function isPlausibleEmail(email: string): boolean {
 interface SubscribeBody {
   email: string;
   name?: string;
-  list: 'lead-magnet' | 'newsletter';
+  list: 'lead-magnet' | 'newsletter' | 'ordinect-waitlist';
 }
 
 export const POST: APIRoute = async ({ request }) => {
@@ -45,7 +45,7 @@ export const POST: APIRoute = async ({ request }) => {
     );
   }
 
-  if (list !== 'lead-magnet' && list !== 'newsletter') {
+  if (list !== 'lead-magnet' && list !== 'newsletter' && list !== 'ordinect-waitlist') {
     return new Response(
       JSON.stringify({ ok: false, error: 'Invalid list type.' }),
       { status: 400, headers },
@@ -62,7 +62,13 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   // Determine which Brevo list to add the contact to
-  const listId = list === 'lead-magnet' ? BREVO_LEAD_MAGNET_LIST_ID : BREVO_NEWSLETTER_LIST_ID;
+  // TODO: Create a dedicated Brevo list for Ordinect waitlist signups.
+  // For now, ordinect-waitlist maps to the lead magnet list (ID 3) as a temporary measure.
+  const listId = list === 'lead-magnet'
+    ? BREVO_LEAD_MAGNET_LIST_ID
+    : list === 'ordinect-waitlist'
+      ? (BREVO_LEAD_MAGNET_LIST_ID || 3)
+      : BREVO_NEWSLETTER_LIST_ID;
 
   if (!listId) {
     console.error('[subscribe] Missing Brevo list ID for:', list);

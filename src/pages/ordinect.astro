@@ -1,0 +1,390 @@
+---
+/**
+ * Ordinect — /ordinect
+ * Landing page for B&L's practice management SaaS platform.
+ * Waitlist signup via Brevo (ordinect-waitlist list).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ordinect",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "description": "Practice management platform built by accountants, for accountants. Integrates with Xero and Sage, provides a client portal, compliance tracking, automated workflows, and real-time dashboards.",
+  "url": "https://beaconledger.com/ordinect",
+  "creator": {
+    "@type": "AccountingService",
+    "name": "Beacon & Ledger Consulting Ltd",
+    "url": "https://beaconledger.com"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "GBP",
+    "availability": "https://schema.org/PreOrder",
+    "description": "Join the waitlist for priority access and founder pricing."
+  }
+};
+
+const painPoints = [
+  {
+    icon: "🔀",
+    title: "Juggling multiple systems",
+    desc: "Your client data lives in spreadsheets, emails, Xero, and three other tools. Nothing talks to each other."
+  },
+  {
+    icon: "⏰",
+    title: "Missed deadlines",
+    desc: "Filing dates creep up. You find out a return is overdue when HMRC sends a penalty notice, not before."
+  },
+  {
+    icon: "📝",
+    title: "Manual data entry",
+    desc: "You are re-keying the same information across systems. It is slow, error-prone, and soul-destroying."
+  },
+  {
+    icon: "🔍",
+    title: "No real-time visibility",
+    desc: "You cannot answer 'how is the practice doing?' without digging through reports. Your team cannot either."
+  },
+];
+
+const features = [
+  {
+    icon: "🔗",
+    title: "Xero & Sage Integration",
+    desc: "Two-way sync with Xero and Sage. No double entry. Client financials flow straight into your practice dashboard."
+  },
+  {
+    icon: "🔒",
+    title: "Client Portal",
+    desc: "Secure document sharing and messaging. Clients upload, you review. No more chasing attachments over email."
+  },
+  {
+    icon: "✅",
+    title: "Compliance Tracker",
+    desc: "Never miss a filing deadline again. Automatic alerts for VAT, CT600, confirmation statements, and more."
+  },
+  {
+    icon: "⚡",
+    title: "Automated Workflows",
+    desc: "Recurring tasks on autopilot. Onboarding checklists, monthly bookkeeping runs, year-end procedures — templated and tracked."
+  },
+  {
+    icon: "📊",
+    title: "Real-Time Dashboards",
+    desc: "Practice performance at a glance. Revenue, utilisation, deadlines, and client health — all in one view."
+  },
+  {
+    icon: "👥",
+    title: "Team Management",
+    desc: "Assign, track, and review work across your team. See who is working on what, and where bottlenecks are forming."
+  },
+];
+---
+
+<BaseLayout
+  title="Ordinect — Practice Management for Accountants | Beacon & Ledger"
+  description="Ordinect is the all-in-one practice management platform built by accountants, for accountants. Xero & Sage integration, client portal, compliance tracking, automated workflows. Join the waitlist."
+  structuredData={structuredData}
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "Ordinect", href: "/ordinect" },
+  ]}
+>
+
+  <!-- Hero section -->
+  <section class="py-16 lg:py-24" style="background-color: #15213C;">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl">
+        <span
+          class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border mb-6"
+          style="border-color: rgba(83,233,197,0.5); color: #53E9C5; background: rgba(83,233,197,0.08);"
+        >
+          Coming Soon — Join the Waitlist
+        </span>
+
+        <h1
+          class="text-4xl lg:text-5xl font-bold text-white mb-5"
+          style="font-family: 'Plus Jakarta Sans', sans-serif;"
+        >
+          Ordinect — Practice Management Built by Accountants
+        </h1>
+        <p class="text-lg text-white/75 leading-relaxed mb-8">
+          The all-in-one platform that connects your clients, compliance, and cash flow. Built by a practising firm that uses it every day.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a
+            href="#waitlist"
+            class="inline-flex items-center justify-center font-semibold text-base px-7 py-3.5 rounded-lg transition-all duration-150"
+            style="background-color: #53E9C5; color: #15213C;"
+          >
+            Join the Waitlist
+          </a>
+          <a
+            href="#features"
+            class="inline-flex items-center justify-center font-semibold text-base px-7 py-3.5 rounded-lg border-2 transition-all duration-150"
+            style="border-color: rgba(255,255,255,0.4); color: white;"
+          >
+            Learn More
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem section -->
+  <section class="py-16 bg-white" aria-labelledby="problem-heading">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <h2
+        id="problem-heading"
+        class="text-2xl font-bold mb-3"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+      >
+        Your practice deserves better tools
+      </h2>
+      <p class="text-base mb-8" style="color: #5C6478;">
+        Most accounting practices are held together with spreadsheets, email, and willpower. Sound familiar?
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {painPoints.map(p => (
+          <div class="flex gap-4 p-5 rounded-xl border" style="border-color: #e5e7eb;">
+            <div class="shrink-0 text-2xl">{p.icon}</div>
+            <div>
+              <h3 class="font-semibold text-sm mb-1" style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;">{p.title}</h3>
+              <p class="text-sm leading-relaxed" style="color: #5C6478;">{p.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Features section -->
+  <section id="features" class="py-16" style="background-color: #F4F5F7;" aria-labelledby="features-heading">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <h2
+        id="features-heading"
+        class="text-2xl font-bold mb-3"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+      >
+        Everything your practice needs, in one place
+      </h2>
+      <p class="text-base mb-8" style="color: #5C6478;">
+        Ordinect replaces the patchwork. One platform for clients, compliance, workflow, and performance.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {features.map(f => (
+          <div class="bg-white rounded-xl p-7 border" style="border-color: #e5e7eb;">
+            <div class="text-3xl mb-4">{f.icon}</div>
+            <h3 class="font-bold text-base mb-2" style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;">{f.title}</h3>
+            <p class="text-sm leading-relaxed" style="color: #5C6478;">{f.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Built by practitioners section -->
+  <section class="py-16 bg-white" aria-labelledby="practitioners-heading">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2
+            id="practitioners-heading"
+            class="text-2xl font-bold mb-5"
+            style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+          >
+            Built by practitioners, not just developers
+          </h2>
+          <div class="space-y-4 text-sm leading-relaxed" style="color: #5C6478;">
+            <p>
+              Ordinect is built by Beacon &amp; Ledger, an AAT Licensed and ACCA Qualified accounting practice in Birmingham. We are not just building software. We use it to run our own firm.
+            </p>
+            <p>
+              Every feature in Ordinect exists because we needed it ourselves. Client onboarding that does not take three days. Compliance tracking that actually works. Dashboards that tell you the truth about your practice, not just the numbers you want to see.
+            </p>
+            <p>
+              We know what it is like to run a practice, because we do it every day. That is the difference.
+            </p>
+          </div>
+          <div class="mt-6">
+            <a
+              href="/about"
+              class="inline-flex items-center font-semibold text-sm transition-colors duration-150"
+              style="color: #53E9C5;"
+            >
+              Learn more about Beacon &amp; Ledger &rarr;
+            </a>
+          </div>
+        </div>
+        <div class="rounded-xl p-8 text-center" style="background-color: #15213C;">
+          <div class="text-4xl mb-4">🏢</div>
+          <p class="text-2xl font-bold text-white mb-2" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+            Built &amp; used in-house
+          </p>
+          <p class="text-sm leading-relaxed" style="color: rgba(255,255,255,0.7);">
+            Ordinect is not a side project. It is the platform Beacon &amp; Ledger runs on. Every improvement we ship, we test on ourselves first.
+          </p>
+          <div class="mt-4 flex justify-center gap-4">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border" style="border-color: rgba(83,233,197,0.5); color: #53E9C5;">
+              AAT Licensed
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border" style="border-color: rgba(83,233,197,0.5); color: #53E9C5;">
+              ACCA Qualified
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Waitlist CTA section -->
+  <section id="waitlist" class="py-16" style="background-color: #15213C;" aria-labelledby="waitlist-heading">
+    <div class="max-w-2xl mx-auto px-6 lg:px-12 text-center">
+      <h2
+        id="waitlist-heading"
+        class="text-2xl font-bold text-white mb-3"
+        style="font-family: 'Plus Jakarta Sans', sans-serif;"
+      >
+        Get early access
+      </h2>
+      <p class="text-base mb-8" style="color: rgba(255,255,255,0.7);">
+        Be among the first accountants to try Ordinect. Join the waitlist for priority access and founder pricing.
+      </p>
+
+      <form id="ordinect-waitlist-form" class="space-y-4 text-left">
+        <div>
+          <label for="waitlist-name" class="block text-sm font-medium text-white/80 mb-1">Name</label>
+          <input
+            type="text"
+            id="waitlist-name"
+            name="name"
+            required
+            placeholder="Your name"
+            class="w-full px-4 py-3 rounded-lg text-sm border-0 focus:ring-2 focus:ring-teal-400 outline-none"
+            style="background-color: rgba(255,255,255,0.1); color: white;"
+          />
+        </div>
+        <div>
+          <label for="waitlist-email" class="block text-sm font-medium text-white/80 mb-1">Email</label>
+          <input
+            type="email"
+            id="waitlist-email"
+            name="email"
+            required
+            placeholder="you@yourpractice.co.uk"
+            class="w-full px-4 py-3 rounded-lg text-sm border-0 focus:ring-2 focus:ring-teal-400 outline-none"
+            style="background-color: rgba(255,255,255,0.1); color: white;"
+          />
+        </div>
+        <div>
+          <label for="waitlist-practice" class="block text-sm font-medium text-white/80 mb-1">Practice name <span class="text-white/50">(optional)</span></label>
+          <input
+            type="text"
+            id="waitlist-practice"
+            name="practice"
+            placeholder="Your practice name"
+            class="w-full px-4 py-3 rounded-lg text-sm border-0 focus:ring-2 focus:ring-teal-400 outline-none"
+            style="background-color: rgba(255,255,255,0.1); color: white;"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full font-semibold text-base px-7 py-3.5 rounded-lg transition-all duration-150 cursor-pointer mt-2"
+          style="background-color: #53E9C5; color: #15213C;"
+        >
+          Join the Waitlist
+        </button>
+
+        <p id="waitlist-message" class="text-sm text-center mt-3 hidden"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Bottom CTA banner -->
+  <section class="py-14" style="background-color: #53E9C5;">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12 text-center">
+      <h2 class="text-2xl font-bold mb-3" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">
+        Ready for practice management that actually works?
+      </h2>
+      <p class="text-sm mb-6" style="color: rgba(21,33,60,0.7);">
+        Built by accountants. Used by accountants. Launching soon.
+      </p>
+      <a
+        href="#waitlist"
+        class="inline-flex items-center font-semibold text-base px-8 py-3.5 rounded-lg transition-all duration-150"
+        style="background-color: #15213C; color: white;"
+      >
+        Join the Waitlist
+      </a>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('ordinect-waitlist-form') as HTMLFormElement;
+  const msgEl = document.getElementById('waitlist-message') as HTMLElement;
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const nameInput = document.getElementById('waitlist-name') as HTMLInputElement;
+    const emailInput = document.getElementById('waitlist-email') as HTMLInputElement;
+    const practiceInput = document.getElementById('waitlist-practice') as HTMLInputElement;
+    const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim();
+    const practice = practiceInput.value.trim();
+
+    if (!email) return;
+
+    // Disable button while submitting
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+    msgEl.classList.add('hidden');
+
+    try {
+      const res = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email,
+          name: practice ? `${name} (${practice})` : name,
+          list: 'ordinect-waitlist',
+        }),
+      });
+
+      const data = await res.json();
+
+      if (data.ok) {
+        msgEl.textContent = 'You are on the list! We will be in touch soon.';
+        msgEl.style.color = '#53E9C5';
+        msgEl.classList.remove('hidden');
+        form.reset();
+      } else {
+        msgEl.textContent = data.error || 'Something went wrong. Please try again.';
+        msgEl.style.color = '#f87171';
+        msgEl.classList.remove('hidden');
+      }
+    } catch {
+      msgEl.textContent = 'Network error. Please try again.';
+      msgEl.style.color = '#f87171';
+      msgEl.classList.remove('hidden');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Join the Waitlist';
+    }
+  });
+</script>
+
+<style>
+  /* Placeholder text colour for dark inputs */
+  #ordinect-waitlist-form input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+  }
+</style>

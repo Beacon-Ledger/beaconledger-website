@@ -5,6 +5,7 @@
  */
 const navLinks = [
   { href: '/services', label: 'Services' },
+  { href: '/ordinect', label: 'Ordinect', badge: true },
   { href: '/about', label: 'About' },
   { href: '/news', label: 'News' },
   { href: '/contact', label: 'Contact' },
@@ -41,9 +42,10 @@ const currentPath = Astro.url.pathname;
               currentPath.startsWith(link.href)
                 ? 'text-teal'
                 : 'text-white/90 hover:text-white'
-            }`}
+            } ${link.badge ? 'ordinect-nav-badge' : ''}`}
           >
             {link.label}
+            {link.badge && <span class="ordinect-badge-dot"></span>}
           </a>
         ))}
       </nav>
@@ -152,6 +154,25 @@ const currentPath = Astro.url.pathname;
   /* Sticky header scroll behaviour — add shadow on scroll */
   #site-header.scrolled {
     box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+
+  /* Ordinect nav badge — subtle highlight to draw attention */
+  .ordinect-nav-badge {
+    position: relative;
+  }
+  .ordinect-badge-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #53E9C5;
+    margin-left: 4px;
+    vertical-align: super;
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
   }
 </style>
 
