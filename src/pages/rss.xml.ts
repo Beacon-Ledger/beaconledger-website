@@ -9,7 +9,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: 'Beacon & Ledger',
     description:
-      'Plain-English accounting advice, startup finance tips, and business insights from Beacon & Ledger Consulting — ACCA-qualified, AAT Licensed, Xero Partner accountants based in Manchester.',
+      'Plain-English accounting advice, startup finance tips, and business insights from Beacon & Ledger Consulting — ACCA-qualified, AAT Licensed, Xero Partner accountants based in Birmingham.',
     site: context.site!.toString(),
     items: posts.map((post) => ({
       title: post.data.title,
