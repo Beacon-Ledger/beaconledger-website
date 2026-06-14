@@ -1,0 +1,281 @@
+---
+/**
+ * Contact page — /contact
+ * NN-8: Calendly inline embed is the primary contact mechanism, not a form.
+ * NN-4: Phone number displayed prominently.
+ * Form posts to /api/contact (self-hosted, Supabase-backed).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CalendlyEmbed from '../components/CalendlyEmbed.astro';
+
+const PHONE = '07983 027099';
+const PHONE_HREF = 'tel:07983027099';
+const EMAIL = 'hello@beaconledger.com';
+const CALENDLY_URL = 'https://calendly.com/femi-dieni/1-to-1';
+
+// Show error banner if redirected back from failed submission
+const url = new URL(Astro.request.url);
+const showError = url.searchParams.get('error') === '1';
+
+const faqs = [
+  {
+    q: "Do you only work with Manchester businesses?",
+    a: "No. We work with founders and businesses across the UK. All our services are delivered remotely via Xero, Zoom, and email. Location is not a barrier."
+  },
+  {
+    q: "Do you work with very early-stage startups?",
+    a: "Yes. We're happy to work with pre-revenue startups. Getting your structure and setup right before you start trading is one of the most valuable things we do."
+  },
+  {
+    q: "What does onboarding look like?",
+    a: "After your discovery call, we send an engagement letter and get you set up on Xero. Most new clients are fully onboarded and trading with live bookkeeping within 5 business days."
+  },
+  {
+    q: "How quickly can you start?",
+    a: "We typically take on new clients within 1 to 2 weeks of the initial call, depending on availability. Book a call and we'll tell you our current start dates."
+  },
+  {
+    q: "What does it cost?",
+    a: "We tailor quotes to each business. Book a free intro call and we'll give you a clear, transparent quote with no hidden fees."
+  },
+];
+---
+
+<BaseLayout
+  title="Contact | Book a Free Call with Beacon & Ledger"
+  description="Book a free 30-minute call with Beacon & Ledger. ACCA-qualified startup accountants and Xero Partners. We'll get back to you within 1 business day."
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "Contact", href: "/contact" },
+  ]}
+>
+
+  <!-- Page header -->
+  <section class="py-16" style="background-color: #15213C;">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="max-w-2xl">
+        <h1
+          class="text-4xl font-bold text-white mb-4"
+          style="font-family: 'Plus Jakarta Sans', sans-serif;"
+        >
+          Get in touch
+        </h1>
+        <p class="text-lg text-white/70 leading-relaxed">
+          We'll get back to you within 1 business day. The easiest way to start is to book a free call below.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Primary: Calendly inline embed (NN-8) -->
+  <section class="py-16 bg-white" aria-labelledby="booking-heading">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12">
+      <h2
+        id="booking-heading"
+        class="text-2xl font-bold mb-3"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+      >
+        Book a free 30-minute call
+      </h2>
+      <p class="text-sm mb-8" style="color: #5C6478;">
+        Pick a time that works for you. Calendly will collect your name, email, and a brief description of what you'd like to discuss. No preparation needed.
+      </p>
+
+      <CalendlyEmbed url={CALENDLY_URL} />
+    </div>
+  </section>
+
+  <!-- Secondary contact options -->
+  <section class="py-16" style="background-color: #F4F5F7;" aria-labelledby="other-contact-heading">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <h2
+        id="other-contact-heading"
+        class="text-2xl font-bold mb-8"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+      >
+        Other ways to reach us
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- Phone + location -->
+        <div class="bg-white rounded-xl p-8 border" style="border-color: #e5e7eb;">
+          <h3 class="font-bold text-base mb-4" style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;">
+            Call or WhatsApp
+          </h3>
+          <!-- NN-4: Phone number prominently displayed -->
+          <a
+            href={PHONE_HREF}
+            class="text-2xl font-bold block mb-2 hover:opacity-80 transition-opacity"
+            style="color: #15213C;"
+          >
+            {PHONE}
+          </a>
+          <p class="text-sm mb-6" style="color: #5C6478;">
+            <!-- [PLACEHOLDER: confirm phone hours before launch] -->
+            Monday to Friday, 9am to 5pm
+          </p>
+          <div class="border-t pt-6" style="border-color: #e5e7eb;">
+            <h3 class="font-bold text-sm mb-2" style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;">
+              Email
+            </h3>
+            <a href={`mailto:${EMAIL}`} class="text-sm hover:opacity-80 transition-opacity" style="color: #53E9C5;">
+              {EMAIL}
+            </a>
+            <p class="text-xs mt-4" style="color: #5C6478;">
+              Based in Manchester. Working across the UK remotely.
+            </p>
+          </div>
+        </div>
+
+        <!-- Contact form — posts to /api/contact -->
+        <div class="bg-white rounded-xl p-8 border" style="border-color: #e5e7eb;">
+          <h3 class="font-bold text-base mb-4" style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;">
+            Send a message
+          </h3>
+          <p class="text-xs mb-5" style="color: #5C6478;">
+            Prefer not to book just yet? Drop us a message and we'll be in touch.
+          </p>
+
+          <!-- Error banner — shown when redirected back after a failed submission -->
+          {showError && (
+            <div
+              class="mb-4 rounded-lg px-4 py-3 text-sm border"
+              style="background-color: #fef2f2; border-color: #fecaca; color: #991b1b;"
+              role="alert"
+            >
+              Sorry, something went wrong sending your message. Please try again, or reach us directly at <a href={`mailto:${EMAIL}`} style="color: #15213C; font-weight: 600;">{EMAIL}</a> or by phone.
+            </div>
+          )}
+
+          <form
+            id="contact-form"
+            action="/api/contact"
+            method="POST"
+            class="space-y-4"
+            aria-label="Contact form"
+          >
+            <!-- Hidden: page context -->
+            <input type="hidden" name="page" value="/contact" />
+            <!-- Hidden: UTM params — populated by JS below -->
+            <input type="hidden" name="utm_source"   id="utm_source" />
+            <input type="hidden" name="utm_medium"   id="utm_medium" />
+            <input type="hidden" name="utm_campaign" id="utm_campaign" />
+            <input type="hidden" name="utm_content"  id="utm_content" />
+            <input type="hidden" name="utm_term"     id="utm_term" />
+            <!-- Honeypot — bots fill this; real users never see it -->
+            <div aria-hidden="true" style="position: absolute; left: -9999px; top: -9999px;">
+              <label for="contact-company-website">Leave this field blank</label>
+              <input id="contact-company-website" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+            </div>
+            <div>
+              <label for="contact-name" class="block text-xs font-semibold mb-1.5" style="color: #15213C;">
+                Name *
+              </label>
+              <input
+                id="contact-name"
+                type="text"
+                name="name"
+                required
+                class="w-full rounded-lg border px-4 py-2.5 text-sm focus:outline-none focus:ring-2"
+                style="border-color: #e5e7eb; color: #15213C;"
+                placeholder="Your name"
+              />
+            </div>
+            <div>
+              <label for="contact-email" class="block text-xs font-semibold mb-1.5" style="color: #15213C;">
+                Email *
+              </label>
+              <input
+                id="contact-email"
+                type="email"
+                name="email"
+                required
+                class="w-full rounded-lg border px-4 py-2.5 text-sm focus:outline-none focus:ring-2"
+                style="border-color: #e5e7eb; color: #15213C;"
+                placeholder="you@example.com"
+              />
+            </div>
+            <div>
+              <label for="contact-message" class="block text-xs font-semibold mb-1.5" style="color: #15213C;">
+                Message *
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                required
+                rows={4}
+                class="w-full rounded-lg border px-4 py-2.5 text-sm focus:outline-none focus:ring-2 resize-y"
+                style="border-color: #e5e7eb; color: #15213C;"
+                placeholder="Tell us a bit about your business and what you need..."
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              class="w-full font-semibold text-sm py-3 rounded-lg transition-all duration-150"
+              style="background-color: #15213C; color: white;"
+            >
+              Send message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-16 bg-white" aria-labelledby="contact-faq-heading">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12">
+      <h2
+        id="contact-faq-heading"
+        class="text-2xl font-bold mb-8"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+      >
+        Common questions
+      </h2>
+
+      <script type="application/ld+json" set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": faqs.map(f => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a }
+        }))
+      })} />
+
+      <div class="space-y-6">
+        {faqs.map(faq => (
+          <div class="border-b pb-6" style="border-color: #e5e7eb;">
+            <h3 class="font-semibold text-base mb-2" style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;">{faq.q}</h3>
+            <p class="text-sm leading-relaxed" style="color: #5C6478;">{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<!-- UTM capture: read URL params and populate hidden fields before form submit -->
+<script>
+  (function () {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const fields = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+      fields.forEach(function (key) {
+        const el = document.getElementById(key) as HTMLInputElement | null;
+        if (el) {
+          const val = params.get(key) || sessionStorage.getItem(key) || '';
+          if (val) el.value = val;
+        }
+      });
+      // Persist UTMs into sessionStorage so they survive Calendly redirects
+      fields.forEach(function (key) {
+        const val = params.get(key);
+        if (val) sessionStorage.setItem(key, val);
+      });
+    } catch (_) {
+      // non-critical
+    }
+  })();
+</script>

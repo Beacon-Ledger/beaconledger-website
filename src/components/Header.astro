@@ -1,0 +1,183 @@
+---
+/**
+ * Header — sticky nav with phone number, nav links, and Calendly CTA.
+ * Phone number is visible on desktop at all times (NN-4).
+ */
+const navLinks = [
+  { href: '/services', label: 'Services' },
+  { href: '/about', label: 'About' },
+  { href: '/news', label: 'News' },
+  { href: '/contact', label: 'Contact' },
+];
+
+const PHONE = '07983 027099';
+const PHONE_HREF = 'tel:07983027099';
+
+const CALENDLY_URL = 'https://calendly.com/femi-dieni/1-to-1';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header
+  id="site-header"
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-200 bg-[#15213C]"
+>
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="flex items-center justify-between h-16 lg:h-20">
+
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-2 shrink-0" aria-label="Beacon and Ledger home">
+        <span class="font-heading font-bold text-xl text-white">
+          Beacon <span class="text-teal">& Ledger</span>
+        </span>
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="hidden lg:flex items-center gap-8" aria-label="Main navigation">
+        {navLinks.map(link => (
+          <a
+            href={link.href}
+            class={`text-sm font-medium transition-colors duration-150 ${
+              currentPath.startsWith(link.href)
+                ? 'text-teal'
+                : 'text-white/90 hover:text-white'
+            }`}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+
+      <!-- Desktop right: phone + CTA -->
+      <div class="hidden lg:flex items-center gap-6">
+        <!-- Phone number — NN-4 -->
+        <a
+          href={PHONE_HREF}
+          class="text-sm font-medium text-white/80 hover:text-white transition-colors duration-150"
+          aria-label={`Call us: ${PHONE}`}
+        >
+          📞 {PHONE}
+        </a>
+
+        <!-- Calendly popup CTA -->
+        <button
+          onclick={`bookCall('${CALENDLY_URL}'); return false;`}
+          class="bg-teal text-navy text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-teal-dark transition-colors duration-150"
+          type="button"
+        >
+          Book a free call
+        </button>
+      </div>
+
+      <!-- Mobile: phone number + hamburger -->
+      <div class="flex lg:hidden items-center gap-4">
+        <a
+          href={PHONE_HREF}
+          class="text-xs font-medium text-white/80 hover:text-white"
+          aria-label={`Call us: ${PHONE}`}
+        >
+          {PHONE}
+        </a>
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          class="text-white p-2"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg id="hamburger-icon" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/>
+          </svg>
+          <svg id="close-icon" class="hidden" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu overlay -->
+  <div
+    id="mobile-menu"
+    class="hidden lg:hidden bg-navy border-t border-white/10"
+    role="dialog"
+    aria-label="Mobile navigation"
+  >
+    <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-6">
+
+      <!-- Phone -->
+      <a href={PHONE_HREF} class="text-white font-semibold text-lg">
+        📞 {PHONE}
+      </a>
+
+      <!-- Nav links -->
+      <nav class="flex flex-col gap-4" aria-label="Mobile navigation">
+        {navLinks.map(link => (
+          <a
+            href={link.href}
+            class="text-white/90 hover:text-teal font-medium text-base transition-colors"
+          >
+            {link.label}
+          </a>
+        ))}
+
+        <!-- Services sub-links -->
+        <div class="pl-4 flex flex-col gap-3 border-l border-teal/30">
+          <a href="/services/for-startups" class="text-white/70 hover:text-teal text-sm transition-colors">
+            → For Startups
+          </a>
+          <a href="/services/for-established" class="text-white/70 hover:text-teal text-sm transition-colors">
+            → For Established Businesses
+          </a>
+        </div>
+      </nav>
+
+      <!-- Mobile CTA -->
+      <button
+        onclick={`bookCall('${CALENDLY_URL}'); return false;`}
+        class="w-full bg-teal text-navy font-semibold py-3 rounded-lg hover:bg-teal-dark transition-colors"
+        type="button"
+      >
+        Book a free call
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Spacer to prevent content hiding behind fixed header -->
+<div class="h-16 lg:h-20"></div>
+
+<style>
+  /* Sticky header scroll behaviour — add shadow on scroll */
+  #site-header.scrolled {
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+</style>
+
+<script>
+  // Make header opaque on scroll
+  const header = document.getElementById('site-header');
+  function updateHeader() {
+    if (window.scrollY > 20) {
+      header?.classList.add('scrolled');
+    } else {
+      header?.classList.remove('scrolled');
+    }
+  }
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  updateHeader();
+
+  // Mobile menu toggle
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const hamburger = document.getElementById('hamburger-icon');
+  const closeIcon = document.getElementById('close-icon');
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = menu?.classList.toggle('hidden') === false;
+    hamburger?.classList.toggle('hidden', isOpen);
+    closeIcon?.classList.toggle('hidden', !isOpen);
+    toggle.setAttribute('aria-expanded', String(isOpen));
+  });
+</script>

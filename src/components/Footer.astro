@@ -1,0 +1,142 @@
+---
+/**
+ * Footer — 4-column on desktop, stacked on mobile.
+ * Contains credentials, links, contact info.
+ */
+
+const PHONE = '07983 027099';
+const EMAIL = 'hello@beaconledger.com';
+
+// [PLACEHOLDER: replace with the real MailerLite newsletter embedded-form action URL
+//  (or wire via the MailerLite MCP connector). Create a "Newsletter" group + form.]
+const NEWSLETTER_FORM_ACTION = 'https://assets.mailerlite.com/jsonp/1512413/forms/189995689940354459/subscribe';
+---
+
+<footer class="bg-navy text-white" style="background-color: #15213C;">
+  <!-- Newsletter signup -->
+  <div class="border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 py-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+      <div>
+        <h3 class="font-heading font-bold text-lg mb-1">Get startup finance tips</h3>
+        <p class="text-white/60 text-sm">No spam, just clarity. Occasional plain-English updates for founders.</p>
+      </div>
+      <form
+        action={NEWSLETTER_FORM_ACTION}
+        method="POST"
+        target="_blank"
+        class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto"
+        data-newsletter
+        aria-label="Newsletter signup"
+      >
+        <!-- Honeypot -->
+        <div aria-hidden="true" style="position: absolute; left: -9999px;">
+          <label for="nl-website">Leave blank</label>
+          <input id="nl-website" type="text" name="_honeypot" tabindex="-1" autocomplete="off" />
+        </div>
+        <label for="nl-email" class="sr-only">Email address</label>
+        <input
+          id="nl-email"
+          type="email"
+          name="fields[email]"
+          required
+          placeholder="you@example.com"
+          class="rounded-lg px-4 py-2.5 text-sm text-navy bg-white w-full sm:w-72 focus:outline-none focus:ring-2"
+          style="color: #15213C;"
+        />
+        <button
+          type="submit"
+          class="bg-teal text-navy text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-teal-dark transition-colors whitespace-nowrap"
+          style="background-color: #53E9C5; color: #15213C;"
+        >
+          Subscribe
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+
+      <!-- Column 1: Brand -->
+      <div class="lg:col-span-1">
+        <div class="font-heading font-bold text-xl mb-3">
+          Beacon <span style="color: #53E9C5;">&amp; Ledger</span>
+        </div>
+        <p class="text-white/70 text-sm leading-relaxed mb-4">
+          Startup business advisor and Xero partner accountant. Your financial partner from day one.
+        </p>
+        <p class="text-white/50 text-xs leading-relaxed">
+          Beacon &amp; Ledger Consulting Ltd<br />
+          Registered in England &amp; Wales<br />
+          Company No. 16537737
+        </p>
+      </div>
+
+      <!-- Column 2: Services -->
+      <div>
+        <h3 class="font-semibold text-sm uppercase tracking-wider text-white/50 mb-4">Services</h3>
+        <ul class="space-y-2.5 text-sm text-white/70">
+          <li><a href="/services/for-startups" class="hover:text-teal transition-colors">For Startups</a></li>
+          <li><a href="/services/for-established" class="hover:text-teal transition-colors">For Established Businesses</a></li>
+          <li><a href="/services" class="hover:text-teal transition-colors">All Services</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Company -->
+      <div>
+        <h3 class="font-semibold text-sm uppercase tracking-wider text-white/50 mb-4">Company</h3>
+        <ul class="space-y-2.5 text-sm text-white/70">
+          <li><a href="/about" class="hover:text-teal transition-colors">About Us</a></li>
+          <li><a href="/case-studies" class="hover:text-teal transition-colors">Case Studies</a></li>
+          <li><a href="/news" class="hover:text-teal transition-colors">News &amp; Insights</a></li>
+          <li><a href="/contact" class="hover:text-teal transition-colors">Contact</a></li>
+        </ul>
+        <h3 class="font-semibold text-sm uppercase tracking-wider text-white/50 mb-4 mt-6">Legal</h3>
+        <ul class="space-y-2.5 text-sm text-white/70">
+          <li><a href="/privacy-policy" class="hover:text-teal transition-colors">Privacy Policy</a></li>
+          <li><a href="/terms" class="hover:text-teal transition-colors">Terms of Engagement</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Contact -->
+      <div>
+        <h3 class="font-semibold text-sm uppercase tracking-wider text-white/50 mb-4">Get in Touch</h3>
+        <ul class="space-y-3 text-sm text-white/70">
+          <li>
+            <a href={`tel:${PHONE.replace(/\s/g, '')}`} class="hover:text-teal transition-colors">
+              📞 {PHONE}
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${EMAIL}`} class="hover:text-teal transition-colors">
+              ✉ {EMAIL}
+            </a>
+          </li>
+          <li class="text-white/50 text-xs">
+            Based in Manchester. Working UK-wide.
+          </li>
+        </ul>
+
+        <!-- Trust badges -->
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="text-xs border border-white/20 rounded px-2 py-1 text-white/60">AAT Licensed</span>
+          <span class="text-xs border border-white/20 rounded px-2 py-1 text-white/60">ACCA Qualified</span>
+          <span class="text-xs border border-white/20 rounded px-2 py-1" style="color: #53E9C5; border-color: rgba(83,233,197,0.4);">Xero Partner</span>
+          <span class="text-xs border border-white/20 rounded px-2 py-1 text-white/60">ICO Registered</span>
+          <span class="text-xs border border-white/20 rounded px-2 py-1 text-white/60">ACSP Authorised</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 py-5 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-white/40">
+      <p>© {new Date().getFullYear()} Beacon &amp; Ledger Consulting Ltd. All rights reserved.</p>
+      <p>
+        Beacon &amp; Ledger is an AAT Licensed accounting practice and ACCA registered firm.
+        Registered with the <a href="https://ico.org.uk/" target="_blank" rel="noopener noreferrer" class="hover:text-white/60 underline">ICO</a>: ZC007396
+      </p>
+    </div>
+  </div>
+</footer>

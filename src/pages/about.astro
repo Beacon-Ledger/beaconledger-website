@@ -1,0 +1,243 @@
+---
+/**
+ * About page — /about
+ * E-E-A-T building: Femi's story, credentials, team, approach.
+ * Named team members required (NN-6 ethos). Real photos required before launch.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TeamMemberCard from '../components/TeamMemberCard.astro';
+
+const CALENDLY_URL = 'https://calendly.com/femi-dieni/1-to-1';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Femi Dieni",
+  "jobTitle": "Founder and Director, Beacon & Ledger Consulting Ltd",
+  "description": "ACCA-qualified accountant and startup business advisor. Xero Partner. Founded Beacon & Ledger to give startup founders a genuine financial partner, not just a compliance service.",
+  "url": "https://beaconledger.com/about",
+  "worksFor": {
+    "@type": "AccountingService",
+    "name": "Beacon & Ledger Consulting Ltd",
+    "url": "https://beaconledger.com"
+  },
+  "hasCredential": [
+    { "@type": "EducationalOccupationalCredential", "credentialCategory": "ACCA Qualified" },
+    { "@type": "EducationalOccupationalCredential", "credentialCategory": "AAT Licensed" }
+  ]
+};
+
+const credentials = [
+  {
+    name: "AAT Licensed",
+    full: "Association of Accounting Technicians",
+    explanation: "AAT licensed status means Beacon & Ledger is authorised to provide accountancy services. It's the accounting equivalent of a medical registration: we're regulated, insured, and accountable."
+  },
+  {
+    name: "ACCA Qualified",
+    full: "Association of Chartered Certified Accountants",
+    explanation: "Femi is ACCA-qualified, the globally recognised gold standard for professional accountants. This means rigorous technical training, ongoing CPD, and adherence to a strict professional code of conduct."
+  },
+  {
+    name: "Xero Partner",
+    full: "Certified Xero Partner & Advisor",
+    explanation: "As a certified Xero Partner, we're authorised to set up, configure, and run Xero for our clients. This means your books are set up correctly from the start, not retrofitted later."
+  },
+  {
+    name: "ICO Registered",
+    full: "Information Commissioner's Office",
+    explanation: "We're registered with the ICO under the Data Protection Act 2018 (Registration: ZC007396). Your financial data is handled with the highest standards of security and confidentiality."
+  },
+  {
+    name: "ACSP Authorised",
+    full: "Authorised Corporate Service Provider",
+    explanation: "ACSP authorisation means we can legally provide company formation and registered office services to our clients."
+  },
+];
+
+const principles = [
+  {
+    title: "Clarity, always",
+    desc: "We explain your numbers in plain English. No jargon. No confusion. You should always understand where your business stands financially. That's on us."
+  },
+  {
+    title: "Partnership, not transactions",
+    desc: "We're not a service you use once a year. We're a partner who shows up before the problems, not after the deadlines. Monthly visibility. Proactive advice. A real relationship."
+  },
+  {
+    title: "Technology-first",
+    desc: "Xero isn't just software we use. It's the backbone of our service. Real-time data. Cloud access. No lost receipts. The future of accounting is already here and we've built our practice around it."
+  },
+];
+---
+
+<BaseLayout
+  title="About Beacon & Ledger | ACCA-Qualified Startup Accountants UK"
+  description="Meet Femi Dieni and the Beacon & Ledger team. ACCA-qualified, AAT Licensed, Xero Partner. We founded B&L to give startup founders the financial partner they actually need."
+  structuredData={structuredData}
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "About", href: "/about" },
+  ]}
+>
+
+  <!-- Page header -->
+  <section class="py-16 lg:py-20" style="background-color: #15213C;">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl">
+        <h1
+          class="text-4xl lg:text-5xl font-bold text-white mb-5"
+          style="font-family: 'Plus Jakarta Sans', sans-serif;"
+        >
+          About Beacon &amp; Ledger
+        </h1>
+        <p class="text-lg text-white/70 leading-relaxed">
+          We founded Beacon &amp; Ledger because most accountants are compliance processors, and founders deserve more. We're a genuine financial partner, here before the problems, not after the deadlines.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Femi's story -->
+  <section class="py-16 bg-white" aria-labelledby="femi-story-heading">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+
+        <!-- Femi's headshot -->
+        <img
+          src="/images/femi-dieni.jpg"
+          alt="Femi Dieni, Founder of Beacon &amp; Ledger"
+          width="600"
+          height="480"
+          class="w-full h-80 lg:h-96 rounded-xl object-cover object-[center_20%]"
+        />
+
+        <!-- Story -->
+        <div>
+          <h2
+            id="femi-story-heading"
+            class="text-2xl font-bold mb-5"
+            style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+          >
+            Femi Dieni
+            <span class="block text-base font-semibold mt-1" style="color: #53E9C5;">
+              Founder &amp; Director, AAT Licensed | ACCA Qualified
+            </span>
+          </h2>
+
+          <div class="space-y-4 text-base leading-relaxed" style="color: #5C6478;">
+            <p>
+              There's a specific kind of loneliness that hits founders when they look at their numbers and don't know what they're looking at. The business is moving fast, the decisions are real. The person who should be helping them make sense of it all is nowhere to be found. Or they show up once a year, hand over a tax bill, and disappear again.
+            </p>
+            <p>
+              That's what I built Beacon &amp; Ledger to fix. Not just to handle the compliance, but to work closely, genuinely closely, with every founder we take on. I'm in your corner. I pick up the phone. I understand your business well enough to give you advice that actually fits where you are right now.
+            </p>
+            <p>
+              No two clients look alike, because no two founders are on the same journey. Some are pre-revenue, figuring out the right structure before they launch. Some are scaling fast and need real-time visibility to make bold decisions. Some are preparing for their first fundraise. Every engagement we take on is built around you, not a package you're squeezed into.
+            </p>
+            <p>
+              I'm ACCA-qualified, AAT Licensed, and a certified Xero Partner. I'm based in Manchester and work with founders across the UK. But credentials aren't the point. The point is that when you work with Beacon &amp; Ledger, you get a genuine business partner: someone who cares about your growth, not just your accounts.
+            </p>
+            <p class="font-medium" style="color: #15213C;">
+              Femi Dieni<br />
+              <span class="text-sm font-normal" style="color: #5C6478;">I built B&amp;L because I believe every founder deserves an advisor who is genuinely invested in their success, not just their compliance. That closeness is what makes the difference, and it's what drives everything we do.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="py-16" style="background-color: #F4F5F7;" aria-labelledby="team-heading">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <h2
+        id="team-heading"
+        class="text-2xl font-bold mb-2"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+      >
+        The team
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <TeamMemberCard
+          name="Femi Dieni"
+          role="Founder & Director"
+          credentials="ACCA Qualified | AAT Licensed | Xero Partner"
+          bio="Femi founded Beacon & Ledger to give startup founders the financial partnership they need. ACCA-qualified with direct experience supporting early-stage businesses from incorporation through to fundraising."
+          photo="/images/femi-dieni.jpg"
+        />
+        <!-- [PLACEHOLDER: Add additional team member cards here as the team grows. Each must include real name, role, bio, and headshot.] -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Credentials & registrations -->
+  <section class="py-16 bg-white" aria-labelledby="credentials-heading">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <h2
+        id="credentials-heading"
+        class="text-2xl font-bold mb-8"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+      >
+        Qualifications and registrations
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {credentials.map(cred => (
+          <div class="rounded-xl p-6 border" style="border-color: #e5e7eb;">
+            <div class="flex items-start gap-3 mb-3">
+              <span class="text-xl font-bold" style="color: #53E9C5;">✓</span>
+              <div>
+                <h3 class="font-bold text-sm" style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;">{cred.name}</h3>
+                <p class="text-xs mt-0.5" style="color: #5C6478;">{cred.full}</p>
+              </div>
+            </div>
+            <p class="text-sm leading-relaxed" style="color: #5C6478;">{cred.explanation}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Our approach -->
+  <section class="py-16" style="background-color: #F4F5F7;" aria-labelledby="approach-heading">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <h2
+        id="approach-heading"
+        class="text-2xl font-bold mb-8"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+      >
+        How we work with clients
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {principles.map(p => (
+          <div class="bg-white rounded-xl p-7 border" style="border-color: #e5e7eb;">
+            <div class="w-10 h-1 rounded-full mb-5" style="background-color: #53E9C5;"></div>
+            <h3 class="font-bold text-base mb-3" style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;">{p.title}</h3>
+            <p class="text-sm leading-relaxed" style="color: #5C6478;">{p.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA banner -->
+  <section class="py-16" style="background-color: #53E9C5;">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12 text-center">
+      <h2 class="text-2xl font-bold mb-3" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">
+        Want to work with us?
+      </h2>
+      <p class="text-base mb-6" style="color: rgba(21,33,60,0.7);">
+        Let's have a conversation. Book a free 30-minute call. No obligation, no jargon.
+      </p>
+      <button
+        onclick={`bookCall('${CALENDLY_URL}'); return false;`}
+        class="inline-flex items-center font-semibold text-base px-8 py-3.5 rounded-lg transition-all duration-150 cursor-pointer"
+        style="background-color: #15213C; color: white;"
+        type="button"
+      >
+        Book a free call
+      </button>
+    </div>
+  </section>
+
+</BaseLayout>

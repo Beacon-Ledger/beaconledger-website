@@ -1,0 +1,200 @@
+---
+/**
+ * Privacy Policy — /privacy-policy
+ * GDPR-compliant privacy notice for a UK accounting firm.
+ * Indexable (noindex: false) — privacy pages are a trust signal.
+ * ICO Registration: ZC007396
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const EMAIL = 'hello@beaconledger.com';
+const LAST_UPDATED = '8 June 2026'; // [PLACEHOLDER: update when policy is reviewed]
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://beaconledger.com" },
+    { "@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": "https://beaconledger.com/privacy-policy" },
+  ]
+};
+
+// Third-party data processors — keep in sync with the tools actually in use
+const processors = [
+  { name: "Calendly", purpose: "Scheduling discovery calls. Collects your name, email, and any details you provide when booking.", link: "https://calendly.com/privacy" },
+  { name: "Formspree", purpose: "Processing contact form submissions and routing them to our inbox.", link: "https://formspree.io/legal/privacy-policy/" },
+  { name: "MailerLite", purpose: "Sending our email newsletter and delivering downloadable resources, where you have opted in.", link: "https://www.mailerlite.com/legal/privacy-policy" },
+  { name: "Xero", purpose: "Accounting software used to deliver our services to clients (applies once you are a client, under a separate engagement).", link: "https://www.xero.com/uk/about/legal/privacy/" },
+  { name: "Google Analytics 4", purpose: "Anonymous, cookieless website analytics. Measures page views and traffic sources. IP addresses are anonymised and no cross-site identifiers are stored.", link: "https://policies.google.com/privacy" },
+  { name: "Vercel", purpose: "Website hosting and content delivery. Processes server logs (including IP address) to serve the site securely.", link: "https://vercel.com/legal/privacy-policy" },
+];
+---
+
+<BaseLayout
+  title="Privacy Policy | Beacon & Ledger"
+  description="How Beacon & Ledger Consulting Ltd collects, uses, and protects your personal data. GDPR-compliant privacy notice for our UK accounting practice."
+  structuredData={structuredData}
+>
+
+  <!-- Page header -->
+  <section class="py-16" style="background-color: #15213C;">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl">
+        <h1
+          class="text-4xl font-bold text-white mb-4"
+          style="font-family: 'Plus Jakarta Sans', sans-serif;"
+        >
+          Privacy Policy
+        </h1>
+        <p class="text-lg text-white/70 leading-relaxed">
+          How we collect, use, and protect your personal data, in plain English.
+        </p>
+        <p class="text-sm text-white/50 mt-4">Last updated: {LAST_UPDATED}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <section class="py-16 bg-white">
+    <div class="max-w-3xl mx-auto px-6 lg:px-12 prose-bl">
+
+      <p class="lead">
+        Beacon &amp; Ledger Consulting Ltd ("we", "us", "our") is committed to protecting your privacy.
+        This notice explains what personal data we collect, why we collect it, how we store it, and the rights
+        you have over it. It applies to visitors to this website and to people who get in touch with us.
+      </p>
+
+      <h2>Who we are</h2>
+      <p>
+        Beacon &amp; Ledger Consulting Ltd is a company registered in England &amp; Wales (Company No. 16537737),
+        based in Manchester and working with clients UK-wide. We are the "data controller" for the personal
+        data described in this notice.
+      </p>
+      <p>
+        We are registered with the Information Commissioner's Office (ICO), registration number
+        <strong><a href="https://ico.org.uk/" target="_blank" rel="noopener noreferrer">ZC007396</a></strong>.
+      </p>
+
+      <h2>What data we collect</h2>
+      <ul>
+        <li><strong>Contact details:</strong> your name, email address, phone number, and business name, when you book a call, complete our contact form, or email us.</li>
+        <li><strong>Message content:</strong> anything you choose to tell us about your business and your needs.</li>
+        <li><strong>Marketing preferences:</strong> your email address and consent status if you subscribe to our newsletter or download a resource.</li>
+        <li><strong>Website usage data:</strong> anonymous, aggregated analytics such as pages viewed and approximate traffic source (see "Cookies and analytics" below).</li>
+        <li><strong>Server logs:</strong> our hosting provider processes technical data, including IP address, to serve the site securely and prevent abuse.</li>
+      </ul>
+
+      <h2>Why we collect it and our legal basis</h2>
+      <ul>
+        <li><strong>To respond to enquiries and arrange calls:</strong> on the basis of taking steps at your request prior to entering a contract, and our legitimate interest in responding to you.</li>
+        <li><strong>To provide our services:</strong> where you become a client, on the basis of our contract with you (governed by a separate engagement letter).</li>
+        <li><strong>To send marketing emails:</strong> only where you have given consent, which you can withdraw at any time.</li>
+        <li><strong>To improve our website:</strong> on the basis of our legitimate interest in understanding how the site is used. Our analytics are anonymous and cookieless.</li>
+        <li><strong>To meet legal and regulatory obligations:</strong> including anti-money-laundering and tax record-keeping requirements that apply to accountants.</li>
+      </ul>
+
+      <h2>Cookies and analytics</h2>
+      <p>
+        This website runs Google Analytics 4 in <strong>cookieless mode</strong>. We do not set advertising
+        or tracking cookies, and we do not require a cookie consent banner because no personal identifiers are
+        stored on your device for analytics. IP addresses are anonymised. Essential cookies may be set by
+        embedded third-party tools (for example, the Calendly booking widget) only when you interact with them.
+      </p>
+
+      <h2>How we store and protect your data</h2>
+      <p>
+        Your data is stored securely with reputable service providers (listed below) who maintain appropriate
+        technical and organisational security measures. We restrict access to personal data to those who need it
+        to do their job, and we keep it only for as long as necessary to fulfil the purposes set out above or to
+        meet our legal obligations (for accounting records, this is typically a minimum of six years).
+      </p>
+
+      <h2>Third-party processors</h2>
+      <p>We use the following trusted providers to operate our website and deliver our services:</p>
+      <ul>
+        {processors.map(p => (
+          <li>
+            <strong>{p.name}:</strong> {p.purpose}{" "}
+            <a href={p.link} target="_blank" rel="noopener noreferrer">Privacy policy ↗</a>
+          </li>
+        ))}
+      </ul>
+      <p>
+        Some providers may process data outside the UK. Where they do, appropriate safeguards (such as the
+        UK International Data Transfer Agreement or equivalent) are in place.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>Under UK GDPR you have the right to:</p>
+      <ul>
+        <li>Access the personal data we hold about you;</li>
+        <li>Ask us to correct inaccurate or incomplete data;</li>
+        <li>Ask us to erase your data, where there is no overriding legal reason to keep it;</li>
+        <li>Restrict or object to our processing of your data;</li>
+        <li>Request your data in a portable format;</li>
+        <li>Withdraw consent at any time, where processing is based on consent.</li>
+      </ul>
+      <p>
+        To exercise any of these rights, email us at
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. We will respond within one month.
+      </p>
+
+      <h2>Complaints</h2>
+      <p>
+        If you have a concern about how we handle your data, please contact us first and we will do our best to
+        resolve it. You also have the right to complain to the Information Commissioner's Office (ICO) at
+        <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener noreferrer">ico.org.uk</a>.
+      </p>
+
+      <h2>Changes to this policy</h2>
+      <p>
+        We may update this notice from time to time. The "last updated" date at the top of the page shows when it
+        was last revised.
+      </p>
+
+      <h2>Contact us</h2>
+      <p>
+        Beacon &amp; Ledger Consulting Ltd<br />
+        Email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a><br />
+        Company No. 16537737, registered in England &amp; Wales.
+      </p>
+
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style is:global>
+  /* Lightweight prose styling for long-form legal pages */
+  .prose-bl {
+    color: #5C6478;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+  .prose-bl .lead {
+    font-size: 1.05rem;
+    color: #15213C;
+    margin-bottom: 2rem;
+  }
+  .prose-bl h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #15213C;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .prose-bl p { margin-bottom: 1rem; }
+  .prose-bl ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .prose-bl li { margin-bottom: 0.5rem; }
+  .prose-bl a {
+    color: #53E9C5;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .prose-bl strong { color: #15213C; }
+</style>
