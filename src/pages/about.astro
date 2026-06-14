@@ -1,11 +1,10 @@
 ---
 /**
  * About page — /about
- * E-E-A-T building: Femi's story, credentials, team, approach.
+ * E-E-A-T building: Femi's story, credentials, approach.
  * Named team members required (NN-6 ethos). Real photos required before launch.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import TeamMemberCard from '../components/TeamMemberCard.astro';
 
 const CALENDLY_URL = 'https://calendly.com/femi-dieni/1-to-1';
 
@@ -144,29 +143,6 @@ const principles = [
             </p>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Team -->
-  <section class="py-16" style="background-color: #F4F5F7;" aria-labelledby="team-heading">
-    <div class="max-w-7xl mx-auto px-6 lg:px-12">
-      <h2
-        id="team-heading"
-        class="text-2xl font-bold mb-2"
-        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
-      >
-        The team
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <TeamMemberCard
-          name="Femi Dieni"
-          role="Founder & Director"
-          credentials="ACCA Qualified | AAT Licensed | Xero Partner"
-          bio="Femi founded Beacon & Ledger to give startup founders the financial partnership they need. ACCA-qualified with direct experience supporting early-stage businesses from incorporation through to fundraising."
-          photo="/images/femi-dieni.jpg"
-        />
-        <!-- [PLACEHOLDER: Add additional team member cards here as the team grows. Each must include real name, role, bio, and headshot.] -->
       </div>
     </div>
   </section>
