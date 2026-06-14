@@ -1,0 +1,197 @@
+---
+/**
+ * Individual blog post — /blog/<slug>
+ * Renders a post from the `blog` content collection with Article schema,
+ * internal links to service pages, and a book-a-call CTA.
+ */
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map(post => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { data } = post;
+
+const CALENDLY_URL = 'https://calendly.com/femi-dieni/1-to-1';
+const SITE = 'https://beaconledger.com';
+const url = `${SITE}/blog/${post.id}`;
+
+const dateFmt = (d: Date) =>
+  d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": data.title,
+      "description": data.description,
+      "datePublished": data.pubDate.toISOString(),
+      "dateModified": (data.updatedDate ?? data.pubDate).toISOString(),
+      "author": {
+        "@type": "Person",
+        "name": data.author,
+        "url": `${SITE}/about`
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Beacon & Ledger Consulting Ltd",
+        "url": SITE
+      },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": url },
+      "url": url
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE },
+        { "@type": "ListItem", "position": 2, "name": "News & Insights", "item": `${SITE}/news` },
+        { "@type": "ListItem", "position": 3, "name": data.title, "item": url },
+      ]
+    }
+  ]
+};
+---
+
+<BaseLayout
+  title={`${data.title} | Beacon & Ledger`}
+  description={data.description}
+  ogType="article"
+  structuredData={structuredData}
+>
+
+  <!-- Header -->
+  <section class="py-16" style="background-color: #15213C;">
+    <div class="max-w-3xl mx-auto px-6 lg:px-12">
+      <nav aria-label="Breadcrumb" class="mb-6">
+        <ol class="flex flex-wrap items-center gap-2 text-xs text-white/50">
+          <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/news" class="hover:text-white transition-colors">News</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="text-white/80" aria-current="page">{data.category}</li>
+        </ol>
+      </nav>
+
+      <span
+        class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full mb-5"
+        style="background: rgba(83,233,197,0.15); color: #53E9C5;"
+      >
+        {data.category}
+      </span>
+      <h1
+        class="text-3xl lg:text-4xl font-bold text-white mb-5 leading-tight"
+        style="font-family: 'Plus Jakarta Sans', sans-serif;"
+      >
+        {data.title}
+      </h1>
+      <div class="flex items-center gap-3 text-sm text-white/60">
+        <span>By <a href="/about" class="hover:text-white transition-colors" style="color: #53E9C5;">{data.author}</a></span>
+        <span aria-hidden="true">·</span>
+        <time datetime={data.pubDate.toISOString()}>{dateFmt(data.pubDate)}</time>
+      </div>
+    </div>
+  </section>
+
+  <!-- Body -->
+  <article class="py-16 bg-white">
+    <div class="max-w-3xl mx-auto px-6 lg:px-12 prose-bl">
+      <p class="lead">{data.description}</p>
+      <Content />
+
+      <!-- Lead magnet callout -->
+      <aside class="mt-12 rounded-2xl p-6 lg:p-8 not-prose" style="background-color: #F4F5F7; border: 1px solid #e5e7eb;">
+        <p class="text-xs font-semibold mb-2" style="color: #1a9d82;">FREE DOWNLOAD</p>
+        <h2 class="text-lg font-bold mb-2" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C; margin-top: 0;">
+          The Startup Finance Checklist
+        </h2>
+        <p class="text-sm leading-relaxed mb-4" style="color: #5C6478;">
+          15 things every UK founder should get right before they start trading. Plain English, no jargon.
+        </p>
+        <a
+          href="/resources/startup-finance-checklist"
+          class="inline-flex items-center font-semibold text-sm px-5 py-2.5 rounded-lg transition-all duration-150"
+          style="background-color: #15213C; color: white; text-decoration: none;"
+        >
+          Get the free checklist →
+        </a>
+      </aside>
+    </div>
+  </article>
+
+  <!-- Related services -->
+  {data.relatedServices.length > 0 && (
+    <section class="py-12" style="background-color: #F4F5F7;" aria-labelledby="post-related-heading">
+      <div class="max-w-3xl mx-auto px-6 lg:px-12">
+        <h2 id="post-related-heading" class="text-lg font-bold mb-5" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">
+          How we can help
+        </h2>
+        <div class="flex flex-wrap gap-3">
+          {data.relatedServices.map(r => (
+            <a
+              href={r.href}
+              class="inline-flex items-center text-sm font-semibold px-4 py-2 rounded-lg border bg-white transition-colors hover:border-teal/40"
+              style="border-color: #e5e7eb; color: #15213C;"
+            >
+              {r.label} →
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- CTA -->
+  <section class="py-14" style="background-color: #53E9C5;">
+    <div class="max-w-3xl mx-auto px-6 lg:px-12 text-center">
+      <h2 class="text-2xl font-bold mb-3" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">
+        Got a question about your business finances?
+      </h2>
+      <p class="text-sm mb-6" style="color: rgba(21,33,60,0.7);">
+        Book a free 30-minute call and get a clear, plain-English answer.
+      </p>
+      <button
+        onclick={`bookCall('${CALENDLY_URL}'); return false;`}
+        class="inline-flex items-center font-semibold text-base px-8 py-3.5 rounded-lg transition-all duration-150 cursor-pointer"
+        style="background-color: #15213C; color: white;"
+        type="button"
+      >
+        Book a free call
+      </button>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style is:global>
+  /* Article prose styling — reuses the .prose-bl pattern from legal pages, with headings for markdown */
+  .prose-bl { color: #5C6478; font-size: 1rem; line-height: 1.75; }
+  .prose-bl .lead { font-size: 1.15rem; color: #15213C; font-weight: 500; margin-bottom: 2rem; }
+  .prose-bl h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;
+    font-size: 1.4rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 0.75rem;
+  }
+  .prose-bl h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;
+    font-size: 1.1rem; font-weight: 600; margin-top: 1.75rem; margin-bottom: 0.5rem;
+  }
+  .prose-bl p { margin-bottom: 1.15rem; }
+  .prose-bl ul, .prose-bl ol { padding-left: 1.5rem; margin-bottom: 1.25rem; }
+  .prose-bl ul { list-style: disc; }
+  .prose-bl ol { list-style: decimal; }
+  .prose-bl li { margin-bottom: 0.5rem; }
+  .prose-bl a { color: #1a9d82; text-decoration: underline; text-underline-offset: 2px; }
+  .prose-bl strong { color: #15213C; }
+  .prose-bl blockquote {
+    border-left: 4px solid #53E9C5; padding: 0.5rem 0 0.5rem 1.25rem;
+    margin: 1.5rem 0; color: #15213C; background: #F4F5F7; border-radius: 0 8px 8px 0;
+  }
+  .prose-bl blockquote p { margin-bottom: 0.5rem; }
+</style>

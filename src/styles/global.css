@@ -1,0 +1,58 @@
+/* Google Fonts — must come before @import "tailwindcss" to satisfy CSS @import ordering */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+/* =========================================================
+   Beacon & Ledger — Global Styles
+   Design system: #15213C navy | #53E9C5 teal | #5C6478 slate
+   Fonts: Plus Jakarta Sans (headings) + Inter (body)
+   ========================================================= */
+
+@theme {
+  /* Brand colours */
+  --color-navy: #15213C;
+  --color-navy-dark: #0e1828;
+  --color-teal: #53E9C5;
+  --color-teal-dark: #3dd4b0;
+  --color-slate: #5C6478;
+  --color-slate-light: #8892a4;
+  --color-grey-light: #F4F5F7;
+  --color-white: #FFFFFF;
+
+  /* Typography */
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* =========================================================
+   Base layer — lowest priority, overridden by Tailwind utilities
+   and inline styles. Heading defaults go here so text-white etc.
+   on dark-bg sections always win.
+   ========================================================= */
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: #15213C;
+    scroll-behavior: smooth;
+    /* Prevent horizontal overflow on mobile */
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: #15213C;
+    line-height: 1.2;
+  }
+}
+
+/* Calendly widget host */
+.calendly-inline-widget {
+  min-width: 320px;
+  height: 700px;
+}

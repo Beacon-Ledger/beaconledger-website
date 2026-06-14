@@ -1,0 +1,38 @@
+---
+/**
+ * BookingSection — section wrapper around the Calendly inline embed.
+ * Used on service pages and the contact page.
+ */
+import CalendlyEmbed from './CalendlyEmbed.astro';
+
+export interface Props {
+  heading?: string;
+  subheading?: string;
+  background?: 'white' | 'grey';
+}
+
+const {
+  heading = 'Book a free 30-minute call',
+  subheading = 'No obligation. No jargon. We\'ll talk through your setup and give you a clear picture of what working with us looks like.',
+  background = 'grey',
+} = Astro.props;
+---
+
+<section
+  class="py-16 lg:py-20"
+  style={background === 'grey' ? 'background-color: #F4F5F7;' : 'background: white;'}
+>
+  <div class="max-w-4xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-8">
+      <h2
+        class="text-2xl lg:text-3xl font-bold mb-3"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+      >
+        {heading}
+      </h2>
+      <p class="text-base max-w-xl mx-auto" style="color: #5C6478;">{subheading}</p>
+    </div>
+
+    <CalendlyEmbed />
+  </div>
+</section>

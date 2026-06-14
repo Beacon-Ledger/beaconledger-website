@@ -1,0 +1,55 @@
+---
+/**
+ * Bookkeeping service — /services/bookkeeping
+ * Target keywords: "startup bookkeeping UK", "Xero bookkeeping service".
+ */
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+
+const included = [
+  { name: "Bank reconciliation", desc: "Every transaction matched and reconciled in Xero, so your balances are always accurate." },
+  { name: "Transaction coding", desc: "Income and expenses coded correctly to the right accounts. Clean data you can trust." },
+  { name: "Receipt & invoice capture", desc: "Digital capture so paperwork never piles up and nothing gets lost at year end." },
+  { name: "Accounts payable & receivable", desc: "We keep on top of what you owe and what you're owed, with clear ageing reports." },
+  { name: "Monthly bookkeeping reports", desc: "A simple monthly summary of where your money went. No jargon, just clarity." },
+  { name: "Year-end ready records", desc: "Your books stay tidy all year, so annual accounts and tax are quick and painless." },
+];
+
+const whyPoints = [
+  "We're a certified Xero Partner. Your books live in software built for fast-moving businesses, not a shoebox of receipts.",
+  "Cloud-first means you see your numbers in real time, from anywhere, on any device.",
+  "Consistent monthly bookkeeping means no nasty year-end surprises and no scramble before deadlines.",
+  "Clean books are the foundation of every other service. VAT, payroll, management accounts, and tax all run smoother.",
+  "ACCA-qualified oversight on every account, so your data is right, not just recorded.",
+];
+
+const faqs = [
+  { q: "How much does bookkeeping cost for a startup?", a: "We tailor quotes to each business. Bookkeeping is usually part of a monthly package tailored to your transaction volume and how often you want reporting. Book a free intro call and we'll give you a clear, fixed monthly quote with no surprises." },
+  { q: "Do I have to use Xero?", a: "We're a Xero Partner and recommend it for most startups because of its real-time reporting and bank feeds. If you're already on another platform we'll discuss the best route, but Xero is where we deliver the most value." },
+  { q: "How often will my books be updated?", a: "For most clients we reconcile monthly, so your numbers are current within a few days of each month end. Higher-volume businesses can move to weekly. We'll agree a cadence that fits your stage." },
+  { q: "What's the difference between bookkeeping and accounting?", a: "Bookkeeping is the day-to-day recording and reconciliation of transactions. Accounting builds on that data to produce statutory accounts, file tax, and advise on decisions. We do both, and good bookkeeping makes everything downstream cheaper and more accurate." },
+  { q: "I'm behind on my books. Can you help me catch up?", a: "Yes. We regularly take on founders whose bookkeeping has fallen behind. We'll do a one-off catch-up to bring everything current, then keep it that way with ongoing monthly bookkeeping." },
+];
+
+const related = [
+  { label: "VAT returns", href: "/services/vat-returns" },
+  { label: "Management accounts", href: "/services/management-accounts" },
+  { label: "Corporation tax", href: "/services/corporation-tax" },
+  { label: "For startups", href: "/services/for-startups" },
+];
+---
+
+<ServiceLayout
+  title="Startup Bookkeeping UK | Xero Bookkeeping Service | Beacon & Ledger"
+  description="Xero-first bookkeeping for UK startups. Bank reconciliation, transaction coding, and monthly reports kept accurate and current. Certified Xero Partner. Book a free call."
+  path="/services/bookkeeping"
+  serviceName="Bookkeeping"
+  badge="Xero Certified Partner"
+  heading="Startup bookkeeping, done properly in Xero"
+  intro="Accurate, current books are the foundation of every financial decision you make. As a certified Xero Partner, we keep your bookkeeping clean and real-time, so you always know where you stand and never scramble at year end."
+  included={included}
+  whyPoints={whyPoints}
+  faqs={faqs}
+  related={related}
+  bookingSubheading="Let's talk about your bookkeeping. We'll review your current setup and tell you exactly what good looks like."
+  ctaHeading="Want bookkeeping you never have to think about?"
+/>

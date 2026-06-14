@@ -1,0 +1,54 @@
+---
+/**
+ * TeamMemberCard — About page team section.
+ * Real names + real photos required. No stock images (NN-6 ethos).
+ * [PLACEHOLDER] flags indicate content Femi must replace before launch.
+ */
+export interface Props {
+  name: string;
+  role: string;
+  bio: string;
+  credentials?: string;
+  /** Real headshot required. [PLACEHOLDER] until photo is provided. */
+  photo?: string;
+}
+
+const { name, role, bio, credentials, photo } = Astro.props;
+---
+
+<article class="bg-white rounded-xl overflow-hidden shadow-sm border" style="border-color: #e5e7eb;">
+  <!-- Photo area -->
+  {photo ? (
+    <img
+      src={photo}
+      alt={`${name}, ${role} at Beacon & Ledger`}
+      width="400"
+      height="300"
+      class="w-full h-64 object-cover object-center"
+    />
+  ) : (
+    <!-- [PLACEHOLDER: replace with real headshot photo] -->
+    <div
+      class="w-full h-64 flex items-center justify-center"
+      style="background-color: #15213C;"
+      aria-label={`Photo of ${name} (headshot placeholder)`}
+    >
+      <div class="text-center text-white/40">
+        <div class="text-5xl mb-2">👤</div>
+        <p class="text-xs">[PLACEHOLDER: Headshot required]</p>
+      </div>
+    </div>
+  )}
+
+  <!-- Content -->
+  <div class="p-6">
+    <h3 class="font-bold text-lg mb-1" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">
+      {name}
+    </h3>
+    <p class="text-sm font-semibold mb-3" style="color: #53E9C5;">{role}</p>
+    {credentials && (
+      <p class="text-xs font-medium mb-3" style="color: #5C6478;">{credentials}</p>
+    )}
+    <p class="text-sm leading-relaxed" style="color: #5C6478;">{bio}</p>
+  </div>
+</article>

@@ -1,0 +1,273 @@
+---
+/**
+ * ServiceLayout — shared template for individual service landing pages.
+ * Each /services/<slug> page passes its content as props; this renders the
+ * navy hero, "what's included", "why B&L", FAQ (with FAQPage schema),
+ * BookingSection, and teal CTA — matching the for-startups.astro pattern.
+ */
+import BaseLayout from './BaseLayout.astro';
+import BookingSection from '../components/BookingSection.astro';
+
+export interface FAQ { q: string; a: string; }
+export interface IncludedItem { name: string; desc: string; }
+export interface RelatedLink { label: string; href: string; }
+
+export interface Props {
+  /** SEO <title> */
+  title: string;
+  /** SEO meta description */
+  description: string;
+  /** Path of this page, e.g. "/services/bookkeeping" — used for breadcrumb + Service schema */
+  path: string;
+  /** Breadcrumb label + Service schema name */
+  serviceName: string;
+  /** Eyebrow badge text above the H1 (e.g. "Xero Certified Partner") */
+  badge?: string;
+  /** H1 — target the service keyword */
+  heading: string;
+  /** Hero intro paragraph */
+  intro: string;
+  /** "What's included" list */
+  included: IncludedItem[];
+  /** Heading for the included section */
+  includedHeading?: string;
+  /** "Why Beacon & Ledger" bullet points */
+  whyPoints: string[];
+  whyHeading?: string;
+  /** FAQ items — rendered with FAQPage schema */
+  faqs: FAQ[];
+  /** Related service links shown near the footer for internal linking */
+  related?: RelatedLink[];
+  /** Booking section heading/subheading overrides */
+  bookingHeading?: string;
+  bookingSubheading?: string;
+  /** Final CTA banner heading */
+  ctaHeading?: string;
+}
+
+const {
+  title,
+  description,
+  path,
+  serviceName,
+  badge,
+  heading,
+  intro,
+  included,
+  includedHeading = "What's included",
+  whyPoints,
+  whyHeading = 'Why founders choose Beacon & Ledger',
+  faqs,
+  related = [],
+  bookingHeading = 'Book a free 30-minute call',
+  bookingSubheading,
+  ctaHeading = 'Ready to get started?',
+} = Astro.props;
+
+const CALENDLY_URL = 'https://calendly.com/femi-dieni/1-to-1';
+const SITE = 'https://beaconledger.com';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": serviceName,
+      "description": description,
+      "provider": {
+        "@type": "AccountingService",
+        "name": "Beacon & Ledger Consulting Ltd",
+        "url": SITE
+      },
+      "areaServed": "United Kingdom",
+      "url": `${SITE}${path}`
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE },
+        { "@type": "ListItem", "position": 2, "name": "Services", "item": `${SITE}/services` },
+        { "@type": "ListItem", "position": 3, "name": serviceName, "item": `${SITE}${path}` },
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": faqs.map(f => ({
+        "@type": "Question",
+        "name": f.q,
+        "acceptedAnswer": { "@type": "Answer", "text": f.a }
+      }))
+    }
+  ]
+};
+---
+
+<BaseLayout title={title} description={description} structuredData={structuredData}>
+
+  <!-- Hero -->
+  <section class="py-16 lg:py-24" style="background-color: #15213C;">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl">
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="mb-6">
+          <ol class="flex flex-wrap items-center gap-2 text-xs text-white/50">
+            <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/services" class="hover:text-white transition-colors">Services</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-white/80" aria-current="page">{serviceName}</li>
+          </ol>
+        </nav>
+
+        {badge && (
+          <span
+            class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border mb-6"
+            style="border-color: rgba(83,233,197,0.5); color: #53E9C5; background: rgba(83,233,197,0.08);"
+          >
+            ✓ {badge}
+          </span>
+        )}
+
+        <h1
+          class="text-4xl lg:text-5xl font-bold text-white mb-5"
+          style="font-family: 'Plus Jakarta Sans', sans-serif;"
+        >
+          {heading}
+        </h1>
+        <p class="text-lg text-white/75 leading-relaxed mb-8">{intro}</p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <button
+            onclick={`bookCall('${CALENDLY_URL}'); return false;`}
+            class="inline-flex items-center justify-center font-semibold text-base px-7 py-3.5 rounded-lg transition-all duration-150 cursor-pointer"
+            style="background-color: #53E9C5; color: #15213C;"
+            type="button"
+          >
+            Book a free call
+          </button>
+          <a
+            href="/contact"
+            class="inline-flex items-center justify-center font-semibold text-base px-7 py-3.5 rounded-lg border-2 transition-all duration-150"
+            style="border-color: rgba(255,255,255,0.4); color: white;"
+          >
+            Get a quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What's included -->
+  <section class="py-16 bg-white" aria-labelledby="included-heading">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <h2
+        id="included-heading"
+        class="text-2xl font-bold mb-8"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+      >
+        {includedHeading}
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {included.map(item => (
+          <div class="flex gap-4 p-5 rounded-xl border" style="border-color: #e5e7eb;">
+            <div class="shrink-0 w-2 h-2 rounded-full mt-2" style="background-color: #53E9C5;"></div>
+            <div>
+              <h3 class="font-semibold text-sm mb-1" style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;">{item.name}</h3>
+              <p class="text-sm leading-relaxed" style="color: #5C6478;">{item.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Long-form body content slot (optional) -->
+  <slot />
+
+  <!-- Why B&L -->
+  <section class="py-16" style="background-color: #F4F5F7;" aria-labelledby="why-heading">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12">
+      <h2
+        id="why-heading"
+        class="text-2xl font-bold mb-8"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+      >
+        {whyHeading}
+      </h2>
+      <div class="space-y-4">
+        {whyPoints.map(point => (
+          <div class="flex gap-3">
+            <span class="shrink-0 font-bold" style="color: #53E9C5;">✓</span>
+            <p class="text-sm leading-relaxed" style="color: #5C6478;">{point}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <BookingSection heading={bookingHeading} subheading={bookingSubheading} background="white" />
+
+  <!-- FAQ -->
+  <section class="py-16" style="background-color: #F4F5F7;" aria-labelledby="faq-heading">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12">
+      <h2
+        id="faq-heading"
+        class="text-2xl font-bold mb-8"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+      >
+        Common questions
+      </h2>
+      <div class="space-y-6">
+        {faqs.map(faq => (
+          <div class="border-b pb-6" style="border-color: #d8dbe0;">
+            <h3 class="font-semibold text-base mb-2" style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;">{faq.q}</h3>
+            <p class="text-sm leading-relaxed" style="color: #5C6478;">{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Related services — internal linking for SEO -->
+  {related.length > 0 && (
+    <section class="py-14 bg-white" aria-labelledby="related-heading">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12">
+        <h2 id="related-heading" class="text-lg font-bold mb-6" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">
+          Related services
+        </h2>
+        <div class="flex flex-wrap gap-3">
+          {related.map(r => (
+            <a
+              href={r.href}
+              class="inline-flex items-center text-sm font-semibold px-4 py-2 rounded-lg border transition-colors hover:border-teal/40"
+              style="border-color: #e5e7eb; color: #15213C;"
+            >
+              {r.label} →
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- CTA banner -->
+  <section class="py-14" style="background-color: #53E9C5;">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12 text-center">
+      <h2 class="text-2xl font-bold mb-3" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">
+        {ctaHeading}
+      </h2>
+      <p class="text-sm mb-6" style="color: rgba(21,33,60,0.7);">
+        Free 30-minute call. No obligation.
+      </p>
+      <button
+        onclick={`bookCall('${CALENDLY_URL}'); return false;`}
+        class="inline-flex items-center font-semibold text-base px-8 py-3.5 rounded-lg transition-all duration-150 cursor-pointer"
+        style="background-color: #15213C; color: white;"
+        type="button"
+      >
+        Book a free call
+      </button>
+    </div>
+  </section>
+
+</BaseLayout>

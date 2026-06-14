@@ -1,0 +1,54 @@
+---
+/**
+ * Corporation tax service — /services/corporation-tax
+ * Target keywords: "corporation tax filing UK", "CT600 annual accounts".
+ */
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+
+const included = [
+  { name: "Statutory annual accounts", desc: "Year-end accounts prepared to FRS 105 / FRS 102 standards and filed with Companies House." },
+  { name: "CT600 corporation tax return", desc: "Your company tax return prepared accurately and submitted to HMRC on time." },
+  { name: "Tax computation & planning", desc: "We calculate what you owe and identify legitimate reliefs to reduce your bill." },
+  { name: "Capital allowances", desc: "We claim the allowances you're entitled to on equipment, assets, and qualifying spend." },
+  { name: "R&D relief signposting", desc: "If you're doing qualifying innovation, we flag R&D tax relief and point you to specialist support." },
+  { name: "Deadline & payment reminders", desc: "We track your accounts and CT deadlines so you never face an automatic penalty." },
+];
+
+const whyPoints = [
+  "Accounts and CT600 prepared from clean, reconciled Xero data. Accurate, not estimated.",
+  "We explain your tax bill in plain English, well before it's due, so there are no surprises.",
+  "We actively look for reliefs and allowances rather than just filing the bare minimum.",
+  "ACCA-qualified preparation and review. Your filings stand up to scrutiny.",
+  "Everything filed on time with both Companies House and HMRC, every year.",
+];
+
+const faqs = [
+  { q: "What's the difference between annual accounts and a corporation tax return?", a: "Annual accounts are the statutory financial statements you file with Companies House. The CT600 is your corporation tax return filed with HMRC, which calculates the tax due. They're related but separate filings with different deadlines. We handle both together." },
+  { q: "When are my corporation tax and accounts due?", a: "Your corporation tax is normally due nine months and one day after your accounting period ends, while the CT600 return is due within 12 months. Statutory accounts are due at Companies House nine months after year end. We track all of these for you." },
+  { q: "What is the corporation tax rate?", a: "For the 2024/25 period, the main rate is 25% for profits over £250,000, with a 19% small profits rate for profits up to £50,000 and marginal relief in between. We calculate the exact rate that applies to your company." },
+  { q: "How can I reduce my corporation tax bill legitimately?", a: "Through capital allowances, allowable expenses, pension contributions, and reliefs such as R&D where applicable. Good bookkeeping throughout the year is what makes these claims possible. We plan for this rather than discovering it at year end." },
+  { q: "Can you file my first set of accounts?", a: "Absolutely. First-year accounts can be confusing because the period often isn't a neat 12 months. We handle the timing, the filings, and explain what it all means so your first year is straightforward." },
+];
+
+const related = [
+  { label: "Bookkeeping", href: "/services/bookkeeping" },
+  { label: "VAT returns", href: "/services/vat-returns" },
+  { label: "Management accounts", href: "/services/management-accounts" },
+  { label: "For startups", href: "/services/for-startups" },
+];
+---
+
+<ServiceLayout
+  title="Corporation Tax Filing UK | CT600 & Annual Accounts | Beacon & Ledger"
+  description="Corporation tax and annual accounts for UK limited companies. CT600 returns, statutory accounts, tax planning, and capital allowances, filed accurately and on time. Book a free call."
+  path="/services/corporation-tax"
+  serviceName="Corporation Tax"
+  heading="Corporation tax and annual accounts, filed right"
+  intro="Annual accounts and your CT600 are non-negotiable for every limited company, but they're also a chance to plan, not just comply. We prepare both from clean data, claim the reliefs you're owed, and explain your tax bill long before it's due."
+  included={included}
+  whyPoints={whyPoints}
+  faqs={faqs}
+  related={related}
+  bookingSubheading="Year end approaching? Book a free call and we'll make sure your accounts and tax are handled properly."
+  ctaHeading="Take the stress out of year end"
+/>

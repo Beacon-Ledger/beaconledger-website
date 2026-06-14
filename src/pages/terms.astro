@@ -1,0 +1,195 @@
+---
+/**
+ * Terms of Engagement — /terms
+ * Standard UK accounting practice terms. Indexable trust signal.
+ * NOTE: These are general terms for the website. Client engagements are governed
+ * by a separate, signed engagement letter issued on a case-by-case basis.
+ * [PLACEHOLDER: have these terms reviewed by a professional before launch]
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const EMAIL = 'hello@beaconledger.com';
+const LAST_UPDATED = '8 June 2026'; // [PLACEHOLDER: update when terms are reviewed]
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://beaconledger.com" },
+    { "@type": "ListItem", "position": 2, "name": "Terms of Engagement", "item": "https://beaconledger.com/terms" },
+  ]
+};
+---
+
+<BaseLayout
+  title="Terms of Engagement | Beacon & Ledger"
+  description="The standard terms of engagement for Beacon & Ledger Consulting Ltd. Scope of services, fees, confidentiality, liability, and regulatory information for our UK accounting practice."
+  structuredData={structuredData}
+>
+
+  <!-- Page header -->
+  <section class="py-16" style="background-color: #15213C;">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl">
+        <h1
+          class="text-4xl font-bold text-white mb-4"
+          style="font-family: 'Plus Jakarta Sans', sans-serif;"
+        >
+          Terms of Engagement
+        </h1>
+        <p class="text-lg text-white/70 leading-relaxed">
+          The general terms under which we work. Each client engagement is also governed by a separate, signed engagement letter.
+        </p>
+        <p class="text-sm text-white/50 mt-4">Last updated: {LAST_UPDATED}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <section class="py-16 bg-white">
+    <div class="max-w-3xl mx-auto px-6 lg:px-12 prose-bl">
+
+      <p class="lead">
+        These terms set out the general basis on which Beacon &amp; Ledger Consulting Ltd ("we", "us", "our")
+        provides accounting and advisory services. They are supplemented by an individual engagement letter
+        issued to each client, which sets out the specific services, fees, and responsibilities for that
+        relationship. Where the engagement letter and these terms conflict, the engagement letter takes precedence.
+      </p>
+
+      <h2>1. Scope of services</h2>
+      <p>
+        We provide accounting, bookkeeping, tax, payroll, and business advisory services as agreed in your
+        engagement letter. We will only carry out work that has been specifically agreed. Any additional work
+        outside the agreed scope will be discussed and confirmed with you before it is undertaken, and may be
+        subject to additional fees.
+      </p>
+
+      <h2>2. Client responsibilities</h2>
+      <ul>
+        <li>You are responsible for the completeness and accuracy of the information and records you provide to us.</li>
+        <li>You agree to provide information in a timely manner so that we can meet filing and statutory deadlines.</li>
+        <li>You remain legally responsible for your own tax affairs and statutory filings; we act as your agent and adviser.</li>
+        <li>You will tell us promptly of any changes to your circumstances that may affect the services we provide.</li>
+      </ul>
+
+      <h2>3. Fees and payment</h2>
+      <p>
+        Our fees are set out in your engagement letter, whether as a fixed monthly fee, a fixed project fee, or
+        on a time-spent basis. Unless otherwise agreed, fees for ongoing services are payable monthly in advance.
+        Invoices are due within the period stated on the invoice. We reserve the right to suspend services where
+        fees remain unpaid, and to charge interest on overdue amounts in accordance with the Late Payment of
+        Commercial Debts (Interest) Act 1998. <strong>[PLACEHOLDER: confirm payment terms with CFO before launch]</strong>
+      </p>
+
+      <h2>4. Confidentiality</h2>
+      <p>
+        We treat all client information as strictly confidential and will not disclose it to third parties except
+        where required by law, by our professional obligations, or with your authority. We may, in turn, expect
+        confidentiality from you in respect of our advice and working methods.
+      </p>
+
+      <h2>5. Data protection</h2>
+      <p>
+        We process personal data in accordance with UK GDPR and the Data Protection Act 2018. Full details of how
+        we handle personal data are set out in our <a href="/privacy-policy">Privacy Policy</a>. We are registered
+        with the Information Commissioner's Office (ICO).
+      </p>
+
+      <h2>6. Limitation of liability</h2>
+      <p>
+        We will provide our services with reasonable care and skill. Our liability to you is limited to the extent
+        permitted by law and as set out in your engagement letter. We are not liable for losses arising from
+        information that is incomplete, inaccurate, or not provided to us in good time, nor for any indirect or
+        consequential loss. Nothing in these terms excludes liability that cannot be excluded by law.
+        <strong>[PLACEHOLDER: confirm liability cap with professional indemnity insurer / adviser]</strong>
+      </p>
+
+      <h2>7. Professional indemnity insurance</h2>
+      <p>
+        We maintain professional indemnity insurance as required by our professional bodies. Details are available
+        on request.
+      </p>
+
+      <h2>8. Termination</h2>
+      <p>
+        Either party may terminate the engagement by giving notice in writing as set out in the engagement letter.
+        On termination, you will be liable for fees for work carried out up to the date of termination. We will, on
+        request and once fees are settled, provide reasonable assistance in transferring your affairs to another
+        adviser.
+      </p>
+
+      <h2>9. Complaints procedure</h2>
+      <p>
+        We are committed to providing a high-quality service. If at any point you are unhappy with the service you
+        receive, please raise it with us first by emailing <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. We will
+        acknowledge your complaint promptly and aim to resolve it fairly and quickly. If we cannot resolve the
+        matter to your satisfaction, you may refer it to the relevant professional body (see below).
+      </p>
+
+      <h2>10. Regulatory information</h2>
+      <p>
+        Beacon &amp; Ledger is an AAT Licensed accounting practice and an ACCA registered firm, and complies with
+        the professional and ethical standards of those bodies, including their continuing professional development
+        and anti-money-laundering requirements. We are an Authorised Corporate Service Provider (ACSP) registered
+        with Companies House. <strong>[PLACEHOLDER: confirm AAT licence and ACCA registration references]</strong>
+      </p>
+
+      <h2>11. Anti-money laundering</h2>
+      <p>
+        As an accounting practice we are required to verify the identity of our clients and, in some cases, the
+        source of funds, under the Money Laundering Regulations. We may ask you for identification documents before
+        we begin work and from time to time thereafter.
+      </p>
+
+      <h2>12. Governing law</h2>
+      <p>
+        These terms are governed by the law of England &amp; Wales, and any disputes are subject to the exclusive
+        jurisdiction of the courts of England &amp; Wales.
+      </p>
+
+      <h2>Contact us</h2>
+      <p>
+        Beacon &amp; Ledger Consulting Ltd<br />
+        Email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a><br />
+        Company No. 16537737, registered in England &amp; Wales.
+      </p>
+
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style is:global>
+  /* Shared with privacy-policy — lightweight prose styling for legal pages */
+  .prose-bl {
+    color: #5C6478;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+  .prose-bl .lead {
+    font-size: 1.05rem;
+    color: #15213C;
+    margin-bottom: 2rem;
+  }
+  .prose-bl h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #15213C;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .prose-bl p { margin-bottom: 1rem; }
+  .prose-bl ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .prose-bl li { margin-bottom: 0.5rem; }
+  .prose-bl a {
+    color: #53E9C5;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .prose-bl strong { color: #15213C; }
+</style>

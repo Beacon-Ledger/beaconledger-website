@@ -1,0 +1,138 @@
+---
+/**
+ * News & Insights index — /news
+ * SSR (server-rendered on demand) so new Supabase rows appear without redeploys.
+ * Cache-Control: s-maxage=300 (5 min CDN cache) to limit Supabase hits.
+ */
+export const prerender = false;
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { supabase, type NewsArticle } from '../../lib/supabase';
+
+// Set CDN cache: 5 minutes stale-while-revalidate
+Astro.response.headers.set('Cache-Control', 's-maxage=300, stale-while-revalidate=60');
+
+const CALENDLY_URL = 'https://calendly.com/femi-dieni/1-to-1';
+
+let articles: Pick<NewsArticle, 'id' | 'slug' | 'title' | 'summary' | 'published_at' | 'tags'>[] = [];
+let fetchError = false;
+
+try {
+  const { data, error } = await supabase
+    .from('news_articles')
+    .select('id, slug, title, summary, published_at, tags')
+    .order('published_at', { ascending: false })
+    .limit(50);
+
+  if (error) {
+    console.error('[news/index] Supabase error:', error.message);
+    fetchError = true;
+  } else {
+    articles = data ?? [];
+  }
+} catch (err) {
+  console.error('[news/index] Fetch failed:', err);
+  fetchError = true;
+}
+
+const dateFmt = (d: string) =>
+  new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+const SITE = 'https://beaconledger.com';
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE },
+    { "@type": "ListItem", "position": 2, "name": "News & Insights", "item": `${SITE}/news` },
+  ]
+};
+---
+
+<BaseLayout
+  title="News & Insights | Beacon & Ledger, UK Startup Accounting"
+  description="Plain-English accounting updates, tax guidance, and business insights for UK startups and SMEs. From the team at Beacon & Ledger, your startup accountants."
+  structuredData={structuredData}
+>
+
+  <!-- Page header -->
+  <section class="py-16" style="background-color: #15213C;">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl">
+        <h1
+          class="text-4xl font-bold text-white mb-4"
+          style="font-family: 'Plus Jakarta Sans', sans-serif;"
+        >
+          News and Insights
+        </h1>
+        <p class="text-lg text-white/70 leading-relaxed">
+          Plain-English accounting updates, tax guidance, and business insights for UK startups and SMEs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Article grid -->
+  <section class="py-16 bg-white" aria-labelledby="articles-heading">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <h2 id="articles-heading" class="sr-only">Latest articles</h2>
+
+      {articles.length === 0 ? (
+        <p class="text-sm" style="color: #5C6478;">New articles are on the way. Check back soon.</p>
+      ) : (
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {articles.map(article => (
+            <a
+              href={`/news/${article.slug}`}
+              class="group flex flex-col bg-white rounded-xl p-6 border hover:shadow-md transition-shadow"
+              style="border-color: #e5e7eb;"
+            >
+              {article.tags.length > 0 && (
+                <span
+                  class="inline-block self-start text-xs font-semibold px-2 py-1 rounded-full mb-4 capitalize"
+                  style="background: rgba(83,233,197,0.15); color: #15213C;"
+                >
+                  {article.tags[0].replace(/-/g, ' ')}
+                </span>
+              )}
+              <h3
+                class="font-bold text-sm leading-snug mb-3 group-hover:text-teal transition-colors"
+                style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;"
+              >
+                {article.title}
+              </h3>
+              <p class="text-xs leading-relaxed mb-4" style="color: #5C6478;">
+                {article.summary}
+              </p>
+              <div class="flex items-center justify-between mt-auto pt-2">
+                <span class="text-xs" style="color: #8892a4;">{dateFmt(article.published_at)}</span>
+                <span class="text-xs font-semibold" style="color: #53E9C5;">Read →</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-14" style="background-color: #53E9C5;">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12 text-center">
+      <h2 class="text-xl font-bold mb-3" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">
+        Got a question about your business finances?
+      </h2>
+      <p class="text-sm mb-6" style="color: rgba(21,33,60,0.7);">
+        Book a free 30-minute call and get a clear answer.
+      </p>
+      <button
+        onclick={`bookCall('${CALENDLY_URL}'); return false;`}
+        class="inline-flex items-center font-semibold text-sm px-7 py-3 rounded-lg transition-all duration-150 cursor-pointer"
+        style="background-color: #15213C; color: white;"
+        type="button"
+      >
+        Book a free call
+      </button>
+    </div>
+  </section>
+
+</BaseLayout>

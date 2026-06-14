@@ -1,0 +1,54 @@
+---
+/**
+ * VAT returns service — /services/vat-returns
+ * Target keywords: "VAT returns for startups UK", "MTD VAT filing service".
+ */
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+
+const included = [
+  { name: "VAT registration", desc: "We assess whether and when you should register, then handle the registration with HMRC for you." },
+  { name: "Scheme selection", desc: "Standard, Flat Rate, or Cash Accounting: we advise on the scheme that saves you the most." },
+  { name: "Quarterly VAT returns", desc: "Prepared from your reconciled Xero data and filed accurately, every quarter, on time." },
+  { name: "Making Tax Digital (MTD)", desc: "Fully MTD-compliant filing through approved software. No spreadsheets, no manual keying." },
+  { name: "VAT on complex transactions", desc: "Imports, reverse charge, partial exemption: we handle the tricky cases correctly." },
+  { name: "Deadline management", desc: "We track every filing and payment deadline so you never face a late-filing penalty." },
+];
+
+const whyPoints = [
+  "We advise on the right VAT scheme for your business. The wrong choice can cost thousands a year.",
+  "Returns are built from properly reconciled Xero data, so they're accurate, not estimated.",
+  "Fully MTD-compliant filing through HMRC-approved software, included as standard.",
+  "We tell you when voluntary registration helps you (reclaiming VAT on startup costs) and when it doesn't.",
+  "ACCA-qualified review on every return. VAT errors are expensive, so we get them right.",
+];
+
+const faqs = [
+  { q: "When does my startup have to register for VAT?", a: "You must register once your VAT-taxable turnover exceeds £90,000 in any rolling 12-month period (the 2024/25 threshold), or if you expect to exceed it in the next 30 days. We monitor your turnover so you register at the right time, not too late." },
+  { q: "Should I register for VAT voluntarily before I hit the threshold?", a: "Sometimes yes. If you sell mainly to VAT-registered businesses, or you're spending heavily on startup costs, voluntary registration lets you reclaim VAT on your purchases. If you sell to consumers, it can make you less competitive. We'll model both for your specific situation." },
+  { q: "What is Making Tax Digital for VAT?", a: "MTD requires VAT-registered businesses to keep digital records and file returns through compatible software rather than HMRC's website. Because we run your books in Xero, you're MTD-compliant automatically. There's nothing extra for you to do." },
+  { q: "What's the Flat Rate Scheme and is it worth it?", a: "The Flat Rate Scheme lets some small businesses pay a fixed percentage of turnover as VAT instead of tracking VAT on every transaction. It can simplify admin and occasionally save money, but it isn't right for everyone, especially businesses with significant VATable costs. We assess it as part of registration." },
+  { q: "What happens if I file or pay VAT late?", a: "HMRC operates a points-based penalty system for late VAT returns, plus interest on late payments. We manage your deadlines and prepare returns well ahead of time so this never becomes an issue." },
+];
+
+const related = [
+  { label: "Bookkeeping", href: "/services/bookkeeping" },
+  { label: "Corporation tax", href: "/services/corporation-tax" },
+  { label: "Payroll", href: "/services/payroll" },
+  { label: "For startups", href: "/services/for-startups" },
+];
+---
+
+<ServiceLayout
+  title="VAT Returns for Startups UK | MTD VAT Filing Service | Beacon & Ledger"
+  description="MTD-compliant VAT registration and quarterly returns for UK startups. We pick the right scheme, file accurately, and manage every deadline. Xero Partner. Book a free call."
+  path="/services/vat-returns"
+  serviceName="VAT Returns"
+  heading="VAT registration and returns, without the headache"
+  intro="VAT is one of the easiest things to get wrong and one of the most expensive. We handle registration, pick the scheme that saves you money, and file MTD-compliant returns from your reconciled Xero data. Accurately, every quarter."
+  included={included}
+  whyPoints={whyPoints}
+  faqs={faqs}
+  related={related}
+  bookingSubheading="Not sure if you should register for VAT yet? Book a free call and we'll tell you exactly where you stand."
+  ctaHeading="Get your VAT handled the right way"
+/>

@@ -1,0 +1,100 @@
+---
+/**
+ * Analytics — client-side GA4 event tracking + UTM capture.
+ * Included once via BaseLayout, so it runs on every page.
+ *
+ * gtag() is defined in BaseHead.astro. Events fired here:
+ *   - generate_lead         (Calendly booking completed)
+ *   - form_submit           (contact form submitted)
+ *   - lead_magnet_download  (checklist form submitted)
+ *   - newsletter_signup     (footer newsletter submitted)
+ *   - click_whatsapp        (WhatsApp FAB clicked)
+ *   - click_phone           (phone number clicked)
+ *
+ * UTM parameters are captured to sessionStorage on landing and injected as
+ * hidden fields into any form on submit, so campaign attribution flows through.
+ *
+ * [PLACEHOLDER: events only report once the real GA4 Measurement ID is set in BaseHead.astro]
+ */
+---
+
+<script>
+  // Typed-ish access to the global gtag defined in BaseHead.
+  const track = (event: string, params: Record<string, unknown> = {}) => {
+    const g = (window as any).gtag;
+    if (typeof g === 'function') g('event', event, params);
+  };
+
+  // --- UTM capture -------------------------------------------------------
+  const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+  const STORAGE_KEY = 'bl_utm';
+
+  function captureUtm() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const found: Record<string, string> = {};
+      for (const key of UTM_KEYS) {
+        const val = params.get(key);
+        if (val) found[key] = val;
+      }
+      if (Object.keys(found).length > 0) {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(found));
+      }
+    } catch { /* sessionStorage unavailable — ignore */ }
+  }
+
+  function getUtm(): Record<string, string> {
+    try {
+      const raw = sessionStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch { return {}; }
+  }
+
+  function injectUtmInto(form: HTMLFormElement) {
+    const utm = getUtm();
+    for (const [key, value] of Object.entries(utm)) {
+      if (form.querySelector(`input[name="${key}"]`)) continue;
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = key;
+      input.value = value;
+      form.appendChild(input);
+    }
+  }
+
+  captureUtm();
+
+  // --- Phone clicks ------------------------------------------------------
+  document.querySelectorAll('a[href^="tel:"]').forEach(el => {
+    el.addEventListener('click', () => {
+      const inHeader = !!el.closest('header');
+      track('click_phone', { event_category: 'contact', event_label: inHeader ? 'header' : 'page' });
+    });
+  });
+
+  // --- WhatsApp FAB ------------------------------------------------------
+  document.getElementById('whatsapp-fab')?.addEventListener('click', () => {
+    track('click_whatsapp', { event_category: 'contact' });
+  });
+
+  // --- Form submissions + UTM injection ---------------------------------
+  document.querySelectorAll('form').forEach(form => {
+    form.addEventListener('submit', () => {
+      injectUtmInto(form as HTMLFormElement);
+      if (form.hasAttribute('data-lead-magnet')) {
+        track('lead_magnet_download', { event_category: 'lead', event_label: form.getAttribute('data-lead-magnet') || 'checklist' });
+      } else if (form.hasAttribute('data-newsletter')) {
+        track('newsletter_signup', { event_category: 'lead' });
+      } else if (form.getAttribute('aria-label') === 'Contact form' || form.id === 'contact-form') {
+        track('form_submit', { event_category: 'contact', event_label: 'contact_form' });
+      }
+    });
+  });
+
+  // --- Calendly booking completed ---------------------------------------
+  window.addEventListener('message', (e: MessageEvent) => {
+    if (e.origin === 'https://calendly.com' && e.data?.event === 'calendly.event_scheduled') {
+      track('generate_lead', { event_category: 'booking', event_label: 'calendly_scheduled', value: 1 });
+    }
+  });
+</script>

@@ -1,0 +1,120 @@
+---
+/**
+ * BaseHead — shared SEO <head> component.
+ * Every page that uses BaseLayout will automatically include this.
+ */
+export interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogImage = 'https://beaconledger.com/og-image.png',
+  ogType = 'website',
+  noindex = false,
+} = Astro.props;
+
+const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!-- Charset & viewport -->
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Performance: preconnect to Google Fonts origins (fonts are @imported in global.css) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+<!-- Primary meta -->
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalURL} />
+
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<!-- Open Graph -->
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:site_name" content="Beacon & Ledger" />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="en_GB" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<!-- RSS autodiscovery -->
+<link rel="alternate" type="application/rss+xml" title="Beacon & Ledger" href="/rss.xml" />
+
+<!-- Favicons — [PLACEHOLDER: replace with real favicon assets] -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/favicon.png" />
+
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MKD80GW8T9"></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // Cookieless mode — no consent banner required for Phase 1
+  gtag('config', 'G-MKD80GW8T9', {
+    anonymize_ip: true,
+    storage: 'none',
+  });
+</script>
+
+<!-- Calendly widget script — loaded async; popup CSS may not inject in all environments -->
+<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+
+<!-- Safe Calendly booking helper — falls back to new-tab if popup CSS fails to load -->
+<script is:inline>
+  /**
+   * bookCall(url) — safe Calendly CTA handler.
+   *
+   * Strategy:
+   * 1. Try Calendly.initPopupWidget — but only if the widget CSS has loaded
+   *    (detected by checking that .calendly-overlay gets position:fixed).
+   * 2. If the widget is unavailable or the overlay renders as position:static
+   *    (broken CSS), fall back to opening the URL in a new tab immediately.
+   *
+   * This prevents the page-freeze / invisible-overlay bug caused by Calendly's
+   * widget.css failing to inject in some environments.
+   */
+  window.bookCall = function(url) {
+    var opened = false;
+    try {
+      if (typeof window.Calendly !== 'undefined' && typeof window.Calendly.initPopupWidget === 'function') {
+        window.Calendly.initPopupWidget({ url: url });
+        // Give the overlay 400 ms to appear with correct positioning
+        setTimeout(function() {
+          var overlay = document.querySelector('.calendly-overlay');
+          var pos = overlay ? window.getComputedStyle(overlay).position : null;
+          if (!overlay || pos === 'static' || pos === '' || pos === null) {
+            // CSS didn't load — close any broken overlay and open new tab
+            try { window.Calendly.closePopupWidget(); } catch(e) {}
+            var existing = document.querySelector('.calendly-overlay');
+            if (existing) existing.remove();
+            if (!opened) { opened = true; window.open(url, '_blank', 'noopener,noreferrer'); }
+          }
+        }, 400);
+        return;
+      }
+    } catch(e) { /* fall through */ }
+    // Calendly not loaded yet — open new tab
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+</script>

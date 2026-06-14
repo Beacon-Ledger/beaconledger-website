@@ -1,0 +1,176 @@
+---
+/**
+ * Lead magnet landing page — /resources/startup-finance-checklist
+ * Email capture gating a downloadable "Startup Finance Checklist" PDF.
+ *
+ * [PLACEHOLDER — wire up before launch]
+ *   1. Create a MailerLite group + embedded form for this lead magnet.
+ *      Replace MAILERLITE_FORM_ACTION below with the form's action URL
+ *      (or wire via the MailerLite MCP connector — see CLAUDE.md / handover notes).
+ *   2. Set up a MailerLite automation that emails the PDF on signup,
+ *      OR host the PDF at /downloads/startup-finance-checklist.pdf and
+ *      reveal the link on success.
+ *   3. Add the real PDF to /public/downloads/startup-finance-checklist.pdf.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+// [PLACEHOLDER: replace with real MailerLite embedded-form action URL]
+const MAILERLITE_FORM_ACTION = 'https://assets.mailerlite.com/jsonp/1512413/forms/189995689123513622/subscribe';
+
+const checklistItems = [
+  "Choose the right business structure (sole trader vs limited company) before you trade",
+  "Register your limited company correctly with Companies House",
+  "Register for Corporation Tax with HMRC within three months of trading",
+  "Open a dedicated business bank account. Never mix business and personal money.",
+  "Set up cloud accounting software (we recommend Xero) from day one",
+  "Understand the £90,000 VAT threshold and whether to register voluntarily",
+  "Decide how you'll pay yourself: salary, dividends, or a tax-efficient mix",
+  "Set up payroll and PAYE before your first payday (including director-only payroll)",
+  "Know your pension auto-enrolment duties before you hire",
+  "Put a simple system in place for capturing receipts and invoices",
+  "Set aside money for tax every month. Treat it as money you never had.",
+  "Track the key numbers for your stage: runway, burn rate, and cashflow",
+  "Note every filing deadline: accounts, Confirmation Statement, CT600, VAT",
+  "Keep records for at least six years, as HMRC requires",
+  "Get a financial partner in place before you actually need one",
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://beaconledger.com" },
+    { "@type": "ListItem", "position": 2, "name": "Resources", "item": "https://beaconledger.com/resources/startup-finance-checklist" },
+  ]
+};
+---
+
+<BaseLayout
+  title="Free Startup Finance Checklist | 15 Things to Get Right | Beacon & Ledger"
+  description="Download our free Startup Finance Checklist: 15 things every UK founder should get right before they start trading. From a Xero Partner and ACCA-qualified accountant."
+  structuredData={structuredData}
+>
+
+  <!-- Hero + form -->
+  <section class="py-16 lg:py-24" style="background-color: #15213C;">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+        <!-- Copy -->
+        <div>
+          <span
+            class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border mb-6"
+            style="border-color: rgba(83,233,197,0.5); color: #53E9C5; background: rgba(83,233,197,0.08);"
+          >
+            Free download
+          </span>
+          <h1
+            class="text-3xl lg:text-4xl font-bold text-white mb-5 leading-tight"
+            style="font-family: 'Plus Jakarta Sans', sans-serif;"
+          >
+            The Startup Finance Checklist
+          </h1>
+          <p class="text-lg text-white/75 leading-relaxed mb-6">
+            15 things to get right before you start trading. The practical, plain-English checklist
+            we wish every founder had on day one, from a certified Xero Partner and ACCA-qualified accountant.
+          </p>
+          <ul class="space-y-2.5">
+            {["Avoid the mistakes that cost founders thousands", "Hit every HMRC and Companies House deadline", "Start with financial foundations investors respect"].map(point => (
+              <li class="flex gap-3 text-sm text-white/80">
+                <span class="shrink-0 font-bold" style="color: #53E9C5;">✓</span>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Email capture form -->
+        <div class="bg-white rounded-2xl p-8 shadow-xl">
+          <h2 class="text-xl font-bold mb-2" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">
+            Get the checklist
+          </h2>
+          <p class="text-sm mb-6" style="color: #5C6478;">
+            Enter your email and we'll send it straight over. No spam, just clarity.
+          </p>
+
+          <form
+            action={MAILERLITE_FORM_ACTION}
+            method="POST"
+            target="_blank"
+            class="space-y-4"
+            data-lead-magnet="startup-finance-checklist"
+            aria-label="Download the Startup Finance Checklist"
+          >
+            <!-- Honeypot — hidden from real users -->
+            <div aria-hidden="true" style="position: absolute; left: -9999px;">
+              <label for="lm-website">Leave blank</label>
+              <input id="lm-website" type="text" name="_honeypot" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div>
+              <label for="lm-name" class="block text-xs font-semibold mb-1.5" style="color: #15213C;">
+                First name
+              </label>
+              <input
+                id="lm-name"
+                type="text"
+                name="fields[name]"
+                class="w-full rounded-lg border px-4 py-2.5 text-sm focus:outline-none focus:ring-2"
+                style="border-color: #e5e7eb; color: #15213C;"
+                placeholder="Your first name"
+              />
+            </div>
+            <div>
+              <label for="lm-email" class="block text-xs font-semibold mb-1.5" style="color: #15213C;">
+                Email *
+              </label>
+              <input
+                id="lm-email"
+                type="email"
+                name="fields[email]"
+                required
+                class="w-full rounded-lg border px-4 py-2.5 text-sm focus:outline-none focus:ring-2"
+                style="border-color: #e5e7eb; color: #15213C;"
+                placeholder="you@example.com"
+              />
+            </div>
+            <button
+              type="submit"
+              class="w-full font-semibold text-sm py-3 rounded-lg transition-all duration-150"
+              style="background-color: #53E9C5; color: #15213C;"
+            >
+              Send me the checklist
+            </button>
+            <p class="text-xs text-center" style="color: #8892a4;">
+              By downloading, you agree to receive occasional emails from Beacon &amp; Ledger.
+              Unsubscribe anytime. See our <a href="/privacy-policy" style="color: #53E9C5;">privacy policy</a>.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What's inside -->
+  <section class="py-16 bg-white" aria-labelledby="inside-heading">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12">
+      <h2 id="inside-heading" class="text-2xl font-bold mb-8" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">
+        What's inside
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+        {checklistItems.map((item, i) => (
+          <div class="flex gap-3">
+            <span
+              class="shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold"
+              style="background: rgba(83,233,197,0.15); color: #15213C;"
+            >
+              {i + 1}
+            </span>
+            <p class="text-sm leading-relaxed" style="color: #5C6478;">{item}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

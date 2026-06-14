@@ -1,0 +1,156 @@
+---
+/**
+ * Individual news article — /news/[slug]
+ * SSR (server-rendered on demand) so new articles appear without redeploys.
+ * Returns HTTP 404 for unknown slugs.
+ * Cache-Control: s-maxage=300 (5 min CDN cache).
+ * Insert format for News Scout: see news_articles table in Supabase project cwvcnnmpnqnltwswnayu.
+ */
+export const prerender = false;
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { supabase, type NewsArticle } from '../../lib/supabase';
+
+const { slug } = Astro.params;
+
+const { data: article, error } = await supabase
+  .from('news_articles')
+  .select('*')
+  .eq('slug', slug as string)
+  .single();
+
+if (error || !article) {
+  return new Response(null, { status: 404, statusText: 'Not Found' });
+}
+
+// Set CDN cache: 5 minutes stale-while-revalidate
+Astro.response.headers.set('Cache-Control', 's-maxage=300, stale-while-revalidate=60');
+
+const typedArticle = article as NewsArticle;
+
+const dateFmt = (d: string) =>
+  new Date(d).toLocaleDateString('en-GB', {
+    day: 'numeric', month: 'long', year: 'numeric',
+  });
+
+const SITE = 'https://beaconledger.com';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": typedArticle.title,
+  "description": typedArticle.summary,
+  "datePublished": typedArticle.published_at,
+  "dateModified": typedArticle.published_at,
+  "url": `${SITE}/news/${typedArticle.slug}`,
+  "publisher": {
+    "@type": "Organization",
+    "name": "Beacon & Ledger",
+    "url": SITE,
+  },
+  ...(typedArticle.source_url && typedArticle.source_name ? {
+    "citation": {
+      "@type": "CreativeWork",
+      "name": typedArticle.source_name,
+      "url": typedArticle.source_url,
+    }
+  } : {}),
+};
+
+const breadcrumbs = [
+  { name: "Home", href: "/" },
+  { name: "News & Insights", href: "/news" },
+  { name: typedArticle.title, href: `/news/${typedArticle.slug}` },
+];
+---
+
+<BaseLayout
+  title={`${typedArticle.title} | Beacon & Ledger`}
+  description={typedArticle.summary}
+  structuredData={structuredData}
+  breadcrumbs={breadcrumbs}
+>
+
+  <!-- Article header -->
+  <section class="py-16" style="background-color: #15213C;">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12">
+      {typedArticle.tags.length > 0 && (
+        <div class="flex flex-wrap gap-2 mb-4">
+          {typedArticle.tags.map(tag => (
+            <span
+              class="text-xs font-semibold px-2 py-1 rounded-full capitalize"
+              style="background: rgba(83,233,197,0.2); color: #53E9C5;"
+            >
+              {tag.replace(/-/g, ' ')}
+            </span>
+          ))}
+        </div>
+      )}
+      <h1
+        class="text-3xl lg:text-4xl font-bold text-white mb-4 leading-tight"
+        style="font-family: 'Plus Jakarta Sans', sans-serif;"
+      >
+        {typedArticle.title}
+      </h1>
+      <p class="text-base text-white/70 leading-relaxed mb-4">
+        {typedArticle.summary}
+      </p>
+      <div class="flex items-center gap-4 text-sm text-white/50">
+        <span>Published {dateFmt(typedArticle.published_at)}</span>
+        {typedArticle.source_name && typedArticle.source_url && (
+          <>
+            <span>·</span>
+            <span>
+              Source:{' '}
+              <a
+                href={typedArticle.source_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="underline hover:text-white/80 transition-colors"
+              >
+                {typedArticle.source_name}
+              </a>
+            </span>
+          </>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Article body -->
+  <article class="py-12 bg-white">
+    <div
+      class="max-w-3xl mx-auto px-6 lg:px-12 prose prose-slate max-w-none"
+      style="
+        --tw-prose-headings: #15213C;
+        --tw-prose-body: #374151;
+        --tw-prose-links: #15213C;
+        --tw-prose-bold: #15213C;
+        font-family: 'Inter', sans-serif;
+      "
+    >
+      <Fragment set:html={typedArticle.body_html} />
+    </div>
+  </article>
+
+  <!-- Back link + CTA -->
+  <section class="py-10 bg-white border-t" style="border-color: #e5e7eb;">
+    <div class="max-w-3xl mx-auto px-6 lg:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <a
+        href="/news"
+        class="text-sm font-medium transition-colors"
+        style="color: #5C6478;"
+      >
+        ← Back to News &amp; Insights
+      </a>
+      <a
+        href="/contact"
+        class="inline-flex items-center text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors"
+        style="background-color: #15213C; color: white;"
+      >
+        Got a question? Book a free call
+      </a>
+    </div>
+  </section>
+
+</BaseLayout>

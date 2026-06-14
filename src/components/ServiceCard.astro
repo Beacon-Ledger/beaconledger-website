@@ -1,0 +1,53 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  href: string;
+  featured?: boolean;
+}
+
+const { title, description, href, featured = false } = Astro.props;
+---
+
+{featured ? (
+  <!-- Featured client-type card (wider, more prominent) -->
+  <a
+    href={href}
+    class="group block rounded-xl p-8 border-2 transition-all duration-200 hover:shadow-lg"
+    style="border-color: #53E9C5; background: white;"
+  >
+    <h3
+      class="text-xl font-bold mb-3 group-hover:text-teal transition-colors"
+      style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+    >
+      {title}
+    </h3>
+    <p class="text-sm leading-relaxed mb-4" style="color: #5C6478;">
+      {description}
+    </p>
+    <span class="text-sm font-semibold" style="color: #53E9C5;">
+      Learn more →
+    </span>
+  </a>
+) : (
+  <!-- Standard service card -->
+  <a
+    href={href}
+    class="group block rounded-xl p-6 bg-white border transition-all duration-200 hover:shadow-md hover:border-teal/30"
+    style="border-color: #e5e7eb;"
+  >
+    <div class="w-full h-1 rounded-full mb-5" style="background-color: #15213C; opacity: 0.1;"></div>
+    <h3
+      class="text-base font-semibold mb-2 group-hover:text-teal transition-colors"
+      style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+    >
+      {title}
+    </h3>
+    <p class="text-sm leading-relaxed mb-4" style="color: #5C6478;">
+      {description}
+    </p>
+    <span class="text-xs font-semibold" style="color: #53E9C5;">
+      Find out more →
+    </span>
+  </a>
+)}

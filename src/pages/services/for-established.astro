@@ -1,0 +1,206 @@
+---
+/**
+ * Established businesses hub — /services/for-established
+ * Target keyword: "accountant for established businesses UK"
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BookingSection from '../../components/BookingSection.astro';
+
+const CALENDLY_URL = 'https://calendly.com/femi-dieni/1-to-1';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Accounting Services for Established Businesses, Beacon & Ledger",
+  "description": "Professional accounting and advisory services for established UK businesses. Bookkeeping, VAT, payroll, management accounts, corporation tax, and financial advisory.",
+  "provider": {
+    "@type": "AccountingService",
+    "name": "Beacon & Ledger Consulting Ltd",
+    "url": "https://beaconledger.com"
+  },
+  "areaServed": "United Kingdom",
+  "url": "https://beaconledger.com/services/for-established"
+};
+
+const services = [
+  { name: "Monthly bookkeeping", desc: "Accurate, real-time bookkeeping in Xero. Bank reconciliation, VAT coding, monthly close." },
+  { name: "VAT returns & MTD compliance", desc: "Quarterly VAT returns, Making Tax Digital submissions, and ongoing compliance support." },
+  { name: "Payroll management", desc: "Full payroll: PAYE, payslips, RTI, pension auto-enrolment. For teams of any size." },
+  { name: "Annual accounts & corporation tax", desc: "Statutory accounts and CT600 filed accurately and on time. No surprises." },
+  { name: "Management accounts", desc: "Monthly or quarterly reports that give you the financial clarity to make better decisions." },
+  { name: "Financial advisory", desc: "Strategic support: cashflow planning, cost structure, growth financing, and more." },
+];
+
+const faqs = [
+  {
+    q: "We already have an accountant. Why should we switch to Beacon & Ledger?",
+    a: "Many established businesses tell us their accountant is reactive: they only hear from them at year-end. We work as an ongoing financial partner, not just a compliance service. If your accountant isn't giving you monthly visibility or proactive advice, it's worth a conversation.",
+  },
+  {
+    q: "Can you take over mid-year from our current accountant?",
+    a: "Yes. We handle the transition, request your records from your previous accountant, and get you onto Xero with clean, up-to-date books. Most transitions are complete within 2 to 3 weeks.",
+  },
+  {
+    q: "What size of business do you work with?",
+    a: "Established businesses from sole traders to Ltd companies with 50+ employees. Our services scale with your complexity.",
+  },
+];
+---
+
+<BaseLayout
+  title="Accounting for Established Businesses UK | Beacon & Ledger"
+  description="Professional accounting and advisory for established UK businesses. Bookkeeping, VAT, payroll, management accounts, corporation tax. Xero Partner. ACCA-qualified. Book a free call."
+  structuredData={structuredData}
+>
+
+  <!-- Page hero -->
+  <section class="py-16 lg:py-24" style="background-color: #15213C;">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl">
+        <h1
+          class="text-4xl lg:text-5xl font-bold text-white mb-5"
+          style="font-family: 'Plus Jakarta Sans', sans-serif;"
+        >
+          Accounting and advisory for established businesses
+        </h1>
+        <p class="text-lg text-white/75 leading-relaxed mb-8">
+          Already trading, already growing? We handle the financial complexity: management accounts, multi-employee payroll, VAT groups, and more. You focus on what you do best.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <button
+            onclick={`bookCall('${CALENDLY_URL}'); return false;`}
+            class="inline-flex items-center justify-center font-semibold text-base px-7 py-3.5 rounded-lg transition-all duration-150 cursor-pointer"
+            style="background-color: #53E9C5; color: #15213C;"
+            type="button"
+          >
+            Book a free call
+          </button>
+          <a
+            href="/contact"
+            class="inline-flex items-center justify-center font-semibold text-base px-7 py-3.5 rounded-lg border-2 transition-all duration-150"
+            style="border-color: rgba(255,255,255,0.4); color: white;"
+          >
+            Get a quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services included -->
+  <section class="py-16 bg-white" aria-labelledby="established-services-heading">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <h2
+        id="established-services-heading"
+        class="text-2xl font-bold mb-8"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+      >
+        What we cover for established businesses
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {services.map(s => (
+          <div class="flex gap-4 p-5 rounded-xl border" style="border-color: #e5e7eb;">
+            <div class="shrink-0 w-2 h-2 rounded-full mt-2" style="background-color: #53E9C5;"></div>
+            <div>
+              <h3 class="font-semibold text-sm mb-1" style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;">{s.name}</h3>
+              <p class="text-sm leading-relaxed" style="color: #5C6478;">{s.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why B&L -->
+  <section class="py-16" style="background-color: #F4F5F7;" aria-labelledby="why-established-heading">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <h2
+        id="why-established-heading"
+        class="text-2xl font-bold mb-8"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+      >
+        A partner who understands your stage
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {[
+          {
+            title: "Proactive, not reactive",
+            desc: "We don't wait for year-end to talk to you. Monthly management accounts, quarterly check-ins, and always available for questions."
+          },
+          {
+            title: "Xero-first approach",
+            desc: "As a certified Xero Partner, we make sure your bookkeeping is clean, current, and accessible. Real-time visibility into your business."
+          },
+          {
+            title: "Scale without friction",
+            desc: "Whether you're adding employees, opening a new entity, or preparing for a trade sale, we have the expertise to support your growth."
+          }
+        ].map(item => (
+          <div class="bg-white rounded-xl p-6 border" style="border-color: #e5e7eb;">
+            <h3 class="font-bold text-base mb-2" style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;">{item.title}</h3>
+            <p class="text-sm leading-relaxed" style="color: #5C6478;">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <BookingSection
+    heading="Talk to us about your business"
+    subheading="Book a free 30-minute call. We'll understand your current situation and tell you exactly how we can help."
+  />
+
+  <!-- FAQ -->
+  <section class="py-16 bg-white" aria-labelledby="faq-established-heading">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12">
+      <h2
+        id="faq-established-heading"
+        class="text-2xl font-bold mb-8"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+      >
+        Common questions
+      </h2>
+
+      <script type="application/ld+json" set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": faqs.map(f => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a }
+        }))
+      })} />
+
+      <div class="space-y-6">
+        {faqs.map(faq => (
+          <div class="border-b pb-6" style="border-color: #e5e7eb;">
+            <h3 class="font-semibold text-base mb-2" style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;">{faq.q}</h3>
+            <p class="text-sm leading-relaxed" style="color: #5C6478;">{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA banner -->
+  <section class="py-14" style="background-color: #53E9C5;">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12 text-center">
+      <h2 class="text-2xl font-bold mb-3" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">
+        Ready to work with an accountant who actually shows up?
+      </h2>
+      <p class="text-sm mb-6" style="color: rgba(21,33,60,0.7);">
+        Free 30-minute call. No commitment required.
+      </p>
+      <button
+        onclick={`bookCall('${CALENDLY_URL}'); return false;`}
+        class="inline-flex items-center font-semibold text-base px-8 py-3.5 rounded-lg transition-all duration-150 cursor-pointer"
+        style="background-color: #15213C; color: white;"
+        type="button"
+      >
+        Book a free call
+      </button>
+    </div>
+  </section>
+
+</BaseLayout>

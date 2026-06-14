@@ -1,0 +1,197 @@
+---
+/**
+ * Services overview — /services
+ * Hub page linking to all service pages, with client-type entry points first (NN-7).
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import BookingSection from '../../components/BookingSection.astro';
+
+const CALENDLY_URL = 'https://calendly.com/femi-dieni/1-to-1';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://beaconledger.com" },
+    { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://beaconledger.com/services" },
+  ]
+};
+
+const clientTypeServices = [
+  {
+    title: "For Startups →",
+    description: "From incorporation and Xero setup to your first fundraise. We're the financial partner every startup founder needs from day one.",
+    href: "/services/for-startups",
+    featured: true,
+  },
+  {
+    title: "For Established Businesses →",
+    description: "Already trading and growing? We handle the financial complexity: management accounts, payroll teams, multi-entity structures. You focus on the business.",
+    href: "/services/for-established",
+    featured: true,
+  },
+];
+
+const allServices = [
+  {
+    title: "Bookkeeping",
+    description: "Xero-first bookkeeping. Reconciliation, coding, and reporting. Accurate and current every month.",
+    href: "/services/bookkeeping",
+  },
+  {
+    title: "VAT Returns & MTD",
+    description: "VAT registration, quarterly returns, and Making Tax Digital compliance handled for you.",
+    href: "/services/vat-returns",
+  },
+  {
+    title: "Payroll",
+    description: "PAYE runs, payslips, RTI submissions, and pension auto-enrolment. Accurate, on time, every time.",
+    href: "/services/payroll",
+  },
+  {
+    title: "Corporation Tax",
+    description: "Annual accounts and CT600 filing. Plain English explanations, no surprises.",
+    href: "/services/corporation-tax",
+  },
+  {
+    title: "Management Accounts",
+    description: "Monthly management accounts that tell you where your business actually stands, and what to do next.",
+    href: "/services/management-accounts",
+  },
+  {
+    title: "Business Advisory",
+    description: "Strategic financial guidance from an advisor who knows startups. Ongoing partnership, not one-off filing.",
+    href: "/services/business-advisory",
+  },
+];
+---
+
+<BaseLayout
+  title="Services | Beacon & Ledger, Startup Accountants UK"
+  description="Accounting and advisory services for UK startups and established businesses. Bookkeeping, VAT, payroll, corporation tax, and management accounts. Xero Partner. Book a free call."
+  structuredData={structuredData}
+>
+
+  <!-- Page hero -->
+  <section class="py-16 lg:py-20" style="background-color: #15213C;">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl">
+        <h1
+          class="text-4xl lg:text-5xl font-bold text-white mb-5"
+          style="font-family: 'Plus Jakarta Sans', sans-serif;"
+        >
+          Services built for founders and growing businesses
+        </h1>
+        <p class="text-lg text-white/70 leading-relaxed mb-8">
+          Whether you're just starting out or scaling fast, we have the right service and the right approach. Start with your business type, or browse by service below.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <button
+            onclick={`bookCall('${CALENDLY_URL}'); return false;`}
+            class="inline-flex items-center justify-center font-semibold text-base px-7 py-3.5 rounded-lg transition-all duration-150 cursor-pointer"
+            style="background-color: #53E9C5; color: #15213C;"
+            type="button"
+          >
+            Book a free call
+          </button>
+          <a
+            href="/contact"
+            class="inline-flex items-center justify-center font-semibold text-base px-7 py-3.5 rounded-lg border-2 transition-all duration-150"
+            style="border-color: rgba(255,255,255,0.4); color: white;"
+          >
+            Get a quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Client-type entry (NN-7) -->
+  <section class="py-16" style="background-color: #F4F5F7;" aria-labelledby="services-by-type-heading">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <h2
+        id="services-by-type-heading"
+        class="text-2xl font-bold mb-8"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+      >
+        Find the right fit for your business
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+        {clientTypeServices.map(s => (
+          <ServiceCard title={s.title} description={s.description} href={s.href} featured={true} />
+        ))}
+      </div>
+
+      <!-- All services grid -->
+      <h2
+        class="text-2xl font-bold mb-8"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+      >
+        Browse all services
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {allServices.map(s => (
+          <ServiceCard title={s.title} description={s.description} href={s.href} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- How we work — 3 steps -->
+  <section class="py-16 bg-white" aria-labelledby="how-we-work-heading">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <h2
+        id="how-we-work-heading"
+        class="text-2xl font-bold mb-10"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+      >
+        How we work with clients
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {[
+          { step: "01", title: "Discovery call", desc: "A free 30-minute conversation to understand your business, your stage, and what you need. No obligation." },
+          { step: "02", title: "We get set up", desc: "We onboard you to Xero, migrate your data, and configure everything. Most clients are live within 5 business days." },
+          { step: "03", title: "Ongoing partnership", desc: "Monthly bookkeeping, quarterly reporting, and always-available advice. We're your finance team, not just your filing service." },
+        ].map(item => (
+          <div class="flex gap-5">
+            <div
+              class="text-3xl font-bold shrink-0 leading-none"
+              style="font-family: 'Plus Jakarta Sans', sans-serif; color: #53E9C5;"
+            >
+              {item.step}
+            </div>
+            <div>
+              <h3 class="font-bold text-base mb-2" style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;">{item.title}</h3>
+              <p class="text-sm leading-relaxed" style="color: #5C6478;">{item.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking section -->
+  <BookingSection />
+
+  <!-- CTA banner -->
+  <section class="py-14" style="background-color: #53E9C5;">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12 text-center">
+      <h2 class="text-2xl font-bold mb-3" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">
+        Not sure which service you need?
+      </h2>
+      <p class="text-sm mb-6" style="color: rgba(21,33,60,0.7);">
+        Book a free call. We'll work it out together.
+      </p>
+      <button
+        onclick={`bookCall('${CALENDLY_URL}'); return false;`}
+        class="inline-flex items-center font-semibold text-base px-8 py-3.5 rounded-lg transition-all duration-150 cursor-pointer"
+        style="background-color: #15213C; color: white;"
+        type="button"
+      >
+        Book a free call
+      </button>
+    </div>
+  </section>
+
+</BaseLayout>

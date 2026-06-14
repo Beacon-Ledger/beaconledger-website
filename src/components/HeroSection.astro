@@ -1,0 +1,149 @@
+---
+/**
+ * HeroSection — homepage hero with board-approved H1, dual CTAs, trust signals.
+ * H1 is locked: "Your startup's financial partner from day one." (board approved)
+ * Hero background: Salford Quays / Manchester waterfront at night (Pexels 6199030, free commercial use).
+ */
+
+const CALENDLY_URL = 'https://calendly.com/femi-dieni/1-to-1';
+---
+
+<section
+  class="relative pt-12 pb-20 lg:pt-16 lg:pb-28 min-h-[85vh] flex items-center overflow-hidden"
+  aria-labelledby="hero-heading"
+>
+  <!-- Hero background image: Salford Quays at night (Pexels 6199030) -->
+  <picture>
+    <source
+      media="(min-width: 829px)"
+      srcset="/images/hero-1920.webp"
+      type="image/webp"
+    />
+    <source
+      media="(max-width: 828px)"
+      srcset="/images/hero-828.webp"
+      type="image/webp"
+    />
+    <img
+      src="/images/hero-1920.webp"
+      alt=""
+      aria-hidden="true"
+      class="absolute inset-0 w-full h-full object-cover object-center"
+      fetchpriority="high"
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+
+  <!-- Navy overlay at 72% opacity — keeps H1 and CTA fully readable over the night cityscape -->
+  <div
+    class="absolute inset-0 pointer-events-none"
+    style="background-color: rgba(21,33,60,0.72);"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Soft teal glow accent — right side (translate keeps it clipped within overflow-x:hidden) -->
+  <div
+    class="absolute right-0 top-1/2 w-64 sm:w-[480px] h-64 sm:h-[480px] rounded-full pointer-events-none"
+    style="background: radial-gradient(circle, rgba(83,233,197,0.12) 0%, transparent 70%); transform: translate(30%, -50%); filter: blur(40px);"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-12 w-full">
+    <div class="max-w-3xl">
+
+      <!-- Xero Partner badge above/beside H1 — NN-9 -->
+      <div class="mb-6">
+        <span
+          class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border"
+          style="border-color: rgba(83,233,197,0.5); color: #53E9C5; background: rgba(83,233,197,0.08);"
+        >
+          <!-- [PLACEHOLDER: swap for Xero partner SVG badge when available] -->
+          &#10003; Xero Partner &amp; Certified Advisor
+        </span>
+      </div>
+
+      <!-- Board-approved H1 — do not change text -->
+      <h1
+        id="hero-heading"
+        class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight tracking-tight mb-6"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #ffffff;"
+      >
+        Your startup's financial partner from day one.
+      </h1>
+
+      <!-- Subheading: credentials + geography -->
+      <p class="text-lg lg:text-xl text-white/75 leading-relaxed mb-8 max-w-2xl">
+        ACCA-qualified. Xero Partner. Here from your first incorporation to your first fundraise.
+        We're the accountants startup founders actually talk to.
+      </p>
+
+      <!-- Dual CTAs — both required above fold (NN-4) -->
+      <div class="flex flex-col sm:flex-row gap-4">
+
+        <!-- Primary CTA: commitment-ready visitor -->
+        <button
+          onclick={`bookCall('${CALENDLY_URL}'); return false;`}
+          class="inline-flex items-center justify-center font-semibold text-base px-7 py-3.5 rounded-lg transition-all duration-150 cursor-pointer"
+          style="background-color: #53E9C5; color: #15213C;"
+          type="button"
+        >
+          Book a free call
+        </button>
+
+        <!-- Secondary CTA: browser / low-commitment -->
+        <a
+          href="/services"
+          class="inline-flex items-center justify-center font-semibold text-base px-7 py-3.5 rounded-lg border-2 transition-all duration-150"
+          style="border-color: rgba(255,255,255,0.4); color: white;"
+        >
+          See how we work &rarr;
+        </a>
+      </div>
+
+      <!-- Social proof micro-line -->
+      <p class="mt-6 text-sm text-white/50">
+        Free 30-minute call &middot; No obligation &middot; Based in Manchester, working UK-wide
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Stats bar — teal numbers on dark navy, sits between hero and trust bar -->
+<div style="background-color: #0f1a30;">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 py-10">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
+
+      <div>
+        <p class="text-4xl lg:text-5xl font-bold" style="color: #53E9C5; font-family: 'Plus Jakarta Sans', sans-serif;">5+</p>
+        <p class="text-sm font-medium mt-1" style="color: rgba(255,255,255,0.7);">Years experience</p>
+      </div>
+
+      <div>
+        <p class="text-4xl lg:text-5xl font-bold" style="color: #53E9C5; font-family: 'Plus Jakarta Sans', sans-serif;">&#10003;</p>
+        <p class="text-sm font-medium mt-1" style="color: rgba(255,255,255,0.7);">Xero Certified Partner</p>
+      </div>
+
+      <div>
+        <p class="text-4xl lg:text-5xl font-bold" style="color: #53E9C5; font-family: 'Plus Jakarta Sans', sans-serif;">30min</p>
+        <p class="text-sm font-medium mt-1" style="color: rgba(255,255,255,0.7);">Response time</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- SVG wave divider — transitions from the dark navy stats bar into the trust bar below -->
+<div style="background-color: white; line-height: 0;" aria-hidden="true">
+  <svg
+    viewBox="0 0 1440 64"
+    xmlns="http://www.w3.org/2000/svg"
+    preserveAspectRatio="none"
+    style="display: block; width: 100%; height: 64px; transform: scaleY(-1);"
+  >
+    <path
+      d="M0,32 C240,64 480,0 720,32 C960,64 1200,0 1440,32 L1440,64 L0,64 Z"
+      fill="#0f1a30"
+    />
+  </svg>
+</div>

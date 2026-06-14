@@ -1,0 +1,54 @@
+---
+/**
+ * Management accounts service — /services/management-accounts
+ * Target keywords: "management accounts for startups", "monthly financial reporting".
+ */
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+
+const included = [
+  { name: "Monthly P&L and balance sheet", desc: "Clear management accounts each month so you always know how the business is performing." },
+  { name: "Cashflow reporting", desc: "Where your cash is going and what's coming. The number that actually keeps founders up at night." },
+  { name: "KPI tracking", desc: "The handful of metrics that matter for your stage: burn rate, runway, margins, MRR." },
+  { name: "Budget vs actual", desc: "We compare performance against your plan so you can course-correct early, not late." },
+  { name: "Investor-ready reporting", desc: "Reports your board and investors can actually read and trust during fundraising." },
+  { name: "A monthly conversation", desc: "We don't just send a PDF. We talk you through what the numbers mean and what to do next." },
+];
+
+const whyPoints = [
+  "Management accounts turn your bookkeeping into decisions. They're the difference between recording the past and steering the future.",
+  "We translate the numbers into plain English and tell you what to actually do about them.",
+  "Real-time Xero data means your reports reflect this month, not last quarter.",
+  "Investor-ready from day one. When you raise, your reporting is already board-grade.",
+  "A genuine financial partner reviewing your business monthly, not an annual compliance check.",
+];
+
+const faqs = [
+  { q: "What are management accounts?", a: "Management accounts are regular (usually monthly) financial reports, typically a profit and loss, balance sheet, and cashflow, produced to help you run the business. Unlike statutory year-end accounts, they're for you, not HMRC, and they're about decisions, not compliance." },
+  { q: "Does my startup really need management accounts?", a: "If you're making decisions about hiring, spending, pricing, or fundraising, then yes. Flying on year-old annual accounts means you're always reacting late. Monthly management accounts give you the visibility to act early, and they're essential once you're raising or scaling." },
+  { q: "How are management accounts different from bookkeeping?", a: "Bookkeeping records and reconciles your transactions. Management accounts take that data and turn it into insight: performance against budget, cashflow forecasts, and the KPIs for your stage. Good bookkeeping is the input; management accounts are the output you actually use." },
+  { q: "Will this help me with fundraising?", a: "Significantly. Investors expect clean, consistent monthly reporting and a founder who knows their numbers. We produce investor-ready management accounts and help you present them confidently, which builds credibility in a raise." },
+  { q: "How often will I get my management accounts?", a: "Monthly for most clients, usually within a couple of weeks of month end. We pair the reports with a conversation so the numbers actually inform your next move, rather than sitting unread in your inbox." },
+];
+
+const related = [
+  { label: "Bookkeeping", href: "/services/bookkeeping" },
+  { label: "Business advisory", href: "/services/business-advisory" },
+  { label: "Corporation tax", href: "/services/corporation-tax" },
+  { label: "For startups", href: "/services/for-startups" },
+];
+---
+
+<ServiceLayout
+  title="Management Accounts for Startups | Monthly Financial Reporting | Beacon & Ledger"
+  description="Monthly management accounts and financial reporting for UK startups. P&L, cashflow, KPIs, and budget-vs-actual, investor-ready and explained in plain English. Book a free call."
+  path="/services/management-accounts"
+  serviceName="Management Accounts"
+  heading="Management accounts that drive real decisions"
+  intro="Annual accounts tell you what happened a year ago. Management accounts tell you what's happening now, and what to do about it. We produce clear monthly reporting, track the KPIs that matter for your stage, and talk you through the numbers."
+  included={included}
+  whyPoints={whyPoints}
+  faqs={faqs}
+  related={related}
+  bookingSubheading="Want real visibility on your numbers? Book a free call and we'll show you what monthly reporting looks like."
+  ctaHeading="See your business clearly, every month"
+/>
