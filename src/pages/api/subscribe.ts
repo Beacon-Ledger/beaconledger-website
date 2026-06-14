@@ -5,6 +5,7 @@ import type { APIRoute } from 'astro';
 const BREVO_API_KEY = import.meta.env.BREVO_API_KEY as string;
 const BREVO_LEAD_MAGNET_LIST_ID = Number(import.meta.env.BREVO_LEAD_MAGNET_LIST_ID);
 const BREVO_NEWSLETTER_LIST_ID = Number(import.meta.env.BREVO_NEWSLETTER_LIST_ID);
+const BREVO_ORDINECT_WAITLIST_LIST_ID = Number(import.meta.env.BREVO_ORDINECT_WAITLIST_LIST_ID);
 
 // Optional: Brevo template ID for the lead-magnet welcome email
 const BREVO_LEAD_MAGNET_TEMPLATE_ID = Number(import.meta.env.BREVO_LEAD_MAGNET_TEMPLATE_ID) || 0;
@@ -62,12 +63,10 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   // Determine which Brevo list to add the contact to
-  // TODO: Create a dedicated Brevo list for Ordinect waitlist signups.
-  // For now, ordinect-waitlist maps to the lead magnet list (ID 3) as a temporary measure.
   const listId = list === 'lead-magnet'
     ? BREVO_LEAD_MAGNET_LIST_ID
     : list === 'ordinect-waitlist'
-      ? (BREVO_LEAD_MAGNET_LIST_ID || 3)
+      ? BREVO_ORDINECT_WAITLIST_LIST_ID
       : BREVO_NEWSLETTER_LIST_ID;
 
   if (!listId) {
