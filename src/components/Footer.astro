@@ -35,8 +35,8 @@ const EMAIL = 'hello@beaconledger.com';
           name="email"
           required
           placeholder="you@example.com"
-          class="rounded-lg px-4 py-2.5 text-sm text-navy bg-white w-full sm:w-72 focus:outline-none focus:ring-2"
-          style="color: #15213C;"
+          class="nl-email-input rounded-lg px-4 py-2.5 text-sm w-full sm:w-72 focus:outline-none focus:ring-2"
+          style="background-color: rgba(255,255,255,0.1); color: #ffffff; border: 1px solid rgba(255,255,255,0.2);"
         />
         <button
           id="nl-submit-btn"
@@ -48,6 +48,7 @@ const EMAIL = 'hello@beaconledger.com';
         </button>
       </form>
       <p id="nl-status" class="text-xs mt-2 lg:mt-0 lg:ml-4" style="color: rgba(255,255,255,0.5); min-height: 1.25rem;"></p>
+      <p id="nl-success" class="hidden text-sm font-semibold" style="color: #53E9C5;">You are subscribed! Welcome aboard.</p>
     </div>
   </div>
 
@@ -139,6 +140,25 @@ const EMAIL = 'hello@beaconledger.com';
   </div>
 </footer>
 
+<style>
+  .nl-email-input::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+  }
+  .nl-email-input:focus {
+    color: #ffffff;
+    border-color: #53E9C5;
+    ring-color: #53E9C5;
+  }
+  .nl-email-input:-webkit-autofill,
+  .nl-email-input:-webkit-autofill:hover,
+  .nl-email-input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #ffffff;
+    -webkit-box-shadow: 0 0 0px 1000px rgba(255,255,255,0.1) inset;
+    transition: background-color 5000s ease-in-out 0s;
+    caret-color: #ffffff;
+  }
+</style>
+
 <script>
   const nlForm = document.getElementById('newsletter-form') as HTMLFormElement;
   if (nlForm) {
@@ -162,9 +182,12 @@ const EMAIL = 'hello@beaconledger.com';
         });
         const data = await res.json();
         if (data.ok) {
-          status.textContent = 'You are subscribed! Welcome aboard.';
-          status.style.color = '#53E9C5';
           nlForm.reset();
+          nlForm.style.display = 'none';
+          status.style.display = 'none';
+          const success = document.getElementById('nl-success') as HTMLElement;
+          success.classList.remove('hidden');
+          return;
         } else {
           status.textContent = data.error || 'Something went wrong. Please try again.';
           status.style.color = '#f87171';

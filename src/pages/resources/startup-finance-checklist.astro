@@ -87,6 +87,12 @@ const structuredData = {
             Enter your email and we'll send it straight over. No spam, just clarity.
           </p>
 
+          <div id="lm-success" class="hidden text-center py-8">
+            <div class="text-4xl mb-3">✉️</div>
+            <h3 class="text-lg font-bold mb-2" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">Check your inbox!</h3>
+            <p class="text-sm" style="color: #5C6478;">The checklist is on its way. If you don't see it, check your spam folder.</p>
+          </div>
+
           <form
             id="lead-magnet-form"
             class="space-y-4"
@@ -163,9 +169,11 @@ const structuredData = {
                 });
                 const data = await res.json();
                 if (data.ok) {
-                  status.textContent = 'Check your inbox — the checklist is on its way!';
-                  status.style.color = '#059669';
                   lmForm.reset();
+                  lmForm.style.display = 'none';
+                  const success = document.getElementById('lm-success') as HTMLElement;
+                  success.classList.remove('hidden');
+                  return;
                 } else {
                   status.textContent = data.error || 'Something went wrong. Please try again.';
                   status.style.color = '#dc2626';
