@@ -2,14 +2,11 @@
 /**
  * Footer — 4-column on desktop, stacked on mobile.
  * Contains credentials, links, contact info.
+ * Newsletter form submits to /api/subscribe (Brevo) via client-side fetch.
  */
 
 const PHONE = '07983 027099';
 const EMAIL = 'hello@beaconledger.com';
-
-// [PLACEHOLDER: replace with the real MailerLite newsletter embedded-form action URL
-//  (or wire via the MailerLite MCP connector). Create a "Newsletter" group + form.]
-const NEWSLETTER_FORM_ACTION = 'https://assets.mailerlite.com/jsonp/1512413/forms/190261639622166359/subscribe';
 ---
 
 <footer class="bg-navy text-white" style="background-color: #15213C;">
@@ -21,9 +18,7 @@ const NEWSLETTER_FORM_ACTION = 'https://assets.mailerlite.com/jsonp/1512413/form
         <p class="text-white/60 text-sm">No spam, just clarity. Occasional plain-English updates for founders.</p>
       </div>
       <form
-        action={NEWSLETTER_FORM_ACTION}
-        method="POST"
-        target="_blank"
+        id="newsletter-form"
         class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto"
         data-newsletter
         aria-label="Newsletter signup"
@@ -37,13 +32,14 @@ const NEWSLETTER_FORM_ACTION = 'https://assets.mailerlite.com/jsonp/1512413/form
         <input
           id="nl-email"
           type="email"
-          name="fields[email]"
+          name="email"
           required
           placeholder="you@example.com"
           class="rounded-lg px-4 py-2.5 text-sm text-navy bg-white w-full sm:w-72 focus:outline-none focus:ring-2"
           style="color: #15213C;"
         />
         <button
+          id="nl-submit-btn"
           type="submit"
           class="bg-teal text-navy text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-teal-dark transition-colors whitespace-nowrap"
           style="background-color: #53E9C5; color: #15213C;"
@@ -51,6 +47,7 @@ const NEWSLETTER_FORM_ACTION = 'https://assets.mailerlite.com/jsonp/1512413/form
           Subscribe
         </button>
       </form>
+      <p id="nl-status" class="text-xs mt-2 lg:mt-0 lg:ml-4" style="color: rgba(255,255,255,0.5); min-height: 1.25rem;"></p>
     </div>
   </div>
 
@@ -141,3 +138,44 @@ const NEWSLETTER_FORM_ACTION = 'https://assets.mailerlite.com/jsonp/1512413/form
     </div>
   </div>
 </footer>
+
+<script>
+  const nlForm = document.getElementById('newsletter-form') as HTMLFormElement;
+  if (nlForm) {
+    nlForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const honeypot = (nlForm.querySelector('[name="_honeypot"]') as HTMLInputElement).value;
+      if (honeypot) return; // bot trap
+
+      const email = (nlForm.querySelector('[name="email"]') as HTMLInputElement).value.trim();
+      const btn = document.getElementById('nl-submit-btn') as HTMLButtonElement;
+      const status = document.getElementById('nl-status') as HTMLElement;
+
+      btn.disabled = true;
+      btn.textContent = 'Subscribing...';
+
+      try {
+        const res = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, list: 'newsletter' }),
+        });
+        const data = await res.json();
+        if (data.ok) {
+          status.textContent = 'You are subscribed! Welcome aboard.';
+          status.style.color = '#53E9C5';
+          nlForm.reset();
+        } else {
+          status.textContent = data.error || 'Something went wrong. Please try again.';
+          status.style.color = '#f87171';
+        }
+      } catch {
+        status.textContent = 'Network error. Please try again.';
+        status.style.color = '#f87171';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Subscribe';
+      }
+    });
+  }
+</script>

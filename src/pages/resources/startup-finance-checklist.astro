@@ -3,19 +3,13 @@
  * Lead magnet landing page — /resources/startup-finance-checklist
  * Email capture gating a downloadable "Startup Finance Checklist" PDF.
  *
- * [PLACEHOLDER — wire up before launch]
- *   1. Create a MailerLite group + embedded form for this lead magnet.
- *      Replace MAILERLITE_FORM_ACTION below with the form's action URL
- *      (or wire via the MailerLite MCP connector — see CLAUDE.md / handover notes).
- *   2. Set up a MailerLite automation that emails the PDF on signup,
- *      OR host the PDF at /downloads/startup-finance-checklist.pdf and
- *      reveal the link on success.
- *   3. Add the real PDF to /public/downloads/startup-finance-checklist.pdf.
+ * Form submits to /api/subscribe (Brevo) via client-side fetch.
+ * The API route adds the contact to the lead-magnet list and triggers
+ * the welcome/delivery email template.
+ *
+ * TODO: Add the real PDF to /public/downloads/startup-finance-checklist.pdf.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
-
-// [PLACEHOLDER: replace with real MailerLite embedded-form action URL]
-const MAILERLITE_FORM_ACTION = 'https://assets.mailerlite.com/jsonp/1512413/forms/189995689123513622/subscribe';
 
 const checklistItems = [
   "Choose the right business structure (sole trader vs limited company) before you trade",
@@ -94,9 +88,7 @@ const structuredData = {
           </p>
 
           <form
-            action={MAILERLITE_FORM_ACTION}
-            method="POST"
-            target="_blank"
+            id="lead-magnet-form"
             class="space-y-4"
             data-lead-magnet="startup-finance-checklist"
             aria-label="Download the Startup Finance Checklist"
@@ -114,7 +106,7 @@ const structuredData = {
               <input
                 id="lm-name"
                 type="text"
-                name="fields[name]"
+                name="name"
                 class="w-full rounded-lg border px-4 py-2.5 text-sm focus:outline-none focus:ring-2"
                 style="border-color: #e5e7eb; color: #15213C;"
                 placeholder="Your first name"
@@ -127,7 +119,7 @@ const structuredData = {
               <input
                 id="lm-email"
                 type="email"
-                name="fields[email]"
+                name="email"
                 required
                 class="w-full rounded-lg border px-4 py-2.5 text-sm focus:outline-none focus:ring-2"
                 style="border-color: #e5e7eb; color: #15213C;"
@@ -136,16 +128,57 @@ const structuredData = {
             </div>
             <button
               type="submit"
+              id="lm-submit-btn"
               class="w-full font-semibold text-sm py-3 rounded-lg transition-all duration-150"
               style="background-color: #53E9C5; color: #15213C;"
             >
               Send me the checklist
             </button>
-            <p class="text-xs text-center" style="color: #8892a4;">
+            <p id="lm-status" class="text-xs text-center" style="color: #8892a4;">
               By downloading, you agree to receive occasional emails from Beacon &amp; Ledger.
               Unsubscribe anytime. See our <a href="/privacy-policy" style="color: #53E9C5;">privacy policy</a>.
             </p>
           </form>
+
+          <script>
+            const lmForm = document.getElementById('lead-magnet-form') as HTMLFormElement;
+            lmForm.addEventListener('submit', async (e) => {
+              e.preventDefault();
+              const honeypot = (lmForm.querySelector('[name="_honeypot"]') as HTMLInputElement).value;
+              if (honeypot) return; // bot trap
+
+              const email = (lmForm.querySelector('[name="email"]') as HTMLInputElement).value.trim();
+              const name = (lmForm.querySelector('[name="name"]') as HTMLInputElement).value.trim();
+              const btn = document.getElementById('lm-submit-btn') as HTMLButtonElement;
+              const status = document.getElementById('lm-status') as HTMLElement;
+
+              btn.disabled = true;
+              btn.textContent = 'Sending...';
+
+              try {
+                const res = await fetch('/api/subscribe', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ email, name, list: 'lead-magnet' }),
+                });
+                const data = await res.json();
+                if (data.ok) {
+                  status.textContent = 'Check your inbox — the checklist is on its way!';
+                  status.style.color = '#059669';
+                  lmForm.reset();
+                } else {
+                  status.textContent = data.error || 'Something went wrong. Please try again.';
+                  status.style.color = '#dc2626';
+                }
+              } catch {
+                status.textContent = 'Network error. Please try again.';
+                status.style.color = '#dc2626';
+              } finally {
+                btn.disabled = false;
+                btn.textContent = 'Send me the checklist';
+              }
+            });
+          </script>
         </div>
       </div>
     </div>
