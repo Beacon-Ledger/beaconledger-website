@@ -93,14 +93,8 @@ const breadcrumbSchema =
     <Footer />
     <Analytics />
 
-    <!-- Chatbase AI Chat Widget (bottom-right) -->
-    <script is:inline>
-      window.embeddedChatbotConfig = {
-        chatbotId: "ZQ-k9gevKlOekZ2cch8BA",
-        domain: "www.chatbase.co"
-      }
-    </script>
-    <script is:inline src="https://www.chatbase.co/embed.min.js" defer></script>
+    <!-- Chatbase AI Chat Widget — loaded from public/chatbase.js to bypass Astro script handling -->
+    <script is:inline src="/chatbase.js"></script>
 
     <!-- WhatsApp floating contact button — on all pages -->
     <a

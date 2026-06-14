@@ -30,58 +30,64 @@ const structuredData = {
 
 const painPoints = [
   {
-    icon: "🔀",
-    title: "Juggling multiple systems",
-    desc: "Your client data lives in spreadsheets, emails, Xero, and three other tools. Nothing talks to each other."
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>`,
+    title: "Disconnected systems",
+    desc: "Client data scattered across spreadsheets, emails, Xero, and three other tools that never talk to each other."
   },
   {
-    icon: "⏰",
-    title: "Missed deadlines",
-    desc: "Filing dates creep up. You find out a return is overdue when HMRC sends a penalty notice, not before."
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`,
+    title: "Deadlines that ambush you",
+    desc: "You find out a return is overdue when HMRC sends a penalty notice. By then it is too late."
   },
   {
-    icon: "📝",
-    title: "Manual data entry",
-    desc: "You are re-keying the same information across systems. It is slow, error-prone, and soul-destroying."
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>`,
+    title: "Endless re-keying",
+    desc: "The same client information typed into four different systems. Slow, error-prone, and completely avoidable."
   },
   {
-    icon: "🔍",
-    title: "No real-time visibility",
-    desc: "You cannot answer 'how is the practice doing?' without digging through reports. Your team cannot either."
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`,
+    title: "Flying blind",
+    desc: "You cannot answer 'how is the practice doing?' without an hour of digging through reports."
   },
 ];
 
 const features = [
   {
-    icon: "🔗",
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>`,
     title: "Xero & Sage Integration",
-    desc: "Two-way sync with Xero and Sage. No double entry. Client financials flow straight into your practice dashboard."
+    desc: "Two-way sync. Zero double entry."
   },
   {
-    icon: "🔒",
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`,
     title: "Client Portal",
-    desc: "Secure document sharing and messaging. Clients upload, you review. No more chasing attachments over email."
+    desc: "Secure uploads, messaging, no more email chase."
   },
   {
-    icon: "✅",
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`,
     title: "Compliance Tracker",
-    desc: "Never miss a filing deadline again. Automatic alerts for VAT, CT600, confirmation statements, and more."
+    desc: "Never miss a VAT, CT600, or SA deadline again."
   },
   {
-    icon: "⚡",
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`,
     title: "Automated Workflows",
-    desc: "Recurring tasks on autopilot. Onboarding checklists, monthly bookkeeping runs, year-end procedures — templated and tracked."
+    desc: "Onboarding, month-end, year-end. Templated and tracked."
   },
   {
-    icon: "📊",
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>`,
     title: "Real-Time Dashboards",
-    desc: "Practice performance at a glance. Revenue, utilisation, deadlines, and client health — all in one view."
+    desc: "Revenue, utilisation, deadlines at a glance."
   },
   {
-    icon: "👥",
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`,
     title: "Team Management",
-    desc: "Assign, track, and review work across your team. See who is working on what, and where bottlenecks are forming."
+    desc: "See who is doing what. Spot bottlenecks instantly."
   },
+];
+
+const steps = [
+  { num: "01", title: "Connect", desc: "Link your Xero or Sage account and import your client list. Five minutes, not five days." },
+  { num: "02", title: "Automate", desc: "Set up workflows, compliance alerts, and recurring tasks. Let the platform handle the admin." },
+  { num: "03", title: "Grow", desc: "With operations on autopilot, focus on advisory, business development, and scaling your firm." },
 ];
 ---
 
@@ -96,64 +102,57 @@ const features = [
 >
 
   <!-- Hero section -->
-  <section class="py-16 lg:py-24" style="background-color: #15213C;">
-    <div class="max-w-7xl mx-auto px-6 lg:px-12">
-      <div class="max-w-3xl">
-        <span
-          class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border mb-6"
-          style="border-color: rgba(83,233,197,0.5); color: #53E9C5; background: rgba(83,233,197,0.08);"
-        >
-          Coming Soon — Join the Waitlist
-        </span>
+  <section class="ordinect-hero">
+    <div class="ordinect-hero-bg"></div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+      <div class="max-w-4xl mx-auto text-center py-24 lg:py-36">
+        <p class="ordinect-hero-tag">INTRODUCING ORDINECT</p>
 
-        <h1
-          class="text-4xl lg:text-5xl font-bold text-white mb-5"
-          style="font-family: 'Plus Jakarta Sans', sans-serif;"
-        >
-          Ordinect — Practice Management Built by Accountants
+        <h1 class="ordinect-hero-h1">
+          The <span class="ordinect-gradient-text">Next Generation</span> Practice Management Platform
         </h1>
-        <p class="text-lg text-white/75 leading-relaxed mb-8">
-          The all-in-one platform that connects your clients, compliance, and cash flow. Built by a practising firm that uses it every day.
+
+        <p class="ordinect-hero-sub">
+          Built by accountants who run a real practice. Designed for firms that want to stop juggling spreadsheets, missed deadlines, and disconnected systems.
         </p>
-        <div class="flex flex-col sm:flex-row gap-4">
-          <a
-            href="#waitlist"
-            class="inline-flex items-center justify-center font-semibold text-base px-7 py-3.5 rounded-lg transition-all duration-150"
-            style="background-color: #53E9C5; color: #15213C;"
-          >
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mt-10">
+          <a href="#waitlist" class="ordinect-btn-primary">
             Join the Waitlist
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="ml-2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </a>
-          <a
-            href="#features"
-            class="inline-flex items-center justify-center font-semibold text-base px-7 py-3.5 rounded-lg border-2 transition-all duration-150"
-            style="border-color: rgba(255,255,255,0.4); color: white;"
-          >
-            Learn More
+          <a href="#features" class="ordinect-btn-secondary">
+            See Features
           </a>
+        </div>
+
+        <div class="ordinect-hero-badges">
+          <span class="ordinect-badge">Launching Q1 2027</span>
+          <span class="ordinect-badge">Founder Pricing Available</span>
+          <span class="ordinect-badge">UK-Built</span>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Problem section -->
-  <section class="py-16 bg-white" aria-labelledby="problem-heading">
+  <section class="py-20 lg:py-28 bg-white" aria-labelledby="problem-heading">
     <div class="max-w-7xl mx-auto px-6 lg:px-12">
-      <h2
-        id="problem-heading"
-        class="text-2xl font-bold mb-3"
-        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
-      >
-        Your practice deserves better tools
-      </h2>
-      <p class="text-base mb-8" style="color: #5C6478;">
-        Most accounting practices are held together with spreadsheets, email, and willpower. Sound familiar?
-      </p>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <p class="ordinect-section-tag">THE PROBLEM</p>
+        <h2 id="problem-heading" class="ordinect-section-h2">
+          Practice management is broken
+        </h2>
+        <p class="ordinect-section-desc">
+          Most accounting practices are held together with spreadsheets, email, and willpower. You deserve better.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         {painPoints.map(p => (
-          <div class="flex gap-4 p-5 rounded-xl border" style="border-color: #e5e7eb;">
-            <div class="shrink-0 text-2xl">{p.icon}</div>
+          <div class="ordinect-pain-card">
+            <div class="ordinect-pain-icon" set:html={p.icon} />
             <div>
-              <h3 class="font-semibold text-sm mb-1" style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;">{p.title}</h3>
+              <h3 class="font-bold text-base mb-1.5" style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;">{p.title}</h3>
               <p class="text-sm leading-relaxed" style="color: #5C6478;">{p.desc}</p>
             </div>
           </div>
@@ -162,25 +161,45 @@ const features = [
     </div>
   </section>
 
-  <!-- Features section -->
-  <section id="features" class="py-16" style="background-color: #F4F5F7;" aria-labelledby="features-heading">
+  <!-- How it works -->
+  <section class="py-20 lg:py-28" style="background: linear-gradient(180deg, #f8f9fb 0%, #ffffff 100%);" aria-labelledby="how-heading">
     <div class="max-w-7xl mx-auto px-6 lg:px-12">
-      <h2
-        id="features-heading"
-        class="text-2xl font-bold mb-3"
-        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
-      >
-        Everything your practice needs, in one place
-      </h2>
-      <p class="text-base mb-8" style="color: #5C6478;">
-        Ordinect replaces the patchwork. One platform for clients, compliance, workflow, and performance.
-      </p>
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <p class="ordinect-section-tag">HOW IT WORKS</p>
+        <h2 id="how-heading" class="ordinect-section-h2">
+          Three steps to a better practice
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+        {steps.map(s => (
+          <div class="text-center">
+            <div class="ordinect-step-num">{s.num}</div>
+            <h3 class="text-xl font-bold mb-3" style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;">{s.title}</h3>
+            <p class="text-sm leading-relaxed" style="color: #5C6478;">{s.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Features section -->
+  <section id="features" class="py-20 lg:py-28" style="background-color: #15213C;" aria-labelledby="features-heading">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <p class="ordinect-section-tag-light">THE PLATFORM</p>
+        <h2 id="features-heading" class="text-3xl lg:text-4xl font-bold text-white mb-4" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+          Everything your practice needs
+        </h2>
+        <p class="text-base" style="color: rgba(255,255,255,0.6);">
+          One platform. No patchwork. No compromises.
+        </p>
+      </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {features.map(f => (
-          <div class="bg-white rounded-xl p-7 border" style="border-color: #e5e7eb;">
-            <div class="text-3xl mb-4">{f.icon}</div>
-            <h3 class="font-bold text-base mb-2" style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;">{f.title}</h3>
-            <p class="text-sm leading-relaxed" style="color: #5C6478;">{f.desc}</p>
+          <div class="ordinect-feature-card">
+            <div class="ordinect-feature-icon" set:html={f.icon} />
+            <h3 class="font-bold text-base mb-2 text-white" style="font-family: 'Plus Jakarta Sans', sans-serif;">{f.title}</h3>
+            <p class="text-sm leading-relaxed" style="color: rgba(255,255,255,0.6);">{f.desc}</p>
           </div>
         ))}
       </div>
@@ -188,53 +207,47 @@ const features = [
   </section>
 
   <!-- Built by practitioners section -->
-  <section class="py-16 bg-white" aria-labelledby="practitioners-heading">
+  <section class="py-20 lg:py-28 bg-white" aria-labelledby="practitioners-heading">
     <div class="max-w-7xl mx-auto px-6 lg:px-12">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
         <div>
-          <h2
-            id="practitioners-heading"
-            class="text-2xl font-bold mb-5"
-            style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
-          >
-            Built by practitioners, not just developers
+          <p class="ordinect-section-tag">OUR STORY</p>
+          <h2 id="practitioners-heading" class="ordinect-section-h2" style="text-align: left;">
+            We do not just build software. We run a practice on it.
           </h2>
-          <div class="space-y-4 text-sm leading-relaxed" style="color: #5C6478;">
+          <div class="space-y-4 text-base leading-relaxed mt-6" style="color: #5C6478;">
             <p>
-              Ordinect is built by Beacon &amp; Ledger, an AAT Licensed and ACCA Qualified accounting practice in Birmingham. We are not just building software. We use it to run our own firm.
+              Ordinect is built by Beacon &amp; Ledger, an AAT Licensed and ACCA Qualified accounting practice in Birmingham. Every feature exists because we needed it ourselves.
             </p>
             <p>
-              Every feature in Ordinect exists because we needed it ourselves. Client onboarding that does not take three days. Compliance tracking that actually works. Dashboards that tell you the truth about your practice, not just the numbers you want to see.
+              Client onboarding that does not take three days. Compliance tracking that catches deadlines before HMRC does. Dashboards that tell you the truth about your practice.
             </p>
-            <p>
+            <p class="font-semibold" style="color: #15213C;">
               We know what it is like to run a practice, because we do it every day. That is the difference.
             </p>
           </div>
-          <div class="mt-6">
-            <a
-              href="/about"
-              class="inline-flex items-center font-semibold text-sm transition-colors duration-150"
-              style="color: #53E9C5;"
-            >
-              Learn more about Beacon &amp; Ledger &rarr;
+          <div class="mt-8">
+            <a href="/about" class="inline-flex items-center font-semibold text-sm transition-colors duration-150" style="color: #53E9C5;">
+              Learn more about Beacon &amp; Ledger
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ml-1.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
           </div>
         </div>
-        <div class="rounded-xl p-8 text-center" style="background-color: #15213C;">
-          <div class="text-4xl mb-4">🏢</div>
-          <p class="text-2xl font-bold text-white mb-2" style="font-family: 'Plus Jakarta Sans', sans-serif;">
-            Built &amp; used in-house
-          </p>
-          <p class="text-sm leading-relaxed" style="color: rgba(255,255,255,0.7);">
-            Ordinect is not a side project. It is the platform Beacon &amp; Ledger runs on. Every improvement we ship, we test on ourselves first.
-          </p>
-          <div class="mt-4 flex justify-center gap-4">
-            <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border" style="border-color: rgba(83,233,197,0.5); color: #53E9C5;">
-              AAT Licensed
-            </span>
-            <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border" style="border-color: rgba(83,233,197,0.5); color: #53E9C5;">
-              ACCA Qualified
-            </span>
+        <div class="ordinect-practitioner-card">
+          <div class="grid grid-cols-2 gap-6 mb-8">
+            <div class="text-center">
+              <div class="text-4xl font-bold text-white mb-1" style="font-family: 'Plus Jakarta Sans', sans-serif;">100%</div>
+              <div class="text-xs uppercase tracking-wider" style="color: rgba(255,255,255,0.5);">Dogfooded in-house</div>
+            </div>
+            <div class="text-center">
+              <div class="text-4xl font-bold text-white mb-1" style="font-family: 'Plus Jakarta Sans', sans-serif;">Q1 2027</div>
+              <div class="text-xs uppercase tracking-wider" style="color: rgba(255,255,255,0.5);">Public launch</div>
+            </div>
+          </div>
+          <div class="flex justify-center gap-3 flex-wrap">
+            <span class="ordinect-cred-badge">AAT Licensed</span>
+            <span class="ordinect-cred-badge">ACCA Qualified</span>
+            <span class="ordinect-cred-badge">UK Practice</span>
           </div>
         </div>
       </div>
@@ -242,84 +255,77 @@ const features = [
   </section>
 
   <!-- Waitlist CTA section -->
-  <section id="waitlist" class="py-16" style="background-color: #15213C;" aria-labelledby="waitlist-heading">
-    <div class="max-w-2xl mx-auto px-6 lg:px-12 text-center">
-      <h2
-        id="waitlist-heading"
-        class="text-2xl font-bold text-white mb-3"
-        style="font-family: 'Plus Jakarta Sans', sans-serif;"
-      >
-        Get early access
-      </h2>
-      <p class="text-base mb-8" style="color: rgba(255,255,255,0.7);">
-        Be among the first accountants to try Ordinect. Join the waitlist for priority access and founder pricing.
-      </p>
+  <section id="waitlist" class="py-20 lg:py-28 ordinect-waitlist-section" aria-labelledby="waitlist-heading">
+    <div class="max-w-xl mx-auto px-6 lg:px-12 text-center relative z-10">
+      <div class="ordinect-waitlist-card">
+        <p class="ordinect-section-tag-light">EARLY ACCESS</p>
+        <h2 id="waitlist-heading" class="text-3xl lg:text-4xl font-bold text-white mb-4" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+          Get in early
+        </h2>
+        <p class="text-base mb-2" style="color: rgba(255,255,255,0.7);">
+          Limited early access spots available. Join the waitlist for priority access and founder pricing.
+        </p>
+        <p class="text-sm font-semibold mb-8" style="color: #53E9C5;">
+          Join 50+ firms already on the waitlist
+        </p>
 
-      <form id="ordinect-waitlist-form" class="space-y-4 text-left">
-        <div>
-          <label for="waitlist-name" class="block text-sm font-medium text-white/80 mb-1">Name</label>
-          <input
-            type="text"
-            id="waitlist-name"
-            name="name"
-            required
-            placeholder="Your name"
-            class="w-full px-4 py-3 rounded-lg text-sm border-0 focus:ring-2 focus:ring-teal-400 outline-none"
-            style="background-color: rgba(255,255,255,0.1); color: white;"
-          />
-        </div>
-        <div>
-          <label for="waitlist-email" class="block text-sm font-medium text-white/80 mb-1">Email</label>
-          <input
-            type="email"
-            id="waitlist-email"
-            name="email"
-            required
-            placeholder="you@yourpractice.co.uk"
-            class="w-full px-4 py-3 rounded-lg text-sm border-0 focus:ring-2 focus:ring-teal-400 outline-none"
-            style="background-color: rgba(255,255,255,0.1); color: white;"
-          />
-        </div>
-        <div>
-          <label for="waitlist-practice" class="block text-sm font-medium text-white/80 mb-1">Practice name <span class="text-white/50">(optional)</span></label>
-          <input
-            type="text"
-            id="waitlist-practice"
-            name="practice"
-            placeholder="Your practice name"
-            class="w-full px-4 py-3 rounded-lg text-sm border-0 focus:ring-2 focus:ring-teal-400 outline-none"
-            style="background-color: rgba(255,255,255,0.1); color: white;"
-          />
-        </div>
+        <form id="ordinect-waitlist-form" class="space-y-4 text-left">
+          <div>
+            <label for="waitlist-name" class="block text-sm font-medium text-white/80 mb-1">Name</label>
+            <input
+              type="text"
+              id="waitlist-name"
+              name="name"
+              required
+              placeholder="Your name"
+              class="ordinect-input"
+            />
+          </div>
+          <div>
+            <label for="waitlist-email" class="block text-sm font-medium text-white/80 mb-1">Email</label>
+            <input
+              type="email"
+              id="waitlist-email"
+              name="email"
+              required
+              placeholder="you@yourpractice.co.uk"
+              class="ordinect-input"
+            />
+          </div>
+          <div>
+            <label for="waitlist-practice" class="block text-sm font-medium text-white/80 mb-1">Practice name <span class="text-white/50">(optional)</span></label>
+            <input
+              type="text"
+              id="waitlist-practice"
+              name="practice"
+              placeholder="Your practice name"
+              class="ordinect-input"
+            />
+          </div>
 
-        <button
-          type="submit"
-          class="w-full font-semibold text-base px-7 py-3.5 rounded-lg transition-all duration-150 cursor-pointer mt-2"
-          style="background-color: #53E9C5; color: #15213C;"
-        >
-          Join the Waitlist
-        </button>
+          <button type="submit" class="ordinect-submit-btn">
+            Secure Your Spot
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="ml-2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
 
-        <p id="waitlist-message" class="text-sm text-center mt-3 hidden"></p>
-      </form>
+          <p id="waitlist-message" class="text-sm text-center mt-3 hidden"></p>
+        </form>
+      </div>
     </div>
   </section>
 
   <!-- Bottom CTA banner -->
-  <section class="py-14" style="background-color: #53E9C5;">
+  <section class="py-16" style="background-color: #53E9C5;">
     <div class="max-w-4xl mx-auto px-6 lg:px-12 text-center">
-      <h2 class="text-2xl font-bold mb-3" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">
+      <h2 class="text-3xl font-bold mb-4" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">
         Ready for practice management that actually works?
       </h2>
-      <p class="text-sm mb-6" style="color: rgba(21,33,60,0.7);">
-        Built by accountants. Used by accountants. Launching soon.
+      <p class="text-base mb-8" style="color: rgba(21,33,60,0.7);">
+        Built by accountants. Used by accountants. Launching Q1 2027.
       </p>
-      <a
-        href="#waitlist"
-        class="inline-flex items-center font-semibold text-base px-8 py-3.5 rounded-lg transition-all duration-150"
-        style="background-color: #15213C; color: white;"
-      >
+      <a href="#waitlist" class="inline-flex items-center font-semibold text-base px-8 py-4 rounded-lg transition-all duration-200" style="background-color: #15213C; color: white;">
         Join the Waitlist
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="ml-2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
       </a>
     </div>
   </section>
@@ -343,7 +349,6 @@ const features = [
 
     if (!email) return;
 
-    // Disable button while submitting
     submitBtn.disabled = true;
     submitBtn.textContent = 'Submitting...';
     msgEl.classList.add('hidden');
@@ -377,14 +382,297 @@ const features = [
       msgEl.classList.remove('hidden');
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Join the Waitlist';
+      submitBtn.textContent = 'Secure Your Spot';
     }
   });
+
+  // Animate step numbers on scroll
+  const stepNums = document.querySelectorAll('.ordinect-step-num');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        (entry.target as HTMLElement).style.transform = 'scale(1)';
+        (entry.target as HTMLElement).style.opacity = '1';
+      }
+    });
+  }, { threshold: 0.5 });
+  stepNums.forEach(el => observer.observe(el));
 </script>
 
 <style>
-  /* Placeholder text colour for dark inputs */
-  #ordinect-waitlist-form input::placeholder {
-    color: rgba(255, 255, 255, 0.4);
+  /* ===== Hero ===== */
+  .ordinect-hero {
+    position: relative;
+    overflow: hidden;
+    background: #0c1525;
+  }
+  .ordinect-hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(83,233,197,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 100%, rgba(83,233,197,0.06) 0%, transparent 50%),
+      linear-gradient(180deg, #0c1525 0%, #15213C 100%);
+  }
+  .ordinect-hero-tag {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: #53E9C5;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+  .ordinect-hero-h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: white;
+    margin-bottom: 1.5rem;
+  }
+  .ordinect-gradient-text {
+    background: linear-gradient(135deg, #53E9C5, #36d1aa, #80f0d8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .ordinect-hero-sub {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.65);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .ordinect-hero-badges {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+  }
+  .ordinect-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.4rem 1rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(83,233,197,0.3);
+    color: rgba(255,255,255,0.6);
+    background: rgba(83,233,197,0.06);
+  }
+
+  /* ===== Buttons ===== */
+  .ordinect-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.9rem 2rem;
+    border-radius: 0.5rem;
+    background: #53E9C5;
+    color: #0c1525;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .ordinect-btn-primary:hover {
+    background: #80f0d8;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(83,233,197,0.3);
+  }
+  .ordinect-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.9rem 2rem;
+    border-radius: 0.5rem;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    color: white;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .ordinect-btn-secondary:hover {
+    border-color: rgba(255,255,255,0.5);
+    background: rgba(255,255,255,0.05);
+  }
+
+  /* ===== Section headings ===== */
+  .ordinect-section-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #53E9C5;
+    margin-bottom: 0.75rem;
+  }
+  .ordinect-section-tag-light {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #53E9C5;
+    margin-bottom: 0.75rem;
+  }
+  .ordinect-section-h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 800;
+    color: #15213C;
+    margin-bottom: 1rem;
+    line-height: 1.15;
+  }
+  .ordinect-section-desc {
+    font-size: 1.05rem;
+    color: #5C6478;
+    line-height: 1.7;
+  }
+
+  /* ===== Pain cards ===== */
+  .ordinect-pain-card {
+    display: flex;
+    gap: 1.25rem;
+    padding: 1.75rem;
+    border-radius: 1rem;
+    border: 1px solid #e5e7eb;
+    transition: all 0.25s ease;
+    background: white;
+  }
+  .ordinect-pain-card:hover {
+    border-color: #53E9C5;
+    box-shadow: 0 4px 20px rgba(83,233,197,0.1);
+    transform: translateY(-2px);
+  }
+  .ordinect-pain-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(83,233,197,0.1);
+    color: #15213C;
+  }
+
+  /* ===== Steps ===== */
+  .ordinect-step-num {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #53E9C5, #36d1aa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    transform: scale(0.8);
+    opacity: 0;
+    transition: all 0.5s ease;
+  }
+
+  /* ===== Feature cards ===== */
+  .ordinect-feature-card {
+    padding: 2rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.04);
+    transition: all 0.25s ease;
+    backdrop-filter: blur(4px);
+  }
+  .ordinect-feature-card:hover {
+    border-color: rgba(83,233,197,0.3);
+    background: rgba(83,233,197,0.06);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+  }
+  .ordinect-feature-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(83,233,197,0.12);
+    color: #53E9C5;
+    margin-bottom: 1.25rem;
+  }
+
+  /* ===== Practitioner card ===== */
+  .ordinect-practitioner-card {
+    border-radius: 1.25rem;
+    padding: 2.5rem;
+    background: linear-gradient(135deg, #15213C, #1a2a4a);
+    border: 1px solid rgba(83,233,197,0.15);
+  }
+  .ordinect-cred-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.4rem 1rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(83,233,197,0.4);
+    color: #53E9C5;
+  }
+
+  /* ===== Waitlist section ===== */
+  .ordinect-waitlist-section {
+    background: linear-gradient(180deg, #0c1525, #15213C);
+    position: relative;
+  }
+  .ordinect-waitlist-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(83,233,197,0.06) 0%, transparent 70%);
+  }
+  .ordinect-waitlist-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 1.25rem;
+    padding: 2.5rem;
+    backdrop-filter: blur(8px);
+  }
+  .ordinect-input {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.06);
+    color: white;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .ordinect-input:focus {
+    border-color: #53E9C5;
+    box-shadow: 0 0 0 3px rgba(83,233,197,0.15);
+  }
+  .ordinect-input::placeholder {
+    color: rgba(255,255,255,0.3);
+  }
+  .ordinect-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.9rem 2rem;
+    border-radius: 0.5rem;
+    background: #53E9C5;
+    color: #0c1525;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 0.5rem;
+  }
+  .ordinect-submit-btn:hover {
+    background: #80f0d8;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(83,233,197,0.3);
+  }
+  .ordinect-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
   }
 </style>
