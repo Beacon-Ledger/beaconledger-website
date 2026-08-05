@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/services/business-advisory",
+      "destination": "/services/fractional-cfo",
+      "permanent": true
+    }
+  ]
+}

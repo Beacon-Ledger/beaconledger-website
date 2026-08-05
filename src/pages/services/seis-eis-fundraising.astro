@@ -1,0 +1,53 @@
+---
+/**
+ * SEIS/EIS & Fundraising service — /services/seis-eis-fundraising
+ * Target keywords: "SEIS EIS accountant UK", "fundraising support startup accountant".
+ */
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+
+const included = [
+  { name: "SEIS vs EIS assessment", desc: "Which scheme you qualify for, how much you can raise, and what conditions apply, assessed clearly before you pitch." },
+  { name: "Advance assurance", desc: "SEIS/EIS advance assurance prepared and filed via specialist advisers, so your investors have the certainty they need before committing." },
+  { name: "Investor-ready numbers", desc: "Management accounts, forecasts, and cap-table clarity so your financials are in the shape investors expect." },
+  { name: "Single point of contact", desc: "One person coordinating tax, legal, and compliance as you raise, so nothing slips through the cracks." },
+];
+
+const whyPoints = [
+  "Getting advance assurance wrong can cost your investors their tax relief and cost you the round. We make sure it is right.",
+  "We get you investment-ready first. Investors expect clean, consistent numbers. We make sure yours are in the right shape before you start conversations.",
+  "One point of contact coordinating everything. You should not need to manage your accountant, your tax specialist, and your lawyer separately.",
+  "We work with specialist advisers on the scheme work, so you get genuine expertise without needing to find and manage it yourself.",
+  "We have direct experience supporting early-stage founders through fundraising. We know what investors expect and how to present your numbers confidently.",
+];
+
+const faqs = [
+  { q: "What is SEIS/EIS?", a: "SEIS (Seed Enterprise Investment Scheme) and EIS (Enterprise Investment Scheme) are UK government schemes that give investors generous tax relief on investments in qualifying early-stage companies. SEIS offers up to 50% income tax relief; EIS offers up to 30%. They make it significantly easier for startups to attract investment by reducing the risk for investors." },
+  { q: "What is advance assurance and do I need it?", a: "Advance assurance is a pre-raise confirmation from HMRC that your company and proposed share issue are likely to qualify under SEIS or EIS. Most investors expect to see it before committing. Getting it wrong, or raising without it, can result in investors losing their tax relief, which is a serious problem. We coordinate the application via specialist advisers." },
+  { q: "Do we qualify for SEIS or EIS?", a: "The two schemes have different eligibility rules around company age, trading history, and the amount you can raise. SEIS is generally for very early-stage companies raising up to a certain limit; EIS covers a broader range. We will assess your situation and tell you clearly which applies and what conditions you need to meet." },
+  { q: "How investor-ready do our numbers need to be?", a: "More than most founders expect. Investors want clean monthly management accounts, a credible financial model with clear assumptions, and a founder who knows their numbers. If your reporting is not board-ready when you go into conversations, it slows the process and erodes confidence. We get it there before you pitch." },
+  { q: "Can you help once we are already mid-raise?", a: "Yes, though earlier is always better. If you are already in conversations and need to get your numbers in order or sort the advance assurance, come to us now. We will work to the timeline you have." },
+];
+
+const related = [
+  { label: "R&D Tax Relief", href: "/services/rd-tax-relief" },
+  { label: "Fractional CFO", href: "/services/fractional-cfo" },
+  { label: "Management Accounts", href: "/services/management-accounts" },
+  { label: "For Startups", href: "/services/for-startups" },
+];
+---
+
+<ServiceLayout
+  title="SEIS/EIS Accountant & Fundraising Support UK | Beacon & Ledger"
+  description="Get investment-ready. SEIS/EIS advance assurance, investor-ready numbers and fundraising support for UK startups, coordinated end to end. Book a free call."
+  path="/services/seis-eis-fundraising"
+  serviceName="SEIS/EIS and Fundraising"
+  heading="SEIS/EIS and fundraising, made simple"
+  intro="SEIS and EIS are two of the most powerful tools you have for raising money. They give your investors generous tax relief, which makes saying yes far easier. But the rules are strict, and getting advance assurance wrong can cost your investors their relief and cost you the round."
+  included={included}
+  includedHeading="What we do"
+  whyPoints={whyPoints}
+  faqs={faqs}
+  related={related}
+  bookingSubheading="Planning a raise? Book a free call and we will map out your route."
+  ctaHeading="Planning your raise?"
+/>

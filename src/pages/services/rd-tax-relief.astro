@@ -1,0 +1,53 @@
+---
+/**
+ * R&D Tax Relief service — /services/rd-tax-relief
+ * Target keywords: "R&D tax relief startups UK", "HMRC R&D claim accountant".
+ */
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+
+const included = [
+  { name: "Qualification assessment", desc: "A straight assessment of whether your work qualifies, before you sink time into it." },
+  { name: "Technical and financial narrative", desc: "A properly evidenced claim, with technical narrative and cost schedule built to withstand HMRC scrutiny." },
+  { name: "End-to-end claim handling", desc: "End-to-end handling, submission, and management of any HMRC queries, coordinated with specialist R&D advisers." },
+  { name: "Single point of contact", desc: "One point of contact throughout, coordinating the specialists behind the scenes so you stay focused on building." },
+];
+
+const whyPoints = [
+  "R&D claims are under closer HMRC scrutiny than ever. We manage claims properly, working with specialist advisers who know what stands up to challenge.",
+  "We assess qualification honestly. If your work does not qualify, we will tell you straight before you waste time on a weak claim.",
+  "One dedicated point of contact from start to finish. No passing you around. No gaps between advisers.",
+  "The cash recovered can add meaningful months to your runway. We make sure you do not leave it on the table.",
+  "We handle every HMRC query so you can stay focused on building your product.",
+];
+
+const faqs = [
+  { q: "What is R&D tax relief?", a: "R&D tax relief is a UK government scheme that lets companies recover a portion of the costs involved in innovation and technical development from HMRC, either as a reduction in their corporation tax bill or, in some cases, as a cash repayment. It applies to qualifying work in science and technology, including software development." },
+  { q: "Does my startup qualify?", a: "If your team is solving genuine technical problems, building new software, or developing products that advance knowledge beyond what is already known, you may well qualify. The key test is whether you are working through scientific or technological uncertainty. We will assess this honestly before you commit any time to a claim." },
+  { q: "How much can we recover?", a: "This depends on your qualifying costs and which scheme applies to you. Under the current merged R&D scheme, the relief and rates vary based on your circumstances. We will give you a clear picture of what to expect once we have assessed your work and costs." },
+  { q: "Is R&D tax relief risky to claim?", a: "A well-evidenced, properly prepared claim carries low risk. A weak or poorly evidenced claim is a different matter. HMRC has significantly increased scrutiny and enquiry activity in recent years. That is exactly why we work with specialist advisers to make sure every claim we submit is robust." },
+  { q: "Do you handle the claim entirely, or do we need to do much?", a: "We handle it from start to finish. We will need your input to understand the technical work, but we manage the narrative, the cost schedule, the submission, and any HMRC correspondence. You stay focused on the business." },
+];
+
+const related = [
+  { label: "SEIS/EIS and Fundraising", href: "/services/seis-eis-fundraising" },
+  { label: "Management Accounts", href: "/services/management-accounts" },
+  { label: "Fractional CFO", href: "/services/fractional-cfo" },
+  { label: "For Startups", href: "/services/for-startups" },
+];
+---
+
+<ServiceLayout
+  title="R&D Tax Relief for Startups | Beacon & Ledger"
+  description="Recover cash from your innovation. We manage HMRC-ready R&D tax relief claims for UK startups end to end, working with specialist advisers. Book a free call."
+  path="/services/rd-tax-relief"
+  serviceName="R&D Tax Relief"
+  heading="R&D tax relief, claimed properly"
+  intro="If your team is building something new, solving genuine technical problems, or developing software, you may be able to claim a meaningful chunk of that cost back from HMRC. For an early-stage company that cash can add months to your runway. But R&D claims are under closer HMRC scrutiny than ever, and a weak claim is worse than no claim at all."
+  included={included}
+  includedHeading="How we work"
+  whyPoints={whyPoints}
+  faqs={faqs}
+  related={related}
+  bookingSubheading="Not sure if you qualify? Book a free 30-minute call and we will tell you straight."
+  ctaHeading="Not sure if your work qualifies?"
+/>

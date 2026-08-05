@@ -1,0 +1,58 @@
+---
+/**
+ * Fractional CFO service — /services/fractional-cfo
+ * Target keywords: "fractional CFO startups UK", "part-time finance director startup".
+ */
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+
+const included = [
+  { name: "Monthly management accounts and KPIs", desc: "Clear, accurate accounts each month, explained in plain English so the numbers actually inform decisions." },
+  { name: "Rolling cash flow and runway forecasting", desc: "Forward-looking forecasts updated regularly so you always know how long your money lasts and what you can afford." },
+  { name: "Board and investor reporting", desc: "Board and investor packs prepared to a standard your stakeholders can trust, every time." },
+  { name: "Strategic finance support", desc: "Budgeting, pricing, fundraising, and hiring plans, all with a finance partner who knows your business." },
+  { name: "Direct access to your finance partner", desc: "Not a call centre. A dedicated partner you can reach, who knows your business and gives you straight answers." },
+  { name: "Salary and dividend strategy", desc: "The most tax-efficient way to pay yourself, reviewed as your profits and circumstances change." },
+  { name: "Pricing and margin analysis", desc: "We pressure-test your pricing and unit economics so you grow profitably, not just quickly." },
+];
+
+const whyPoints = [
+  "You get board-level financial thinking without the cost or commitment of a full-time hire. Scale the engagement up or down as you grow.",
+  "One dedicated partner who knows your business, not a rotation of faces or a generic team.",
+  "We speak founder language. The numbers are explained clearly, not buried in finance-speak.",
+  "We are genuinely in your corner. We care about your growth, not just your compliance.",
+  "Real-time Xero data means everything is current. Your decisions are based on what is happening now, not last quarter.",
+  "We have direct experience supporting early-stage and scaling founders through the financial decisions that shape their trajectory.",
+  "We are a genuine sounding board. Someone who knows your numbers and your business is there to think through the big decisions with you, before you commit.",
+];
+
+const faqs = [
+  { q: "What is a fractional CFO?", a: "A fractional CFO is a senior finance professional who works with you on a part-time or flexible basis rather than as a full-time employee. You get CFO-level thinking, reporting, and strategic input at a fraction of the cost. For startups and growing businesses, it is often the right model before you are ready to hire a full-time finance director." },
+  { q: "When does a startup need a fractional CFO?", a: "Usually when the spreadsheet-and-annual-accountant approach stops being enough. Common triggers include a pending raise, a board that wants better reporting, a hire or expansion decision with significant financial implications, or simply a point where the founder knows their numbers need more rigour. If you are asking the question, it is probably time." },
+  { q: "How involved will you be?", a: "As involved as you need. We work with founders who want a monthly call and a management pack, and with others who want a much more hands-on partner attending board meetings and working through strategic decisions in real time. We design the engagement around what you actually need." },
+  { q: "Do you replace our accountant?", a: "Not necessarily. We often work alongside existing accountants who handle compliance, bringing the strategic layer they do not provide. In many cases, we handle both: the compliance and the forward-looking advisory. We will be straight with you about what makes sense." },
+  { q: "How is fractional CFO different from business advisory?", a: "Business advisory is the broader, ongoing strategic relationship. Fractional CFO is a specific role with defined deliverables: management reporting, board packs, cash flow forecasting, and strategic finance leadership. In practice they often overlap, and we will design an engagement that covers what you need." },
+];
+
+const related = [
+  { label: "Cash Flow Forecasting", href: "/services/cash-flow-forecasting" },
+  { label: "Management Accounts", href: "/services/management-accounts" },
+  { label: "SEIS/EIS and Fundraising", href: "/services/seis-eis-fundraising" },
+  { label: "For Startups", href: "/services/for-startups" },
+];
+---
+
+<ServiceLayout
+  title="Fractional CFO for Startups UK | Beacon & Ledger"
+  description="Board-level finance without the full-time cost. Management reporting, cash flow, runway and fundraising support for scaling UK startups. Book a free call."
+  path="/services/fractional-cfo"
+  serviceName="Fractional CFO"
+  heading="A CFO on your terms"
+  intro="At some point, spreadsheets and a once-a-year accountant stop being enough. You need someone who understands your numbers, sits alongside you, and helps you make the big calls, but you are not ready to pay six figures for a full-time finance director. That is exactly what a fractional CFO is for."
+  included={included}
+  includedHeading="What we do"
+  whyPoints={whyPoints}
+  faqs={faqs}
+  related={related}
+  bookingSubheading="Book a free call to see what fractional finance support could look like for you."
+  ctaHeading="Ready for a finance partner in your corner?"
+/>

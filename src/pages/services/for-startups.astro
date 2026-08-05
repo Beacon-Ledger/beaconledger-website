@@ -22,16 +22,23 @@ const structuredData = {
   "url": "https://beaconledger.com/services/for-startups"
 };
 
-// Startup services — links to individual service pages where they exist
-const startupServices = [
-  { name: "Incorporation support", desc: "Ltd company setup, Companies House filing, registered office advice." },
-  { name: "Xero setup & migration", desc: "Full Xero configuration as a certified Xero Partner: chart of accounts, bank feeds, everything." },
-  { name: "Monthly bookkeeping", desc: "Reconciliation, transaction coding, and monthly reporting. You're always current." },
-  { name: "Payroll & PAYE setup", desc: "From your first hire: PAYE registration, payslips, RTI, auto-enrolment." },
-  { name: "VAT registration & returns", desc: "MTD-compliant VAT registration and quarterly filing. Flat rate vs standard: we advise correctly." },
-  { name: "Management accounts", desc: "Monthly financial insights for decision-making, fundraising, and investor reporting." },
-  { name: "Corporation tax & annual accounts", desc: "CT600 and statutory accounts filed accurately and on time." },
-  { name: "Business advisory", desc: "Ongoing strategic guidance: salary strategy, cashflow planning, investor prep." },
+// Run / Raise / Grow grouped structure
+const runServices = [
+  { name: "Bookkeeping", href: "/services/bookkeeping" },
+  { name: "VAT Returns", href: "/services/vat-returns" },
+  { name: "Payroll", href: "/services/payroll" },
+  { name: "Corporation Tax", href: "/services/corporation-tax" },
+];
+
+const raiseServices = [
+  { name: "R&D Tax Relief", href: "/services/rd-tax-relief" },
+  { name: "SEIS/EIS & Fundraising", href: "/services/seis-eis-fundraising" },
+];
+
+const growServices = [
+  { name: "Fractional CFO", href: "/services/fractional-cfo" },
+  { name: "Cash Flow Forecasting", href: "/services/cash-flow-forecasting" },
+  { name: "Management Accounts", href: "/services/management-accounts" },
 ];
 
 // FAQ — FAQPage schema
@@ -78,10 +85,10 @@ const faqs = [
           class="text-4xl lg:text-5xl font-bold text-white mb-5"
           style="font-family: 'Plus Jakarta Sans', sans-serif;"
         >
-          Accounting and advisory for startups
+          The finance partner that grows with you
         </h1>
         <p class="text-lg text-white/75 leading-relaxed mb-8">
-          From incorporation to your first hires, your first VAT return to your Series A: Beacon &amp; Ledger is the financial partner for founders who need more than a bookkeeper.
+          Wherever you are, from your first invoice to your Series A, we are the finance partner that grows with you. One relationship across the whole journey. Here is how it fits together.
         </p>
         <div class="flex flex-col sm:flex-row gap-4">
           <button
@@ -104,27 +111,102 @@ const faqs = [
     </div>
   </section>
 
-  <!-- What startups get -->
+  <!-- Run / Raise / Grow services -->
   <section class="py-16 bg-white" aria-labelledby="startup-services-heading">
     <div class="max-w-7xl mx-auto px-6 lg:px-12">
-      <h2
-        id="startup-services-heading"
-        class="text-2xl font-bold mb-8"
-        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
-      >
-        Everything a startup needs in one place
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {startupServices.map(s => (
-          <div class="flex gap-4 p-5 rounded-xl border" style="border-color: #e5e7eb;">
-            <div class="shrink-0 w-2 h-2 rounded-full mt-2" style="background-color: #53E9C5;"></div>
-            <div>
-              <h3 class="font-semibold text-sm mb-1" style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;">{s.name}</h3>
-              <p class="text-sm leading-relaxed" style="color: #5C6478;">{s.desc}</p>
-            </div>
-          </div>
-        ))}
+
+      <!-- Run -->
+      <div class="mb-12">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider" style="background: rgba(83,233,197,0.12); color: #15213C; border: 1px solid rgba(83,233,197,0.4);">Run</span>
+          <h2
+            id="startup-services-heading"
+            class="text-xl font-bold"
+            style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+          >
+            The essentials handled
+          </h2>
+        </div>
+        <p class="text-sm leading-relaxed mb-6 max-w-2xl" style="color: #5C6478;">
+          Bookkeeping, VAT, payroll, corporation tax and annual accounts. Accurate, on time, MTD-compliant, and off your plate, so the foundations are never a worry.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          {runServices.map(s => (
+            <a
+              href={s.href}
+              class="inline-flex items-center text-sm font-semibold px-4 py-2 rounded-lg border transition-colors hover:border-teal/40"
+              style="border-color: #e5e7eb; color: #15213C;"
+            >
+              {s.name} →
+            </a>
+          ))}
+        </div>
       </div>
+
+      <div class="border-t mb-12" style="border-color: #e5e7eb;"></div>
+
+      <!-- Raise -->
+      <div class="mb-12">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider" style="background: rgba(83,233,197,0.12); color: #15213C; border: 1px solid rgba(83,233,197,0.4);">Raise</span>
+          <h2
+            class="text-xl font-bold"
+            style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+          >
+            Get investment-ready
+          </h2>
+        </div>
+        <p class="text-sm leading-relaxed mb-6 max-w-2xl" style="color: #5C6478;">
+          R&amp;D tax relief, SEIS/EIS advance assurance, investor-ready numbers and fundraising support, coordinated end to end so your round runs smoothly.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          {raiseServices.map(s => (
+            <a
+              href={s.href}
+              class="inline-flex items-center text-sm font-semibold px-4 py-2 rounded-lg border transition-colors hover:border-teal/40"
+              style="border-color: #e5e7eb; color: #15213C;"
+            >
+              {s.name} →
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="border-t mb-12" style="border-color: #e5e7eb;"></div>
+
+      <!-- Grow -->
+      <div class="mb-10">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider" style="background: rgba(83,233,197,0.12); color: #15213C; border: 1px solid rgba(83,233,197,0.4);">Grow</span>
+          <h2
+            class="text-xl font-bold"
+            style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+          >
+            Finance that drives decisions
+          </h2>
+        </div>
+        <p class="text-sm leading-relaxed mb-6 max-w-2xl" style="color: #5C6478;">
+          Fractional CFO support, management reporting, cash flow and runway forecasting, and strategic advice as you scale.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          {growServices.map(s => (
+            <a
+              href={s.href}
+              class="inline-flex items-center text-sm font-semibold px-4 py-2 rounded-lg border transition-colors hover:border-teal/40"
+              style="border-color: #e5e7eb; color: #15213C;"
+            >
+              {s.name} →
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="border-t pt-8" style="border-color: #e5e7eb;">
+        <p class="text-sm font-semibold" style="color: #5C6478;">
+          One partner across all three. One relationship. <a href="https://calendly.com/femi-dieni/1-to-1" class="underline" style="color: #15213C;">Book a free call.</a>
+        </p>
+      </div>
+
     </div>
   </section>
 

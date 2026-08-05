@@ -1,0 +1,62 @@
+---
+/**
+ * Cash Flow Forecasting service — /services/cash-flow-forecasting
+ * Target keywords: "cash flow forecasting startups UK", "runway forecast startup accountant".
+ */
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+
+const included = [
+  { name: "Rolling cash flow forecast", desc: "A clear, rolling forecast tailored to your business, updated regularly so it stays accurate as things change." },
+  { name: "Runway visibility", desc: "Know how many months you have, under different scenarios, so you can plan decisions rather than react to surprises." },
+  { name: "Decision modelling", desc: "See the cash impact of a hire, a raise, a big contract, or a pivot before you commit. Model the options, then choose." },
+  { name: "Regular updates", desc: "The forecast stays live. We update it as your actuals come in so it always reflects reality, not last month's assumptions." },
+];
+
+const whyPoints = [
+  "A forecast is only useful if it is accurate. We build yours from your real Xero data, not guesswork.",
+  "We translate the numbers into plain English. You will understand your runway and your options without needing a finance degree.",
+  "Decision modelling means you can test a hire or a spend before committing. No more making big calls blind.",
+  "We keep it updated. A forecast you built three months ago is not a forecast. We make sure yours is always current.",
+  "Cash flow forecasting pairs naturally with management accounts. Together they give you a complete picture of where you are and where you are heading.",
+];
+
+const faqs = [
+  { q: "What is a cash flow forecast?", a: "A cash flow forecast is a forward-looking projection of the money coming in and going out of your business, usually month by month. Unlike a profit and loss, which shows whether you are making money, a cash flow forecast shows whether you will have enough cash to operate, pay people, and reach your next milestone." },
+  { q: "Why do startups need cash flow forecasting specifically?", a: "Because profit on paper means nothing if you run out of cash before the next milestone, the next raise, or the next big contract. Startups often have lumpy revenue, significant upfront costs, and a finite runway. A forecast turns that risk into a plan you can manage." },
+  { q: "How often will the forecast be updated?", a: "Monthly for most clients, aligned with your management accounts. We update the forecast with actual figures each month so it remains a reliable planning tool rather than an increasingly fictional document." },
+  { q: "Can we model different scenarios?", a: "Yes. Scenario modelling is one of the most valuable things we do. We can model the cash impact of hiring, a delayed contract, a fundraise closing late, or a change in your pricing, so you can see what each decision really costs before you commit." },
+  { q: "Do you need access to our accounts to do this?", a: "Yes. We work from your Xero data, which gives us accurate, real-time actuals to build from. If you are not yet on Xero, we can help you get set up." },
+];
+
+const related = [
+  { label: "Management Accounts", href: "/services/management-accounts" },
+  { label: "Fractional CFO", href: "/services/fractional-cfo" },
+  { label: "Bookkeeping", href: "/services/bookkeeping" },
+  { label: "For Startups", href: "/services/for-startups" },
+];
+---
+
+<ServiceLayout
+  title="Cash Flow Forecasting for Startups | Beacon & Ledger"
+  description="Know your runway. Rolling cash flow forecasts for UK startups that show how long your money lasts and what each decision costs. Book a free call."
+  path="/services/cash-flow-forecasting"
+  serviceName="Cash Flow Forecasting"
+  heading="Know exactly how long your money lasts"
+  intro="For a startup, cash is the one number that can end the story. Profit on paper means nothing if you run out of runway before the next milestone. A good forecast turns that fear into a plan."
+  included={included}
+  includedHeading="What we do"
+  whyPoints={whyPoints}
+  faqs={faqs}
+  related={related}
+  bookingSubheading="Book a free call and we will show you your runway."
+  ctaHeading="Know your runway. Know your options."
+/>
+
+<!-- Cross-link to management accounts — placed via slot between included and why sections -->
+<section class="py-10 bg-white">
+  <div class="max-w-4xl mx-auto px-6 lg:px-12">
+    <p class="text-sm leading-relaxed" style="color: #5C6478;">
+      Pair it with our <a href="/services/management-accounts" class="font-semibold underline" style="color: #15213C;">Management Accounts service</a> for a complete view of your financial position.
+    </p>
+  </div>
+</section>

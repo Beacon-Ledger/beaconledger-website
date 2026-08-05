@@ -1,54 +1,18 @@
 ---
 /**
- * Business advisory service — /services/business-advisory
- * Target keywords: "startup business advisor UK", "financial advisory for founders".
+ * Business advisory — redirects to /services/fractional-cfo
+ * 301 redirect is handled via vercel.json.
+ * This page provides a client-side fallback.
  */
-import ServiceLayout from '../../layouts/ServiceLayout.astro';
-
-const included = [
-  { name: "Strategic financial planning", desc: "We help you plan ahead: financial models, scenarios, and the numbers behind your growth." },
-  { name: "Cashflow forecasting", desc: "Forward-looking forecasts so you can see runway, spot pinch points, and act in time." },
-  { name: "Salary & dividend strategy", desc: "The most tax-efficient way to pay yourself, reviewed as your profits and circumstances change." },
-  { name: "Fundraising support", desc: "Investor-ready numbers, financial models, and help telling your financial story to investors." },
-  { name: "Pricing & margin analysis", desc: "We pressure-test your pricing and unit economics so you grow profitably, not just quickly." },
-  { name: "A founder's sounding board", desc: "Someone who knows your numbers and your business to talk through the big decisions with." },
-];
-
-const whyPoints = [
-  "We're a business advisor and financial partner first. Compliance is the floor, not the point.",
-  "We show up before the problem, not after the deadline. Proactive, year-round guidance.",
-  "ACCA-qualified with direct startup experience. We've seen the journey you're on.",
-  "Advice grounded in your real, live numbers from Xero, not generic best practice.",
-  "We speak founder language. No jargon, no mystery, just clear thinking about your business.",
-];
-
-const faqs = [
-  { q: "What does a business advisor actually do?", a: "A business advisor helps you make better decisions with your money: planning, forecasting, pricing, fundraising, and tax-efficient profit extraction. Where a traditional accountant looks backward at compliance, an advisor looks forward and helps you steer. We do both, but advisory is where we add the most value." },
-  { q: "I already have an accountant. Why would I need advisory?", a: "Many accountants only handle compliance: filing accounts and tax once a year. Advisory is the ongoing, proactive relationship: monthly insight, strategic input, and someone to call before you make a big decision. If your current accountant only appears at year end, that's the gap we fill." },
-  { q: "Do you work with pre-revenue startups?", a: "Yes. Some of the most valuable advisory work happens early. Getting your structure, salary strategy, and financial foundations right before you start trading saves significant money and stress later." },
-  { q: "Can you help me prepare to raise investment?", a: "Yes. We prepare investor-ready management accounts and financial models, help you understand and present your numbers, and act as a sounding board through the process. Founders who know their numbers raise more credibly." },
-  { q: "How does advisory pricing work?", a: "We tailor quotes to each business. Advisory is usually part of an ongoing monthly partnership scaled to your stage and needs. Book a free intro call and we'll design an engagement that fits." },
-];
-
-const related = [
-  { label: "Management accounts", href: "/services/management-accounts" },
-  { label: "Payroll", href: "/services/payroll" },
-  { label: "For startups", href: "/services/for-startups" },
-  { label: "For established businesses", href: "/services/for-established" },
-];
 ---
-
-<ServiceLayout
-  title="Startup Business Advisor UK | Financial Advisory for Founders | Beacon & Ledger"
-  description="Strategic financial advisory for UK startup founders. Cashflow forecasting, salary strategy, fundraising support, and a year-round sounding board. ACCA-qualified. Book a free call."
-  path="/services/business-advisory"
-  serviceName="Business Advisory"
-  heading="A financial partner, not just an accountant"
-  intro="Most founders don't need more compliance. They need someone who knows their numbers and helps them make better decisions. That's what we do: cashflow forecasting, salary strategy, fundraising support, and proactive guidance, year-round."
-  included={included}
-  whyPoints={whyPoints}
-  faqs={faqs}
-  related={related}
-  bookingSubheading="Want a financial partner in your corner? Book a free call and let's talk about where your business is heading."
-  ctaHeading="Get an advisor who's actually in your corner"
-/>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting... | Beacon &amp; Ledger</title>
+    <meta http-equiv="refresh" content="0; url=/services/fractional-cfo" />
+    <link rel="canonical" href="https://beaconledger.com/services/fractional-cfo" />
+  </head>
+  <body>
+    <p>This page has moved. <a href="/services/fractional-cfo">Click here if you are not redirected automatically.</a></p>
+  </body>
+</html>
