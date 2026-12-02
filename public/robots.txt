@@ -2,23 +2,34 @@ User-agent: *
 Allow: /
 Disallow: /thank-you
 
-# AI crawlers — explicitly allowed for discovery and referral traffic
-User-agent: GPTBot
+# AI search crawlers — index pages so they can be cited in answers
+User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: Google-Extended
+User-agent: Claude-SearchBot
 Allow: /
 
 User-agent: PerplexityBot
 Allow: /
 
-User-agent: Claude-Web
+# AI user-triggered fetchers — fetch a page when a user asks about it
+User-agent: ChatGPT-User
 Allow: /
 
-User-agent: Anthropic
+User-agent: Claude-User
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# AI training crawlers — allowed
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
 Allow: /
 
 User-agent: CCBot
@@ -28,6 +39,10 @@ User-agent: Bytespider
 Allow: /
 
 User-agent: Applebot-Extended
+Allow: /
+
+# Bing powers several AI answer tools
+User-agent: Bingbot
 Allow: /
 
 Sitemap: https://beaconledger.com/sitemap-index.xml
