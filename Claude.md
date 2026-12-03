@@ -85,7 +85,7 @@ public/
 |---|---|
 | **Homepage H1** | "Your startup's financial partner from day one." — board approved, locked |
 | **Primary ICP** | Startups — "business advisor and partner to startups, helping them establish" |
-| **Location** | Manchester, working UK-wide |
+| **Location** | Birmingham, working UK-wide |
 | **Booking tool** | Calendly only — Cal.com self-hosted and Google Workspace were ruled out |
 | **Framework** | Astro static — not Next.js, not React |
 | **Calendly URL** | `https://calendly.com/femi-dieni/1-to-1` |
