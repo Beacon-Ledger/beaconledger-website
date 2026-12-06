@@ -1,0 +1,99 @@
+name: Deploy production
+
+# Why this exists instead of Vercel's Git integration: connecting a PRIVATE
+# repository owned by a GitHub organisation to Vercel needs a paid plan, and
+# this project is on Hobby. Vercel stopped building this repo after it moved
+# to the Beacon-Ledger organisation. GitHub Actions supplies the push trigger
+# and the Vercel CLI does the deploy. Same pattern as Beacon-Ledger/ordinect-website.
+#
+# Runs on every push to main: build check first, then deploy to production.
+# Manual run (Actions tab -> Deploy production -> Run workflow) is the rollback
+# route: give it a commit SHA.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Commit SHA or branch to deploy. Defaults to main.
+        required: false
+        default: main
+        type: string
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      # Pinned exactly, as in ordinect-website, so a CLI change cannot break deploys silently.
+      VERCEL_CLI: vercel@65.12.1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || github.sha }}
+
+      - name: Required secrets are present
+        run: |
+          set -euo pipefail
+          missing=
+          for v in VERCEL_TOKEN VERCEL_ORG_ID VERCEL_PROJECT_ID; do
+            [ -n "${!v:-}" ] || missing="$missing $v"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Missing repository secrets:$missing"
+            echo "::error::Add them under Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          case "$VERCEL_PROJECT_ID" in
+            prj_*) ;;
+            *) echo "::error::VERCEL_PROJECT_ID must be the prj_... id (Vercel -> project -> Settings -> General)."; exit 1 ;;
+          esac
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build check
+        run: npm run build
+
+      - name: The token authenticates
+        run: |
+          set -euo pipefail
+          who=$(npx --yes "$VERCEL_CLI" whoami --token="$VERCEL_TOKEN" 2>&1 | tail -1) || {
+            echo "::error::VERCEL_TOKEN does not authenticate. Mint a new one at vercel.com/account/tokens."
+            exit 1; }
+          printf '%s\n' "Authenticated as: $who"
+
+      - name: Build and deploy to Vercel production
+        run: |
+          set -euo pipefail
+          vercel() { npx --yes "$VERCEL_CLI" "$@" --token="$VERCEL_TOKEN" --scope "$VERCEL_ORG_ID"; }
+          mkdir -p .vercel
+          printf '{"projectId":"%s","orgId":"%s"}\n' "$VERCEL_PROJECT_ID" "$VERCEL_ORG_ID" > .vercel/project.json
+          vercel pull --yes --environment=production
+          vercel build --prod
+          out=$(env -u VERCEL_ORG_ID -u VERCEL_PROJECT_ID \
+            npx --yes "$VERCEL_CLI" deploy --prebuilt --prod --token="$VERCEL_TOKEN" 2>&1) || {
+            echo "$out"; echo "::error::vercel deploy failed"; exit 1; }
+          echo "$out"
+
+      - name: Confirm the live site responds
+        run: |
+          set -euo pipefail
+          live=$(curl -sS --max-time 30 -o /dev/null -w '%{http_code}' https://www.beaconledger.com/)
+          echo "https://www.beaconledger.com/ -> $live"
+          [ "$live" = "200" ] || { echo "::error::beaconledger.com returned $live"; exit 1; }
