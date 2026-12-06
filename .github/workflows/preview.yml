@@ -1,6 +1,8 @@
 name: Preview
 
-# Every pull request gets its own private preview link, posted on the PR.
+# Every pull request is deployed as a preview, and ONE fixed address
+# (beaconledger-preview.vercel.app) is pointed at the latest one. The same
+# pattern Ordinect uses (`vercel alias set`, then read it back).
 # Nothing here touches production: it deploys WITHOUT --prod.
 # Pull requests from forks get no secrets, so they are skipped.
 
@@ -56,10 +58,40 @@ jobs:
           [ -n "$url" ] || { echo "::error::No preview URL found in the output."; exit 1; }
           echo "url=$url" >> "$GITHUB_OUTPUT"
 
+      - name: Point the fixed preview address at this deployment
+        id: alias
+        env:
+          PREVIEW_URL: ${{ steps.deploy.outputs.url }}
+          PREVIEW_ALIAS: beaconledger-preview.vercel.app
+        run: |
+          set -euo pipefail
+          vercel() { npx --yes "$VERCEL_CLI" "$@" --token="$VERCEL_TOKEN" --scope "$VERCEL_ORG_ID"; }
+          case "$PREVIEW_ALIAS" in
+            *beaconledger.com*) echo "::error::PREVIEW_ALIAS must never be the live domain."; exit 1 ;;
+          esac
+          vercel alias set "$PREVIEW_URL" "$PREVIEW_ALIAS"
+          # Read it back: a successful `alias set` is the request, this is the state.
+          # Two views are checked and both are printed, because the exact wording
+          # of `vercel inspect` is not something to assume.
+          host=${PREVIEW_URL#https://}
+          id=${host%%.*}
+          inspect_out=$(vercel inspect "https://$PREVIEW_ALIAS" 2>&1 || true)
+          alias_out=$(vercel alias ls 2>&1 || true)
+          echo "--- vercel inspect ---"; printf '%s\n' "$inspect_out" | tail -25
+          echo "--- vercel alias ls ---"; printf '%s\n' "$alias_out" | grep -F "$PREVIEW_ALIAS" || true
+          if printf '%s' "$inspect_out" | grep -qF "$id" \
+             || printf '%s\n' "$alias_out" | grep -F "$PREVIEW_ALIAS" | grep -qF "$id"; then
+            echo "$PREVIEW_ALIAS -> $host"
+          else
+            echo "::error::$PREVIEW_ALIAS does not point at this run's deployment ($host)."
+            exit 1
+          fi
+          echo "url=https://$PREVIEW_ALIAS" >> "$GITHUB_OUTPUT"
+
       - name: Post the preview link on the pull request
         env:
           GH_TOKEN: ${{ github.token }}
-          PREVIEW_URL: ${{ steps.deploy.outputs.url }}
+          FIXED_URL: ${{ steps.alias.outputs.url }}
         run: |
           gh pr comment "${{ github.event.pull_request.number }}" \
-            --body "Preview ready: $PREVIEW_URL (sign in to Vercel to view it). Merging this pull request deploys to production."
+            --body "Preview ready at the fixed address: $FIXED_URL (sign in to Vercel to view it). It always shows the latest pull request. Merging deploys to production."
