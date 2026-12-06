@@ -1,0 +1,65 @@
+name: Preview
+
+# Every pull request gets its own private preview link, posted on the PR.
+# Nothing here touches production: it deploys WITHOUT --prod.
+# Pull requests from forks get no secrets, so they are skipped.
+
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_CLI: vercel@65.12.1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build check
+        run: npm run build
+
+      - name: Build and deploy a preview
+        id: deploy
+        run: |
+          set -euo pipefail
+          vercel() { npx --yes "$VERCEL_CLI" "$@" --token="$VERCEL_TOKEN" --scope "$VERCEL_ORG_ID"; }
+          mkdir -p .vercel
+          printf '{"projectId":"%s","orgId":"%s"}\n' "$VERCEL_PROJECT_ID" "$VERCEL_ORG_ID" > .vercel/project.json
+          vercel pull --yes --environment=preview
+          vercel build
+          out=$(env -u VERCEL_ORG_ID -u VERCEL_PROJECT_ID \
+            npx --yes "$VERCEL_CLI" deploy --prebuilt --token="$VERCEL_TOKEN" 2>&1) || {
+            echo "$out"; echo "::error::vercel preview deploy failed"; exit 1; }
+          echo "$out"
+          url=$(printf '%s' "$out" | grep -oE 'https://[a-z0-9.-]+\.vercel\.app' | tail -1)
+          [ -n "$url" ] || { echo "::error::No preview URL found in the output."; exit 1; }
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Post the preview link on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW_URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          gh pr comment "${{ github.event.pull_request.number }}" \
+            --body "Preview ready: $PREVIEW_URL (sign in to Vercel to view it). Merging this pull request deploys to production."
