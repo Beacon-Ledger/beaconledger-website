@@ -74,7 +74,7 @@ jobs:
         run: |
           set -euo pipefail
           who=$(npx --yes "$VERCEL_CLI" whoami --token="$VERCEL_TOKEN" 2>&1 | tail -1) || {
-            echo "::error::VERCEL_TOKEN does not authenticate. Mint a new one at vercel.com/account/tokens."
+            echo "::error::Vercel said: $who | VERCEL_TOKEN does not authenticate. Mint a new one at vercel.com/account/tokens."
             exit 1; }
           printf '%s\n' "Authenticated as: $who"
 
