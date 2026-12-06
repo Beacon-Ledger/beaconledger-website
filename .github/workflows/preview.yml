@@ -71,8 +71,16 @@ jobs:
           esac
           vercel alias set "$PREVIEW_URL" "$PREVIEW_ALIAS"
           # Read it back: a successful `alias set` is the request, this is the state.
+          # Two views are checked and both are printed, because the exact wording
+          # of `vercel inspect` is not something to assume.
           host=${PREVIEW_URL#https://}
-          if vercel inspect "https://$PREVIEW_ALIAS" 2>&1 | grep -qF "$host"; then
+          id=${host%%.*}
+          inspect_out=$(vercel inspect "https://$PREVIEW_ALIAS" 2>&1 || true)
+          alias_out=$(vercel alias ls 2>&1 || true)
+          echo "--- vercel inspect ---"; printf '%s\n' "$inspect_out" | tail -25
+          echo "--- vercel alias ls ---"; printf '%s\n' "$alias_out" | grep -F "$PREVIEW_ALIAS" || true
+          if printf '%s' "$inspect_out" | grep -qF "$id" \
+             || printf '%s\n' "$alias_out" | grep -F "$PREVIEW_ALIAS" | grep -qF "$id"; then
             echo "$PREVIEW_ALIAS -> $host"
           else
             echo "::error::$PREVIEW_ALIAS does not point at this run's deployment ($host)."
