@@ -32,11 +32,11 @@ You also need the **supporting documents**: receipts, sales and purchase invoice
 
 ## Which company records must you keep?
 
-Separately from the accounts, a company must keep statutory records about itself, including:
+Separately from the accounts, a company must keep statutory records (records the law requires) about itself, including:
 
 - details of shareholders, and the results of shareholder votes and resolutions
 - loans or mortgages secured against company assets
-- debentures
+- debentures (formal loan agreements)
 - indemnities the company gives
 - transactions when someone buys shares in the company
 
@@ -66,10 +66,10 @@ HMRC can fine a company **£3,000** for not keeping accounting records, and a di
 2. **Use cloud accounting software,** such as Xero, with a bank feed, so transactions arrive automatically.
 3. **Photograph receipts** when you get them and attach them to the transaction in your software.
 4. **Raise every sales invoice** from your software, so sales records build themselves.
-5. **Reconcile monthly,** not once a year. A month of transactions takes minutes; a year takes days.
+5. **Reconcile monthly,** which means checking your records match your bank statement, rather than once a year. A month of transactions takes minutes; a year takes days.
 6. **Keep company records together:** share certificates, board minutes and dividend vouchers in one shared folder.
 
-This is the routine our [bookkeeping service](/services/bookkeeping) runs for founders, so records are always ready for HMRC and Companies House. If you want help setting it up, [book a free 30-minute call](/contact).
+We run this routine for founders through our [bookkeeping service](/services/bookkeeping), so their records are ready whenever HMRC or Companies House asks. Want help setting it up? [Book a free 30-minute call](/contact) and we'll get you started.
 
 ## Sources
 
