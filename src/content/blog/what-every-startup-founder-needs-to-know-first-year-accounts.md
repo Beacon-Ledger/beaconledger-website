@@ -2,7 +2,6 @@
 title: "What every startup founder needs to know about their first year of accounts"
 description: "From registering for Corporation Tax to understanding what your first annual accounts actually mean: a plain-English guide for new UK Ltd company directors."
 pubDate: 2026-05-12
-reviewedDate: 2026-12-07
 author: "Femi Dieni"
 category: "Startups"
 tags: ["startups", "annual accounts", "limited company"]
@@ -78,13 +77,3 @@ If you do nothing else, do these:
 Your first year of accounts feels intimidating because the system speaks its own language and runs on deadlines you didn't set. None of it is beyond you, but most founders would rather spend that energy on the business. That's the whole point of having a [financial partner for your startup](/services/for-startups): we handle the filings, the deadlines, and the jargon, and translate your numbers back into decisions you can actually act on.
 
 If you've recently incorporated and want to start on solid ground, [book a free 30-minute call](/contact). We'll tell you exactly what your first year looks like and what you need to do next.
-
-## Sources
-
-- [Accounts and tax returns for private limited companies: deadlines](https://www.gov.uk/prepare-file-annual-accounts-for-limited-company/deadlines) (GOV.UK)
-- [Your limited company's first accounts and Company Tax Return](https://www.gov.uk/first-company-accounts-and-return) (GOV.UK)
-- [Corporation Tax: trading and non-trading](https://www.gov.uk/corporation-tax-trading-and-non-trading) (GOV.UK)
-- [Late filing penalties](https://www.gov.uk/annual-accounts/penalties-for-late-filing) (GOV.UK)
-- [Filing your company's confirmation statement](https://www.gov.uk/guidance/filing-your-companys-confirmation-statement) (GOV.UK)
-
-For the dates in more detail, see [when your first Corporation Tax return is due](/blog/when-is-the-first-corporation-tax-return-due-new-company) and [Companies House filing for a new company](/blog/companies-house-filing-requirements-new-company).
