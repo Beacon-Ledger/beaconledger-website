@@ -22,7 +22,7 @@ relatedServices:
 
 ## 1. The confirmation statement
 
-The confirmation statement confirms that the information Companies House holds about your company is correct: directors, shareholders, people with significant control, registered office and business activity.
+The confirmation statement confirms that the information Companies House holds about your company is correct: directors, shareholders, people with significant control (usually anyone who owns or controls more than 25% of the company), registered office and business activity.
 
 - **How often:** at least once every 12 months, online on the Companies House website, even if nothing has changed and even if the company is not trading.
 - **Have your personal code ready:** before you can file, the directors need to have verified their identity with Companies House. You need each director's Companies House personal code to file. If you have not verified yet, start by [proving your identity with GOV.UK One Login](https://www.gov.uk/using-your-gov-uk-one-login/proving-your-identity). See section 3 below.
@@ -86,7 +86,7 @@ Between statements, you must tell Companies House about changes such as a new or
 4. Keep your [bookkeeping](/services/bookkeeping) current, so the accounts can be prepared well before the deadline.
 5. Report changes to directors, shares or address as they happen.
 
-If you would rather someone kept track of all of this for you, [book a free 30-minute call](/contact).
+Would you rather someone kept track of all this for you? [Book a free 30-minute call](/contact) and we'll take the deadlines off your plate.
 
 ## Sources
 
