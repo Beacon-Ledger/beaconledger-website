@@ -1,7 +1,10 @@
 ---
-title: "How to pay yourself from a limited company: salary vs dividends explained"
-description: "The most tax-efficient way to extract profit from your UK limited company: how the salary and dividend split works, and the trade-offs founders should weigh."
+title: "Is salary or dividends better for a UK company director in 2026/27?"
+description: "Salary or dividends for a UK limited company director in 2026/27: the current tax and National Insurance figures, the usual salary levels, and the rules for paying dividends."
+answer: "For most director-shareholders, a small salary plus dividends is the most tax-efficient mix: the salary is a deductible cost for the company and builds your National Insurance record, and dividends are taxed at lower rates than salary with no National Insurance. The right salary level for 2026/27 depends mainly on whether your company can claim the Employment Allowance, so it is worth checking each year."
 pubDate: 2026-05-28
+updatedDate: 2026-12-07
+reviewedDate: 2026-12-07
 author: "Femi Dieni"
 category: "Tax"
 tags: ["tax", "limited company", "dividends", "director"]
@@ -14,65 +17,73 @@ relatedServices:
     href: "/services/for-startups"
 ---
 
-Once your company is making money, an obvious question follows: how do you actually pay *yourself*? As a director-shareholder of a UK limited company, you have two main routes (**salary** and **dividends**), and how you combine them affects how much tax you and the company pay. Here's how it works, in plain English.
+> **Figures in this article** are for the 2026/27 tax year (6 April 2026 to 5 April 2027) and were checked against GOV.UK on 7 December 2026. Your own answer depends on your other income and your company's profits, so treat this as a guide, not personal advice.
 
-> **A note on figures:** tax thresholds and rates change each year, and the right answer depends on your personal circumstances. The principles below are stable; the exact numbers should always be checked for the current tax year and your situation. We do this for clients as part of [ongoing advisory](/services/business-advisory).
+## What is the difference between salary and dividends?
 
-## Salary vs dividends: the fundamental difference
+**Salary** is paid to you as an employee through PAYE. It is a business cost, so it **reduces the company's profit** and its Corporation Tax bill. It attracts Income Tax, employee National Insurance and employer National Insurance.
 
-**Salary** is paid to you as an employee/director through PAYE. It's a business expense, so it **reduces the company's profit** and therefore its corporation tax bill. But it attracts **Income Tax** and **National Insurance** (both employee's and employer's).
+**Dividends** are paid out of profit **after** Corporation Tax. They do not reduce the company's tax bill, but they are taxed at **lower personal rates** than salary and carry **no National Insurance**.
 
-**Dividends** are paid out of company profit **after** corporation tax has been charged. They are *not* a business expense, so they don't reduce corporation tax. But dividends are taxed at **lower personal rates** than salary and carry **no National Insurance**.
+That is the trade-off: salary saves the company tax but costs you more personally; dividends are the other way round.
 
-That trade-off is the whole game: salary is tax-deductible for the company but more heavily taxed on you; dividends are the reverse.
+## What are the key figures for 2026/27?
 
-## Why most directors take a small salary plus dividends
+| Item | 2026/27 figure |
+|---|---|
+| Personal Allowance (tax-free income) | £12,570 |
+| National Insurance lower earnings limit (counts towards State Pension) | £6,708 a year |
+| Employer National Insurance starts (secondary threshold) | £5,000 a year, at 15% |
+| Employee National Insurance starts (primary threshold) | £12,570 a year, at 8% |
+| Employment Allowance (reduces employer National Insurance) | up to £10,500 |
+| Dividend allowance (tax-free dividends) | £500 |
+| Dividend tax: basic, higher, additional rate | 10.75%, 35.75%, 39.35% |
+| Corporation Tax | 19% on profits up to £50,000, 25% over £250,000, marginal relief in between |
 
-The common, tax-efficient approach for owner-managed companies is:
+Note that dividend tax rates for basic and higher rate taxpayers went up from 6 April 2026 (from 8.75% and 33.75%). If you set your pay plan before then, it is worth looking at again.
 
-1. **Take a modest salary:** typically set around the level that preserves your entitlement to state benefits (like the State Pension) and uses up tax-efficient allowances, while keeping National Insurance low.
-2. **Take the rest as dividends:** drawing remaining profit at the lower dividend tax rates.
+## What salary should a director take in 2026/27?
 
-The small salary does two useful things: it keeps a qualifying year on your National Insurance record, and (where it's an allowable expense) it shaves a little off the corporation tax bill. Dividends then do the heavy lifting at lower personal tax rates.
+Most advisers compare two levels, and the deciding factor is the **Employment Allowance**. A company with only one director cannot claim it if that director is the only employee paid above the £5,000 secondary threshold.
 
-Getting the salary level exactly right is a payroll question as much as a tax one. It has to be run properly through PAYE with the right RTI submissions, which is part of what our [payroll service](/services/payroll) handles.
+- **If your company can claim the Employment Allowance** (for example, you have another employee paid above £5,000), a salary of **£12,570** is usually efficient. It uses your Personal Allowance, there is no employee National Insurance, and the employer National Insurance is covered by the allowance. The whole salary also reduces the company's Corporation Tax.
+- **If you are a sole director with no other employees**, the allowance is not available, so a salary of £12,570 costs the company employer National Insurance of 15% on the £7,570 above £5,000, which is £1,135.50. Some directors accept this because the salary and the National Insurance are both deductible for Corporation Tax; others take a lower salary at or just above **£6,708**, which still gives a qualifying year towards the State Pension. Which comes out better depends on your company's Corporation Tax rate, so it is worth running both numbers.
 
-## The rules you can't ignore with dividends
+A salary must be run through a proper PAYE payroll with Real Time Information submissions to HMRC. That is part of what our [payroll service](/services/payroll) handles.
 
-Dividends are flexible, but they come with conditions:
+## When can a company pay dividends?
 
-- **You can only pay dividends out of profit.** Specifically, *retained, post-tax* profit. Paying a dividend the company can't support (an "illegal dividend") can be unwound and taxed unfavourably. It's a genuinely common and avoidable mistake.
-- **Paperwork matters.** You should declare dividends formally with a board minute and a dividend voucher for each payment. It's quick, but it's not optional.
-- **Dividends follow shareholdings.** They're paid per share, so the split between multiple shareholders depends on your share structure. Worth getting right early.
+Dividends are flexible, but there are rules:
 
-## Don't forget the company's tax first
+- **Only from available profits.** A company can only pay dividends from retained profits after tax. Paying more than that is unlawful, and the money may have to be repaid.
+- **Paperwork.** Declare each dividend with a board minute and give each shareholder a dividend voucher.
+- **Dividends follow shares.** They are paid per share, so your share structure decides how they are split between shareholders.
 
-It's tempting to think only about your personal tax, but the company pays **corporation tax on its profits before** dividends are even available. Salary reduces that profit; dividends don't. So the genuinely efficient answer looks at **both** the company's tax and your personal tax together, not one in isolation. Optimising only your side can leave the company paying more than it needed to, and vice versa.
+Once your dividends go over the £500 allowance, you need to tell HMRC about them, often through a Self Assessment tax return (see [Tax on dividends](https://www.gov.uk/tax-on-dividends) for the options).
 
-This is exactly the kind of decision that benefits from looking at real, live numbers rather than rules of thumb. That is what [management accounts](/services/management-accounts) and advisory are for.
+## Look at the company's tax and your own tax together
 
-## Other ways to extract value (briefly)
+The company pays Corporation Tax on its profit before any dividend can be paid. Salary reduces that profit; dividends do not. The efficient answer looks at the company's tax and your personal tax together. This is where up-to-date [management accounts](/services/management-accounts) help, because you can plan from real numbers during the year rather than guessing at the end.
 
-Salary and dividends are the main two, but they're not the only levers:
+## Are there other ways to take money out?
 
-- **Pension contributions:** employer pension contributions can be a very tax-efficient way to extract value, as they're usually an allowable business expense and aren't taxed as income now.
-- **Legitimate expenses:** genuine business costs you personally incur can be reimbursed tax-free.
-- **Director's loans:** drawing money as a loan is possible but comes with its own tax charges if not repaid in time. Handle with care.
+- **Employer pension contributions:** usually an allowable cost for the company and not taxed as your income now. Conditions apply.
+- **Business expenses:** genuine business costs you pay personally can be reimbursed.
+- **Director's loans:** possible, but extra tax charges can apply if the loan is not repaid in time. Get advice first.
 
-Each of these has conditions, and the right mix is personal. The point is that "salary vs dividends" is the start of the conversation, not the whole of it.
+## A simple checklist for the year
 
-## A simple framework
+1. **Keep enough in the company** for its tax bill and its plans.
+2. **Set your salary** using the 2026/27 thresholds and whether you can claim the Employment Allowance.
+3. **Check available profit** before every dividend.
+4. **Consider a pension contribution.**
+5. **Review every April**, when rates and thresholds can change.
 
-When deciding how to pay yourself, work through:
+If you want your salary and dividends set up properly and reviewed as your profits grow, [book a free 30-minute call](/contact).
 
-1. **What does the company need to keep?** Don't strip out cash the business needs to grow or to cover its tax bill.
-2. **What's the efficient salary level this year?** Enough to protect your NI record and use allowances, without triggering unnecessary tax.
-3. **How much profit is genuinely available for dividends?** Post-tax and retained only. Never draw more than this.
-4. **Does a pension contribution make sense?** Often overlooked, frequently efficient.
-5. **Review it annually.** Thresholds and your circumstances both change.
+## Sources
 
-## The bottom line
-
-For most director-shareholders, a **small salary plus dividends** is the efficient default, but the exact figures depend on the current tax year, your share structure, and what the company needs to retain. Treating it as a one-off decision is the mistake. It's worth revisiting every year as rates and your business change.
-
-If you want this set up correctly and reviewed as your profits grow, [book a free 30-minute call](/contact). We'll work out a salary and dividend strategy that's right for both you and your company.
+- [Rates and thresholds for employers 2026 to 2027](https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027) (GOV.UK)
+- [Tax on dividends](https://www.gov.uk/tax-on-dividends) (GOV.UK)
+- [Employment Allowance: who can claim](https://www.gov.uk/claim-employment-allowance/eligibility) (GOV.UK)
+- [Corporation Tax rates](https://www.gov.uk/corporation-tax-rates) (GOV.UK)

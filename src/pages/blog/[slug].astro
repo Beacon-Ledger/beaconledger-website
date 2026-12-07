@@ -24,6 +24,11 @@ const CALENDLY_URL = 'https://calendly.com/femi-dieni/1-to-1';
 const SITE = 'https://www.beaconledger.com';
 const url = `${SITE}/blog/${post.id}`;
 
+const reviewed = data.reviewedDate ?? data.updatedDate;
+const modified = reviewed ?? data.pubDate;
+// Credentials as stated on /about. Only shown for Femi.
+const authorCredentials = data.author === 'Femi Dieni' ? 'ACCA Qualified, AAT Licensed' : '';
+
 const dateFmt = (d: Date) =>
   d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -35,7 +40,7 @@ const structuredData = {
       "headline": data.title,
       "description": data.description,
       "datePublished": data.pubDate.toISOString(),
-      "dateModified": (data.updatedDate ?? data.pubDate).toISOString(),
+      "dateModified": modified.toISOString(),
       "image": `${SITE}/og-image.png`,
       "author": {
         "@type": "Person",
@@ -44,7 +49,14 @@ const structuredData = {
         "url": `${SITE}/about`
       },
       "publisher": orgRef,
-      "mainEntityOfPage": { "@type": "WebPage", "@id": url },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": url,
+        ...(reviewed ? {
+          "lastReviewed": reviewed.toISOString().slice(0, 10),
+          ...(data.author === 'Femi Dieni' ? { "reviewedBy": { "@id": FOUNDER_ID } } : {}),
+        } : {}),
+      },
       "url": url
     },
     {
@@ -91,10 +103,16 @@ const structuredData = {
       >
         {data.title}
       </h1>
-      <div class="flex items-center gap-3 text-sm text-white/60">
-        <span>By <a href="/about" class="hover:text-white transition-colors" style="color: #53E9C5;">{data.author}</a></span>
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white/60">
+        <span>By <a href="/about" class="hover:text-white transition-colors" style="color: #53E9C5;">{data.author}</a>{authorCredentials && `, ${authorCredentials}`}</span>
         <span aria-hidden="true">·</span>
-        <time datetime={data.pubDate.toISOString()}>{dateFmt(data.pubDate)}</time>
+        <span>Published <time datetime={data.pubDate.toISOString()}>{dateFmt(data.pubDate)}</time></span>
+        {reviewed && (
+          <>
+            <span aria-hidden="true">·</span>
+            <span>Last reviewed <time datetime={reviewed.toISOString()}>{dateFmt(reviewed)}</time></span>
+          </>
+        )}
       </div>
     </div>
   </section>
@@ -102,7 +120,7 @@ const structuredData = {
   <!-- Body -->
   <article class="py-16 bg-white">
     <div class="max-w-3xl mx-auto px-6 lg:px-12 prose-bl">
-      <p class="lead">{data.description}</p>
+      <p class="lead">{data.answer ?? data.description}</p>
       <Content />
 
       <!-- Lead magnet callout -->
@@ -193,4 +211,7 @@ const structuredData = {
     margin: 1.5rem 0; color: #15213C; background: #F4F5F7; border-radius: 0 8px 8px 0;
   }
   .prose-bl blockquote p { margin-bottom: 0.5rem; }
+  .prose-bl table { width: 100%; border-collapse: collapse; margin: 1.25rem 0 1.75rem; font-size: 0.95rem; display: block; overflow-x: auto; }
+  .prose-bl th, .prose-bl td { border: 1px solid #e5e7eb; padding: 0.6rem 0.8rem; text-align: left; vertical-align: top; }
+  .prose-bl th { background: #F4F5F7; color: #15213C; font-weight: 600; }
 </style>
