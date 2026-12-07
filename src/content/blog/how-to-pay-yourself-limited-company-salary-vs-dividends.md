@@ -21,7 +21,7 @@ relatedServices:
 
 ## What is the difference between salary and dividends?
 
-**Salary** is paid to you as an employee through PAYE. It is a business cost, so it **reduces the company's profit** and its Corporation Tax bill. It attracts Income Tax, employee National Insurance and employer National Insurance.
+**Salary** is paid to you as an employee through PAYE (Pay As You Earn, the payroll system HMRC uses to collect tax from wages). It is a business cost, so it **reduces the company's profit** and its Corporation Tax bill. It attracts Income Tax, employee National Insurance and employer National Insurance.
 
 **Dividends** are paid out of profit **after** Corporation Tax. They do not reduce the company's tax bill, but they are taxed at **lower personal rates** than salary and carry **no National Insurance**.
 
@@ -49,7 +49,7 @@ Most advisers compare two levels, and the deciding factor is the **Employment Al
 - **If your company can claim the Employment Allowance** (for example, you have another employee paid above £5,000), a salary of **£12,570** is usually efficient. It uses your Personal Allowance, there is no employee National Insurance, and the employer National Insurance is covered by the allowance. The whole salary also reduces the company's Corporation Tax.
 - **If you are a sole director with no other employees**, the allowance is not available, so a salary of £12,570 costs the company employer National Insurance of 15% on the £7,570 above £5,000, which is £1,135.50. Some directors accept this because the salary and the National Insurance are both deductible for Corporation Tax; others take a lower salary at or just above **£6,708**, which still gives a qualifying year towards the State Pension. Which comes out better depends on your company's Corporation Tax rate, so it is worth running both numbers.
 
-A salary must be run through a proper PAYE payroll with Real Time Information submissions to HMRC. That is part of what our [payroll service](/services/payroll) handles.
+A salary has to run through a proper payroll, with a report sent to HMRC each time you pay yourself. We handle that for clients as part of our [payroll service](/services/payroll).
 
 ## When can a company pay dividends?
 
@@ -59,7 +59,7 @@ Dividends are flexible, but there are rules:
 - **Paperwork.** Declare each dividend with a board minute and give each shareholder a dividend voucher.
 - **Dividends follow shares.** They are paid per share, so your share structure decides how they are split between shareholders.
 
-Once your dividends go over the £500 allowance, you need to tell HMRC about them, often through a Self Assessment tax return (see [Tax on dividends](https://www.gov.uk/tax-on-dividends) for the options).
+Once your dividends go over the £500 allowance, you need to tell HMRC about them, often through a Self Assessment tax return (your personal tax return) (see [Tax on dividends](https://www.gov.uk/tax-on-dividends) for the options).
 
 ## Look at the company's tax and your own tax together
 
@@ -79,7 +79,7 @@ The company pays Corporation Tax on its profit before any dividend can be paid. 
 4. **Consider a pension contribution.**
 5. **Review every April**, when rates and thresholds can change.
 
-If you want your salary and dividends set up properly and reviewed as your profits grow, [book a free 30-minute call](/contact).
+Let's work out the right split for you. [Book a free 30-minute call](/contact) and we'll run the numbers for your company and set it up properly.
 
 ## Sources
 
