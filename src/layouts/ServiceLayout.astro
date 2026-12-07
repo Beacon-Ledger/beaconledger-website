@@ -44,6 +44,8 @@ export interface Props {
   bookingSubheading?: string;
   /** Final CTA banner heading */
   ctaHeading?: string;
+  /** Schema areaServed; defaults to the UK */
+  areaServed?: unknown;
 }
 
 const {
@@ -63,6 +65,7 @@ const {
   bookingHeading = 'Book a free 30-minute call',
   bookingSubheading,
   ctaHeading = 'Ready to get started?',
+  areaServed = 'United Kingdom',
 } = Astro.props;
 
 const CALENDLY_URL = 'https://calendly.com/femi-dieni/1-to-1';
@@ -76,7 +79,7 @@ const structuredData = {
       "name": serviceName,
       "description": description,
       "provider": orgRef,
-      "areaServed": "United Kingdom",
+      "areaServed": areaServed,
       "url": `${SITE}${path}`
     },
     {
@@ -152,6 +155,9 @@ const structuredData = {
       </div>
     </div>
   </section>
+
+  <!-- Direct answer, shown before anything else (optional) -->
+  <slot name="answer" />
 
   <!-- What's included -->
   <section class="py-16 bg-white" aria-labelledby="included-heading">

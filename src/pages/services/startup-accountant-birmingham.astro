@@ -1,0 +1,116 @@
+---
+/**
+ * Startup accountant Birmingham — /services/startup-accountant-birmingham
+ * Target keyword: "startup accountant Birmingham".
+ * Built only from facts already stated elsewhere on the site (location,
+ * credentials, services, how we work). No clients, figures or prices.
+ */
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+
+// Indicative price range for startup accounting, e.g. "from £X a month".
+// [PLACEHOLDER: Femi to supply. While empty, no figure appears on the page.]
+const INDICATIVE_PRICE = '';
+
+const included = [
+  { name: "Company setup and Xero", desc: "Getting your structure right before you trade, and Xero configured properly from day one." },
+  { name: "Bookkeeping", desc: "Accurate, reconciled books in Xero, so you always know where you stand." },
+  { name: "VAT registration and returns", desc: "We tell you when to register, pick the right scheme, and file MTD-compliant returns." },
+  { name: "Payroll", desc: "Paying yourself and your first hires correctly, including RTI submissions to HMRC." },
+  { name: "Corporation tax and annual accounts", desc: "Year-end accounts and your company tax return, prepared and filed on time." },
+  { name: "Advice as you grow", desc: "Management accounts, cash flow forecasting, R&D tax relief and SEIS/EIS support when you need them." },
+];
+
+const whyPoints = [
+  "Based in Birmingham, working with founders across the UK.",
+  "ACCA-qualified and AAT Licensed, with direct experience supporting early-stage businesses.",
+  "A certified Xero Partner. We set up, run and explain your Xero account from day one.",
+  "We work with pre-revenue startups. You don't need to be making money to need an advisor.",
+  "One relationship from your first invoice onwards, not a different firm for every stage.",
+];
+
+const faqs = [
+  {
+    q: "Are you based in Birmingham?",
+    a: "Yes. Beacon & Ledger is based in Birmingham and works with founders and businesses across the UK.",
+  },
+  {
+    q: "Do I need to be in Birmingham to work with you?",
+    a: "No. All our services are delivered remotely via Xero, Zoom and email, so location is not a barrier.",
+  },
+  {
+    q: "Do you work with very early-stage startups?",
+    a: "Yes. We're happy to work with pre-revenue startups. Getting your structure and setup right before you start trading is one of the most valuable things we do.",
+  },
+  {
+    q: "What does a startup accountant cost?",
+    a: "We tailor quotes to each business. Book a free intro call and we'll give you a clear, transparent quote with no hidden fees.",
+  },
+  {
+    q: "How quickly can you start?",
+    a: "We typically take on new clients within 1 to 2 weeks of the initial call, depending on availability. Book a call and we'll tell you our current start dates.",
+  },
+];
+
+const related = [
+  { label: "For startups", href: "/services/for-startups" },
+  { label: "VAT returns", href: "/services/vat-returns" },
+  { label: "Bookkeeping", href: "/services/bookkeeping" },
+  { label: "Corporation tax", href: "/services/corporation-tax" },
+  { label: "About Femi", href: "/about" },
+];
+
+const areaServed = [
+  { "@type": "City", "name": "Birmingham" },
+  { "@type": "Country", "name": "United Kingdom" },
+];
+---
+
+<ServiceLayout
+  title="Startup Accountant Birmingham | ACCA & Xero Partner | Beacon & Ledger"
+  description="Startup accountant based in Birmingham. ACCA-qualified, AAT Licensed and a Xero Partner. Company setup, bookkeeping, VAT, payroll and tax for founders. Book a free 30-minute call."
+  path="/services/startup-accountant-birmingham"
+  serviceName="Startup Accountant Birmingham"
+  badge="Based in Birmingham, working UK-wide"
+  heading="Startup accountant in Birmingham"
+  intro="Beacon & Ledger is a Birmingham-based accountant for startup founders. ACCA-qualified, AAT Licensed and a Xero Partner, we handle your setup, books, VAT, payroll and tax, and stay on as your financial partner as you grow."
+  included={included}
+  includedHeading="What we do for Birmingham startups"
+  whyPoints={whyPoints}
+  faqs={faqs}
+  related={related}
+  areaServed={areaServed}
+  bookingSubheading="Starting a business in Birmingham? Book a free call and we'll tell you exactly what you need to set up, and when."
+  ctaHeading="Talk to a Birmingham startup accountant"
+>
+  <section slot="answer" class="py-12 bg-white" aria-labelledby="bham-answer-heading">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12">
+      <div class="rounded-xl p-6 lg:p-8 border-l-4" style="background-color: #F4F5F7; border-color: #53E9C5;">
+        <h2 id="bham-answer-heading" class="text-xl font-bold mb-3" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">
+          Looking for a startup accountant in Birmingham?
+        </h2>
+        <p class="text-base leading-relaxed mb-3" style="color: #15213C;">
+          Beacon &amp; Ledger is based in Birmingham and specialises in startups. We're ACCA-qualified, AAT Licensed
+          and a certified Xero Partner, and we work with founders from before their first sale.
+        </p>
+        <p class="text-sm leading-relaxed" style="color: #5C6478;">
+          Everything is delivered remotely via Xero, Zoom and email, so you get the same service whether you're in
+          Birmingham or anywhere else in the UK. Start with a free 30-minute call, with no obligation.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {INDICATIVE_PRICE && (
+    <section class="py-12 bg-white" aria-labelledby="bham-pricing-heading">
+      <div class="max-w-4xl mx-auto px-6 lg:px-12">
+        <h2 id="bham-pricing-heading" class="text-2xl font-bold mb-4" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">
+          What does a startup accountant cost?
+        </h2>
+        <p class="text-base leading-relaxed" style="color: #5C6478;">
+          Startup accounting typically costs <strong style="color: #15213C;">{INDICATIVE_PRICE}</strong>. Book a free
+          call for a clear, transparent quote with no hidden fees.
+        </p>
+      </div>
+    </section>
+  )}
+</ServiceLayout>

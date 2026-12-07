@@ -1,9 +1,16 @@
 ---
 /**
  * VAT returns service — /services/vat-returns
- * Target keywords: "VAT returns for startups UK", "MTD VAT filing service".
+ * Target keywords: "VAT services for startups", "VAT returns for startups UK",
+ * "MTD VAT filing service".
+ * VAT figures checked against GOV.UK on 7 December 2026.
  */
 import ServiceLayout from '../../layouts/ServiceLayout.astro';
+
+// Indicative price range for VAT support, e.g. "from £X a month".
+// [PLACEHOLDER: Femi to supply. While empty, the pricing section shows the
+// tailored-quote wording used elsewhere on the site, and no figure appears.]
+const INDICATIVE_PRICE = '';
 
 const included = [
   { name: "VAT registration", desc: "We assess whether and when you should register, then handle the registration with HMRC for you." },
@@ -23,7 +30,7 @@ const whyPoints = [
 ];
 
 const faqs = [
-  { q: "When does my startup have to register for VAT?", a: "You must register once your VAT-taxable turnover exceeds £90,000 in any rolling 12-month period (the 2024/25 threshold), or if you expect to exceed it in the next 30 days. We monitor your turnover so you register at the right time, not too late." },
+  { q: "When does my startup have to register for VAT?", a: "You must register once your VAT-taxable turnover for the last 12 months goes over £90,000, or if you expect it to go over £90,000 in the next 30 days alone. In the first case you have 30 days from the end of the month you went over to register. We monitor your turnover so you register at the right time, not too late." },
   { q: "Should I register for VAT voluntarily before I hit the threshold?", a: "Sometimes yes. If you sell mainly to VAT-registered businesses, or you're spending heavily on startup costs, voluntary registration lets you reclaim VAT on your purchases. If you sell to consumers, it can make you less competitive. We'll model both for your specific situation." },
   { q: "What is Making Tax Digital for VAT?", a: "MTD requires VAT-registered businesses to keep digital records and file returns through compatible software rather than HMRC's website. Because we run your books in Xero, you're MTD-compliant automatically. There's nothing extra for you to do." },
   { q: "What's the Flat Rate Scheme and is it worth it?", a: "The Flat Rate Scheme lets some small businesses pay a fixed percentage of turnover as VAT instead of tracking VAT on every transaction. It can simplify admin and occasionally save money, but it isn't right for everyone, especially businesses with significant VATable costs. We assess it as part of registration." },
@@ -39,11 +46,11 @@ const related = [
 ---
 
 <ServiceLayout
-  title="VAT Returns for Startups UK | MTD VAT Filing Service | Beacon & Ledger"
-  description="MTD-compliant VAT registration and quarterly returns for UK startups. We pick the right scheme, file accurately, and manage every deadline. Xero Partner. Book a free call."
+  title="VAT Services for Startups UK | Registration & MTD Returns | Beacon & Ledger"
+  description="VAT services for UK startups: you must register once taxable turnover passes £90,000. We handle registration, pick the right scheme, and file MTD-compliant returns. Book a free call."
   path="/services/vat-returns"
   serviceName="VAT Returns"
-  heading="VAT registration and returns, without the headache"
+  heading="VAT services for startups: registration and returns, handled"
   intro="VAT is one of the easiest things to get wrong and one of the most expensive. We handle registration, pick the scheme that saves you money, and file MTD-compliant returns from your reconciled Xero data. Accurately, every quarter."
   included={included}
   whyPoints={whyPoints}
@@ -51,4 +58,52 @@ const related = [
   related={related}
   bookingSubheading="Not sure if you should register for VAT yet? Book a free call and we'll tell you exactly where you stand."
   ctaHeading="Get your VAT handled the right way"
-/>
+>
+  <section slot="answer" class="py-12 bg-white" aria-labelledby="vat-answer-heading">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12">
+      <div class="rounded-xl p-6 lg:p-8 border-l-4" style="background-color: #F4F5F7; border-color: #53E9C5;">
+        <h2 id="vat-answer-heading" class="text-xl font-bold mb-3" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">
+          Does my startup need to register for VAT?
+        </h2>
+        <p class="text-base leading-relaxed mb-3" style="color: #15213C;">
+          You must register for VAT once your taxable turnover for the last 12 months goes over <strong>£90,000</strong>,
+          or as soon as you expect it to go over £90,000 in the next 30 days alone. Below that, registering is
+          voluntary, and it can still be worth it if you sell to VAT-registered businesses or have large startup costs.
+        </p>
+        <p class="text-sm leading-relaxed mb-4" style="color: #5C6478;">
+          Once registered, you file VAT returns through Making Tax Digital compatible software. We handle the
+          registration, the scheme choice and every return for you.
+        </p>
+        <p class="text-sm font-semibold mb-2" style="color: #15213C;">Official guidance</p>
+        <ul class="text-sm space-y-1 list-disc pl-5" style="color: #5C6478;">
+          <li><a class="underline" style="color: #15213C;" href="https://www.gov.uk/register-for-vat" rel="noopener" target="_blank">Register for VAT: when to register (GOV.UK)</a></li>
+          <li><a class="underline" style="color: #15213C;" href="https://www.gov.uk/how-vat-works/vat-thresholds" rel="noopener" target="_blank">VAT thresholds (GOV.UK)</a></li>
+          <li><a class="underline" style="color: #15213C;" href="https://www.gov.uk/government/publications/vat-notice-7001-should-i-be-registered-for-vat/vat-notice-7001-should-i-be-registered-for-vat" rel="noopener" target="_blank">VAT Notice 700/1: who should register (HMRC)</a></li>
+        </ul>
+        <p class="text-sm mt-4" style="color: #5C6478;">
+          Want the longer version? Read our guide:
+          <a class="underline font-semibold" style="color: #15213C;" href="/blog/do-you-need-to-register-for-vat-plain-english-guide">Do you need to register for VAT?</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-white" aria-labelledby="vat-pricing-heading">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12">
+      <h2 id="vat-pricing-heading" class="text-2xl font-bold mb-4" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">
+        What does VAT support cost?
+      </h2>
+      {INDICATIVE_PRICE ? (
+        <p class="text-base leading-relaxed" style="color: #5C6478;">
+          VAT support typically costs <strong style="color: #15213C;">{INDICATIVE_PRICE}</strong>. Book a free call
+          for a clear, transparent quote with no hidden fees.
+        </p>
+      ) : (
+        <p class="text-base leading-relaxed" style="color: #5C6478;">
+          We tailor quotes to each business. Book a free intro call and we'll give you a clear, transparent quote
+          with no hidden fees.
+        </p>
+      )}
+    </div>
+  </section>
+</ServiceLayout>

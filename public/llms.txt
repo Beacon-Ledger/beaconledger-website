@@ -9,7 +9,8 @@ Beacon & Ledger is an ACCA-qualified, AAT Licensed accounting practice and Xero 
 - **Startup Accounting** — Incorporation, Xero setup, bookkeeping, VAT registration, payroll, and ongoing advisory for founders from day one. /services/for-startups
 - **Established Business Services** — Full-service accounting, management accounts, and growth advisory for trading businesses. /services/for-established
 - **Bookkeeping** — Xero-first monthly bookkeeping. /services/bookkeeping
-- **VAT Returns** — MTD-compliant VAT registration and quarterly filing. /services/vat-returns
+- **Startup Accountant Birmingham** — Birmingham-based startup accounting, delivered UK-wide. /services/startup-accountant-birmingham
+- **VAT Services for Startups** — VAT registration (threshold £90,000), scheme choice and MTD-compliant quarterly filing. /services/vat-returns
 - **Payroll** — PAYE, payslips, RTI submissions, pension auto-enrolment. /services/payroll
 - **Corporation Tax** — Annual accounts and CT600 filing. /services/corporation-tax
 - **Management Accounts** — Monthly financial reporting and investor-ready insights. /services/management-accounts
