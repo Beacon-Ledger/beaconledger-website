@@ -15,6 +15,11 @@ export default defineConfig({
   adapter: vercel(),
   integrations: [
     sitemap({
+      // Leave out the form thank-you page (blocked in robots.txt) and
+      // business-advisory (redirects to fractional-cfo in vercel.json).
+      filter: (page) =>
+        !page.endsWith('/thank-you/') &&
+        !page.endsWith('/services/business-advisory/'),
       changefreq: 'weekly',
       priority: 0.7,
     }),

@@ -64,6 +64,16 @@
       "source": "/resources",
       "destination": "/resources/startup-finance-checklist",
       "permanent": true
+    },
+    {
+      "source": "/terms-of-service",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/company-formation",
+      "destination": "/services/for-startups",
+      "permanent": true
     }
   ]
 }
