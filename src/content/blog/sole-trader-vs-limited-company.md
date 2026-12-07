@@ -45,7 +45,7 @@ The company pays **Corporation Tax** on its profits:
 
 - **19%** on profits up to £50,000
 - **25%** on profits over £250,000
-- between the two, the main rate applies with **Marginal Relief**, which gives an effective rate in between
+- between the two, the main rate applies with **Marginal Relief**, a reduction that brings the effective rate somewhere between 19% and 25%
 
 You then pay personal tax on what you take out. Most owner-directors take a mix of salary and **dividends**. For 2026/27 dividends above the **£500 dividend allowance** are taxed at **10.75%** (basic rate), **35.75%** (higher rate) and **39.35%** (additional rate). We explain the trade-offs in [how to pay yourself from a limited company](/blog/how-to-pay-yourself-limited-company-salary-vs-dividends).
 
@@ -63,7 +63,7 @@ There is no single profit figure where a company always wins. Ask an accountant 
 - **Paperwork and deadlines.** A company must file accounts with Companies House, a Company Tax Return with HMRC and a yearly confirmation statement, and directors must verify their identity with Companies House. See [Companies House filing requirements for a new company](/blog/companies-house-filing-requirements-new-company) and [when your first Corporation Tax return is due](/blog/when-is-the-first-corporation-tax-return-due-new-company).
 - **Taking money out.** A sole trader can take money whenever they like. Company money belongs to the company: you take it out as salary, dividends (only from profits) or a director's loan, each with its own rules.
 - **Privacy.** Company details, including directors' names and filed accounts, are public on Companies House.
-- **Credibility and investment.** Some clients and suppliers prefer to deal with a company, and only a company can issue shares to investors, including under SEIS and EIS.
+- **Credibility and investment.** Some clients and suppliers prefer to deal with a company, and only a company can issue shares to investors, including under the Seed Enterprise Investment Scheme (SEIS) and Enterprise Investment Scheme (EIS).
 
 ## Who each option suits
 
@@ -85,7 +85,7 @@ You can start as a sole trader and incorporate later. Changing from a company ba
 
 ## Getting advice
 
-We are a Birmingham-based practice working with founders in Birmingham and the surrounding areas. If you would like us to compare both options using your own figures, [book a free 30-minute call](/contact).
+We are a Birmingham-based practice working with founders in Birmingham and the surrounding areas. If you'd like us to compare both options using your own figures, let's talk it through: [book a free 30-minute call](/contact).
 
 ## Sources
 

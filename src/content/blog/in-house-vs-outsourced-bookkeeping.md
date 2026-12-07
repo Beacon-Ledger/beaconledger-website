@@ -55,7 +55,7 @@ If the role is not full-time, you are paying for this structure for a few days a
 - **You pay for what you use,** with no employer National Insurance, pension or holiday pay to fund
 - **Cover is built in,** so holidays and sickness do not stop the work
 - **Wider expertise,** including accountants who understand VAT, payroll and year-end accounts
-- **Making Tax Digital ready.** Outsourced bookkeepers normally work in compatible cloud software, which VAT-registered businesses already need, and which sole traders and landlords with qualifying income over £50,000 have needed for Income Tax since April 2026
+- **Ready for Making Tax Digital (MTD).** Outsourced bookkeepers normally work in compatible cloud software, which VAT-registered businesses already need, and which sole traders and landlords with qualifying income over £50,000 have needed for Income Tax since April 2026
 
 **The trade-offs:** your bookkeeper is not in the building. Urgent tasks depend on agreed response times, and you need to send receipts and information promptly for the books to stay up to date.
 
@@ -79,12 +79,12 @@ If the role is not full-time, you are paying for this structure for a few days a
 
 1. **Keep ownership of your software subscription and bank feeds,** so your records stay yours if you change provider.
 2. **Agree in writing** what is included, how often the books are reconciled and response times.
-3. **Ask for a monthly report** so you can see your numbers, not just the annual accounts.
+3. **Ask for a monthly report** so you see your numbers every month instead of waiting for the annual accounts.
 4. **Keep records for as long as HMRC requires.** See [what records a UK startup should keep for HMRC](/blog/what-records-should-a-uk-startup-keep-for-hmrc).
 
 ## How we can help
 
-Beacon & Ledger is based in Birmingham and provides [bookkeeping](/services/bookkeeping) for founders in Birmingham and the surrounding areas. If you are weighing up hiring a bookkeeper, [book a free 30-minute call](/contact) and we can talk through what your business needs.
+Beacon & Ledger is based in Birmingham and provides [bookkeeping](/services/bookkeeping) for founders in Birmingham and the surrounding areas. If you're weighing up hiring a bookkeeper, let's talk it through: [book a free 30-minute call](/contact) and we'll look at what your business needs.
 
 ## Sources
 

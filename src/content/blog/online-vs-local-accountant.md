@@ -33,9 +33,9 @@ The line between the two has blurred. Many local firms work online, and many onl
 ## What are the benefits of an online accountant?
 
 - **Convenience.** You can send receipts, ask questions and approve returns from your phone.
-- **Real-time numbers.** Cloud software with bank feeds means your figures are up to date, not just once a year.
+- **Real-time numbers.** Cloud software with bank feeds means your figures update as transactions come in, instead of once a year.
 - **Packaged services.** Many offer fixed packages, so you know up front what is included.
-- **Making Tax Digital.** VAT-registered businesses already need compatible software, and sole traders and landlords with qualifying income over £50,000 have needed it for Income Tax since April 2026, with the threshold falling to £30,000 from April 2027. Online firms are usually set up for this.
+- **Making Tax Digital (MTD).** VAT-registered businesses already need compatible software, and sole traders and landlords with qualifying income over £50,000 have needed it for Income Tax since April 2026, with the threshold falling to £30,000 from April 2027. Online firms are usually set up for this.
 
 **The trade-offs:** you may not have one person who knows your business well, and advice outside the package can cost extra or take longer.
 
@@ -68,7 +68,7 @@ The line between the two has blurred. Many local firms work online, and many onl
 
 Whichever you choose:
 
-1. **Check qualifications.** In the UK, anyone can call themselves an accountant. Look for membership of a professional body such as ACCA, ICAEW or AAT, and check it on that body's public register.
+1. **Check qualifications.** In the UK, anyone can call themselves an accountant. Look for membership of a professional body such as the Association of Chartered Certified Accountants (ACCA), the Institute of Chartered Accountants in England and Wales (ICAEW) or the Association of Accounting Technicians (AAT), and check it on that body's public register.
 2. **Check money laundering supervision.** Accountancy firms must be supervised for anti-money laundering, either by a professional body or by HMRC. Expect them to check your identity before they start.
 3. **Ask who will do your work** and who you will speak to when you have a question.
 4. **Get an engagement letter** that sets out exactly what is included, your responsibilities and theirs.
@@ -77,7 +77,7 @@ Whichever you choose:
 
 ## How we work
 
-Beacon & Ledger is based in Birmingham and works with founders in Birmingham and the surrounding areas. We work in cloud accounting software, so your figures stay up to date between meetings. If you would like to talk through what you need, [book a free 30-minute call](/contact).
+Beacon & Ledger is based in Birmingham and works with founders in Birmingham and the surrounding areas. We're a Xero Partner, so your figures stay up to date between conversations, and you get a named person who knows your business. If you'd like to talk through what you need, [book a free 30-minute call](/contact).
 
 ## Sources
 
