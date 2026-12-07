@@ -8,6 +8,7 @@ export const prerender = false;
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { supabase, type NewsArticle } from '../../lib/supabase';
+import { getCollection } from 'astro:content';
 
 // Set CDN cache: 5 minutes stale-while-revalidate
 Astro.response.headers.set('Cache-Control', 's-maxage=300, stale-while-revalidate=60');
@@ -34,6 +35,27 @@ try {
   console.error('[news/index] Fetch failed:', err);
   fetchError = true;
 }
+
+// Guides written on the site (src/content/blog) plus any News Scout rows from
+// Supabase, newest first, so /news lists the same articles as the homepage.
+type ListItem = { href: string; title: string; summary: string; date: string; tag?: string };
+const blogPosts = await getCollection('blog', ({ data }) => !data.draft);
+const items: ListItem[] = [
+  ...blogPosts.map(post => ({
+    href: `/blog/${post.id}`,
+    title: post.data.title,
+    summary: post.data.description,
+    date: post.data.pubDate.toISOString(),
+    tag: post.data.category,
+  })),
+  ...articles.map(a => ({
+    href: `/news/${a.slug}`,
+    title: a.title,
+    summary: a.summary,
+    date: a.published_at,
+    tag: a.tags[0]?.replace(/-/g, ' '),
+  })),
+].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
 const dateFmt = (d: string) =>
   new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -77,35 +99,35 @@ const structuredData = {
     <div class="max-w-7xl mx-auto px-6 lg:px-12">
       <h2 id="articles-heading" class="sr-only">Latest articles</h2>
 
-      {articles.length === 0 ? (
+      {items.length === 0 ? (
         <p class="text-sm" style="color: #5C6478;">New articles are on the way. Check back soon.</p>
       ) : (
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {articles.map(article => (
+          {items.map(item => (
             <a
-              href={`/news/${article.slug}`}
+              href={item.href}
               class="group flex flex-col bg-white rounded-xl p-6 border hover:shadow-md transition-shadow"
               style="border-color: #e5e7eb;"
             >
-              {article.tags.length > 0 && (
+              {item.tag && (
                 <span
                   class="inline-block self-start text-xs font-semibold px-2 py-1 rounded-full mb-4 capitalize"
                   style="background: rgba(83,233,197,0.15); color: #15213C;"
                 >
-                  {article.tags[0].replace(/-/g, ' ')}
+                  {item.tag}
                 </span>
               )}
               <h3
                 class="font-bold text-sm leading-snug mb-3 group-hover:text-teal transition-colors"
                 style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;"
               >
-                {article.title}
+                {item.title}
               </h3>
               <p class="text-xs leading-relaxed mb-4" style="color: #5C6478;">
-                {article.summary}
+                {item.summary}
               </p>
               <div class="flex items-center justify-between mt-auto pt-2">
-                <span class="text-xs" style="color: #8892a4;">{dateFmt(article.published_at)}</span>
+                <span class="text-xs" style="color: #8892a4;">{dateFmt(item.date)}</span>
                 <span class="text-xs font-semibold" style="color: #53E9C5;">Read →</span>
               </div>
             </a>

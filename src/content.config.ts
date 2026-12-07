@@ -14,6 +14,10 @@ const blog = defineCollection({
     description: z.string(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
+    /** Date the facts, figures and links were last checked. Shown on the page. */
+    reviewedDate: z.coerce.date().optional(),
+    /** Direct answer to the title question, shown first. Falls back to description. */
+    answer: z.string().optional(),
     author: z.string().default('Femi Dieni'),
     category: z.string().default('Insights'),
     tags: z.array(z.string()).default([]),
