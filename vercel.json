@@ -4,6 +4,61 @@
       "source": "/services/business-advisory",
       "destination": "/services/fractional-cfo",
       "permanent": true
+    },
+    {
+      "source": "/consulting-accounting-firms",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/accounting-services",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/accounting-tax",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/business-support",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/project-consulting",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/consulting-smes",
+      "destination": "/services/for-established",
+      "permanent": true
+    },
+    {
+      "source": "/tax-compliance",
+      "destination": "/services/corporation-tax",
+      "permanent": true
+    },
+    {
+      "source": "/cloud-accounting",
+      "destination": "/services/bookkeeping",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cloud-accounting-vs-traditional-which-is-right-for-you",
+      "destination": "/services/bookkeeping",
+      "permanent": true
+    },
+    {
+      "source": "/blog/making-tax-digital-complete-guide-for-uk-businesses",
+      "destination": "/services/vat-returns",
+      "permanent": true
+    },
+    {
+      "source": "/resources",
+      "destination": "/resources/startup-finance-checklist",
+      "permanent": true
     }
   ]
 }
