@@ -10,7 +10,7 @@
   <text x="80" y="270" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="64" font-weight="700" fill="#FFFFFF">Your startup's financial</text>
   <text x="80" y="350" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="64" font-weight="700" fill="#FFFFFF">partner from day one.</text>
   <!-- Subtext -->
-  <text x="80" y="440" font-family="Arial, sans-serif" font-size="30" fill="#9AA3B5">ACCA-qualified · Xero Partner · Based in Manchester, UK-wide</text>
+  <text x="80" y="440" font-family="Arial, sans-serif" font-size="30" fill="#9AA3B5">ACCA-qualified · Xero Partner · Based in Birmingham</text>
   <!-- Bottom strip -->
   <rect x="0" y="610" width="1200" height="20" fill="#53E9C5"/>
 </svg>

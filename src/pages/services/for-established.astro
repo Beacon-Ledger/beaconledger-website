@@ -3,7 +3,7 @@
  * Established businesses hub — /services/for-established
  * Target keyword: "accountant for established businesses UK"
  */
-import { orgRef } from '../../lib/schema';
+import { orgRef, AREA_SERVED } from '../../lib/schema';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BookingSection from '../../components/BookingSection.astro';
 
@@ -15,7 +15,7 @@ const structuredData = {
   "name": "Accounting Services for Established Businesses, Beacon & Ledger",
   "description": "Professional accounting and advisory services for established UK businesses. Bookkeeping, VAT, payroll, management accounts, corporation tax, and financial advisory.",
   "provider": orgRef,
-  "areaServed": "United Kingdom",
+  "areaServed": AREA_SERVED,
   "url": "https://www.beaconledger.com/services/for-established"
 };
 

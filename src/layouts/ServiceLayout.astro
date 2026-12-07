@@ -5,7 +5,7 @@
  * navy hero, "what's included", "why B&L", FAQ (with FAQPage schema),
  * BookingSection, and teal CTA — matching the for-startups.astro pattern.
  */
-import { orgRef } from '../lib/schema';
+import { orgRef, AREA_SERVED } from '../lib/schema';
 import BaseLayout from './BaseLayout.astro';
 import BookingSection from '../components/BookingSection.astro';
 
@@ -44,7 +44,7 @@ export interface Props {
   bookingSubheading?: string;
   /** Final CTA banner heading */
   ctaHeading?: string;
-  /** Schema areaServed; defaults to the UK */
+  /** Schema areaServed; defaults to Birmingham and the surrounding areas */
   areaServed?: unknown;
 }
 
@@ -65,7 +65,7 @@ const {
   bookingHeading = 'Book a free 30-minute call',
   bookingSubheading,
   ctaHeading = 'Ready to get started?',
-  areaServed = 'United Kingdom',
+  areaServed = AREA_SERVED,
 } = Astro.props;
 
 const CALENDLY_URL = 'https://calendly.com/femi-dieni/1-to-1';

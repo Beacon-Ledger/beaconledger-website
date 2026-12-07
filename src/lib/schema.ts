@@ -15,6 +15,12 @@ export const WEBSITE_ID = `${SITE}/#website`;
 export const FOUNDER_ID = `${SITE}/about#femi-dieni`;
 
 /** Reference to the business, for `provider`, `publisher`, `worksFor`, … */
+/** Where the business works: Birmingham and the surrounding areas. */
+export const AREA_SERVED = [
+  { '@type': 'City', name: 'Birmingham' },
+  { '@type': 'AdministrativeArea', name: 'West Midlands' },
+];
+
 export const orgRef = { '@id': ORG_ID };
 
 /** Reference to Femi, for `author` and `founder`. */
@@ -42,10 +48,7 @@ export const organization = {
     addressLocality: 'Birmingham',
     addressCountry: 'GB',
   },
-  areaServed: [
-    { '@type': 'City', name: 'Birmingham' },
-    { '@type': 'Country', name: 'United Kingdom' },
-  ],
+  areaServed: AREA_SERVED,
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
