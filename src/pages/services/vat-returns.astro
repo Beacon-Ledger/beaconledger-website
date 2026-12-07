@@ -7,11 +7,6 @@
  */
 import ServiceLayout from '../../layouts/ServiceLayout.astro';
 
-// Indicative price range for VAT support, e.g. "from £X a month".
-// [PLACEHOLDER: Femi to supply. While empty, the pricing section shows the
-// tailored-quote wording used elsewhere on the site, and no figure appears.]
-const INDICATIVE_PRICE = '';
-
 const included = [
   { name: "VAT registration", desc: "We assess whether and when you should register, then handle the registration with HMRC for you." },
   { name: "Scheme selection", desc: "Standard, Flat Rate, or Cash Accounting: we advise on the scheme that saves you the most." },
@@ -88,22 +83,4 @@ const related = [
     </div>
   </section>
 
-  <section class="py-12 bg-white" aria-labelledby="vat-pricing-heading">
-    <div class="max-w-4xl mx-auto px-6 lg:px-12">
-      <h2 id="vat-pricing-heading" class="text-2xl font-bold mb-4" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">
-        What does VAT support cost?
-      </h2>
-      {INDICATIVE_PRICE ? (
-        <p class="text-base leading-relaxed" style="color: #5C6478;">
-          VAT support typically costs <strong style="color: #15213C;">{INDICATIVE_PRICE}</strong>. Book a free call
-          for a clear, transparent quote with no hidden fees.
-        </p>
-      ) : (
-        <p class="text-base leading-relaxed" style="color: #5C6478;">
-          We tailor quotes to each business. Book a free intro call and we'll give you a clear, transparent quote
-          with no hidden fees.
-        </p>
-      )}
-    </div>
-  </section>
 </ServiceLayout>

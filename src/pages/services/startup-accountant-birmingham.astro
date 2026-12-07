@@ -3,13 +3,10 @@
  * Startup accountant Birmingham — /services/startup-accountant-birmingham
  * Target keyword: "startup accountant Birmingham".
  * Built only from facts already stated elsewhere on the site (location,
- * credentials, services, how we work). No clients, figures or prices.
+ * credentials, services, how we work). No clients, figures or prices:
+ * Femi does not want prices on the site (7 Dec 2026).
  */
 import ServiceLayout from '../../layouts/ServiceLayout.astro';
-
-// Indicative price range for startup accounting, e.g. "from £X a month".
-// [PLACEHOLDER: Femi to supply. While empty, no figure appears on the page.]
-const INDICATIVE_PRICE = '';
 
 const included = [
   { name: "Company setup and Xero", desc: "Getting your structure right before you trade, and Xero configured properly from day one." },
@@ -21,7 +18,7 @@ const included = [
 ];
 
 const whyPoints = [
-  "Based in Birmingham, working with founders across the UK.",
+  "Based in Birmingham, focused on founders in Birmingham and the surrounding areas.",
   "ACCA-qualified and AAT Licensed, with direct experience supporting early-stage businesses.",
   "A certified Xero Partner. We set up, run and explain your Xero account from day one.",
   "We work with pre-revenue startups. You don't need to be making money to need an advisor.",
@@ -31,7 +28,7 @@ const whyPoints = [
 const faqs = [
   {
     q: "Are you based in Birmingham?",
-    a: "Yes. Beacon & Ledger is based in Birmingham and works with founders and businesses across the UK.",
+    a: "Yes. Beacon & Ledger is based in Birmingham, and our focus is founders and businesses in Birmingham and the surrounding areas.",
   },
   {
     q: "Do I need to be in Birmingham to work with you?",
@@ -70,7 +67,7 @@ const areaServed = [
   description="Startup accountant based in Birmingham. ACCA-qualified, AAT Licensed and a Xero Partner. Company setup, bookkeeping, VAT, payroll and tax for founders. Book a free 30-minute call."
   path="/services/startup-accountant-birmingham"
   serviceName="Startup Accountant Birmingham"
-  badge="Based in Birmingham, working UK-wide"
+  badge="Based in Birmingham"
   heading="Startup accountant in Birmingham"
   intro="Beacon & Ledger is a Birmingham-based accountant for startup founders. ACCA-qualified, AAT Licensed and a Xero Partner, we handle your setup, books, VAT, payroll and tax, and stay on as your financial partner as you grow."
   included={included}
@@ -93,24 +90,11 @@ const areaServed = [
           and a certified Xero Partner, and we work with founders from before their first sale.
         </p>
         <p class="text-sm leading-relaxed" style="color: #5C6478;">
-          Everything is delivered remotely via Xero, Zoom and email, so you get the same service whether you're in
-          Birmingham or anywhere else in the UK. Start with a free 30-minute call, with no obligation.
+          Our focus is founders in Birmingham and the surrounding areas. Everything is delivered via Xero, Zoom and
+          email, so getting started is easy. Start with a free 30-minute call, with no obligation.
         </p>
       </div>
     </div>
   </section>
 
-  {INDICATIVE_PRICE && (
-    <section class="py-12 bg-white" aria-labelledby="bham-pricing-heading">
-      <div class="max-w-4xl mx-auto px-6 lg:px-12">
-        <h2 id="bham-pricing-heading" class="text-2xl font-bold mb-4" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">
-          What does a startup accountant cost?
-        </h2>
-        <p class="text-base leading-relaxed" style="color: #5C6478;">
-          Startup accounting typically costs <strong style="color: #15213C;">{INDICATIVE_PRICE}</strong>. Book a free
-          call for a clear, transparent quote with no hidden fees.
-        </p>
-      </div>
-    </section>
-  )}
 </ServiceLayout>
