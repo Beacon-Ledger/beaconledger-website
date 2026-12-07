@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /thank-you
+Disallow: /api/
+Disallow: /admin
 
 # AI search crawlers — index pages so they can be cited in answers
 User-agent: OAI-SearchBot
