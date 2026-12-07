@@ -17,15 +17,15 @@ Beacon & Ledger is an ACCA-qualified, AAT Licensed accounting practice and Xero 
 
 ## Key Pages
 
-- Homepage: https://beaconledger.com/
-- About Us: https://beaconledger.com/about
-- Services: https://beaconledger.com/services
-- News & Insights (Blog): https://beaconledger.com/news
-- Case Studies: https://beaconledger.com/case-studies
-- Contact: https://beaconledger.com/contact
-- Free Startup Finance Checklist: https://beaconledger.com/resources/startup-finance-checklist
-- Privacy Policy: https://beaconledger.com/privacy-policy
-- Terms of Engagement: https://beaconledger.com/terms
+- Homepage: https://www.beaconledger.com/
+- About Us: https://www.beaconledger.com/about
+- Services: https://www.beaconledger.com/services
+- News & Insights (Blog): https://www.beaconledger.com/news
+- Case Studies: https://www.beaconledger.com/case-studies
+- Contact: https://www.beaconledger.com/contact
+- Free Startup Finance Checklist: https://www.beaconledger.com/resources/startup-finance-checklist
+- Privacy Policy: https://www.beaconledger.com/privacy-policy
+- Terms of Engagement: https://www.beaconledger.com/terms
 
 ## Contact
 

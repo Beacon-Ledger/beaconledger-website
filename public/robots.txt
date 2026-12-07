@@ -47,4 +47,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://beaconledger.com/sitemap-index.xml
+Sitemap: https://www.beaconledger.com/sitemap-index.xml

@@ -7,7 +7,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://beaconledger.com',
+  site: 'https://www.beaconledger.com',
   output: 'static',
   vite: {
     plugins: [tailwindcss()],
