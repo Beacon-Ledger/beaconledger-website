@@ -7,7 +7,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://beaconledger.com',
+  site: 'https://www.beaconledger.com',
   output: 'static',
   vite: {
     plugins: [tailwindcss()],
@@ -15,6 +15,11 @@ export default defineConfig({
   adapter: vercel(),
   integrations: [
     sitemap({
+      // Leave out the form thank-you page (blocked in robots.txt) and
+      // business-advisory (redirects to fractional-cfo in vercel.json).
+      filter: (page) =>
+        !page.endsWith('/thank-you/') &&
+        !page.endsWith('/services/business-advisory/'),
       changefreq: 'weekly',
       priority: 0.7,
     }),
