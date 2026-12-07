@@ -4,6 +4,7 @@
  * Primary ICP page. Target keyword: "accountant for startups UK".
  * Xero Partner badge must appear prominently (NN-9).
  */
+import { orgRef } from '../../lib/schema';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BookingSection from '../../components/BookingSection.astro';
 const CALENDLY_URL = 'https://calendly.com/femi-dieni/1-to-1';
@@ -13,11 +14,7 @@ const structuredData = {
   "@type": "Service",
   "name": "Startup Accounting and Advisory, Beacon & Ledger",
   "description": "Accounting and business advisory services for UK startups. From incorporation to fundraise: Xero setup, bookkeeping, VAT, payroll, management accounts, and ongoing strategic guidance.",
-  "provider": {
-    "@type": "AccountingService",
-    "name": "Beacon & Ledger Consulting Ltd",
-    "url": "https://www.beaconledger.com"
-  },
+  "provider": orgRef,
   "areaServed": "United Kingdom",
   "url": "https://www.beaconledger.com/services/for-startups"
 };
@@ -67,6 +64,11 @@ const faqs = [
   title="Startup Accountant UK | Accounting & Advisory for Founders | Beacon & Ledger"
   description="Startup accounting and business advisory from day one. Xero Partner, ACCA-qualified. Incorporation, bookkeeping, VAT, payroll, management accounts. Based in Birmingham, UK-wide."
   structuredData={structuredData}
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "Services", href: "/services" },
+    { name: "For Startups", href: "/services/for-startups" },
+  ]}
 >
 
   <!-- Page hero -->

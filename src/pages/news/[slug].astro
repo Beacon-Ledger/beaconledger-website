@@ -8,6 +8,7 @@
  */
 export const prerender = false;
 
+import { orgRef } from '../../lib/schema';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { supabase, type NewsArticle } from '../../lib/supabase';
 
@@ -43,11 +44,8 @@ const structuredData = {
   "datePublished": typedArticle.published_at,
   "dateModified": typedArticle.published_at,
   "url": `${SITE}/news/${typedArticle.slug}`,
-  "publisher": {
-    "@type": "Organization",
-    "name": "Beacon & Ledger",
-    "url": SITE,
-  },
+  "image": `${SITE}/og-image.png`,
+  "publisher": orgRef,
   ...(typedArticle.source_url && typedArticle.source_name ? {
     "citation": {
       "@type": "CreativeWork",

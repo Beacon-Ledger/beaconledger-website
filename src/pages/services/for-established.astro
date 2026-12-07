@@ -3,6 +3,7 @@
  * Established businesses hub — /services/for-established
  * Target keyword: "accountant for established businesses UK"
  */
+import { orgRef } from '../../lib/schema';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BookingSection from '../../components/BookingSection.astro';
 
@@ -13,11 +14,7 @@ const structuredData = {
   "@type": "Service",
   "name": "Accounting Services for Established Businesses, Beacon & Ledger",
   "description": "Professional accounting and advisory services for established UK businesses. Bookkeeping, VAT, payroll, management accounts, corporation tax, and financial advisory.",
-  "provider": {
-    "@type": "AccountingService",
-    "name": "Beacon & Ledger Consulting Ltd",
-    "url": "https://www.beaconledger.com"
-  },
+  "provider": orgRef,
   "areaServed": "United Kingdom",
   "url": "https://www.beaconledger.com/services/for-established"
 };
@@ -51,6 +48,11 @@ const faqs = [
   title="Accounting for Established Businesses UK | Beacon & Ledger"
   description="Professional accounting and advisory for established UK businesses. Bookkeeping, VAT, payroll, management accounts, corporation tax. Xero Partner. ACCA-qualified. Book a free call."
   structuredData={structuredData}
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "Services", href: "/services" },
+    { name: "For Established Businesses", href: "/services/for-established" },
+  ]}
 >
 
   <!-- Page hero -->

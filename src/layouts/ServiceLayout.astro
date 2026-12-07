@@ -5,6 +5,7 @@
  * navy hero, "what's included", "why B&L", FAQ (with FAQPage schema),
  * BookingSection, and teal CTA — matching the for-startups.astro pattern.
  */
+import { orgRef } from '../lib/schema';
 import BaseLayout from './BaseLayout.astro';
 import BookingSection from '../components/BookingSection.astro';
 
@@ -74,11 +75,7 @@ const structuredData = {
       "@type": "Service",
       "name": serviceName,
       "description": description,
-      "provider": {
-        "@type": "AccountingService",
-        "name": "Beacon & Ledger Consulting Ltd",
-        "url": SITE
-      },
+      "provider": orgRef,
       "areaServed": "United Kingdom",
       "url": `${SITE}${path}`
     },

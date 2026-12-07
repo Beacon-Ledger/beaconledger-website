@@ -4,6 +4,7 @@
  * Renders a post from the `blog` content collection with Article schema,
  * internal links to service pages, and a book-a-call CTA.
  */
+import { orgRef, FOUNDER_ID } from '../../lib/schema';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
@@ -35,16 +36,14 @@ const structuredData = {
       "description": data.description,
       "datePublished": data.pubDate.toISOString(),
       "dateModified": (data.updatedDate ?? data.pubDate).toISOString(),
+      "image": `${SITE}/og-image.png`,
       "author": {
         "@type": "Person",
+        ...(data.author === 'Femi Dieni' ? { "@id": FOUNDER_ID } : {}),
         "name": data.author,
         "url": `${SITE}/about`
       },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Beacon & Ledger Consulting Ltd",
-        "url": SITE
-      },
+      "publisher": orgRef,
       "mainEntityOfPage": { "@type": "WebPage", "@id": url },
       "url": url
     },

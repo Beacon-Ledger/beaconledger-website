@@ -4,6 +4,7 @@
  * Landing page for B&L's practice management SaaS platform.
  * Waitlist signup via Brevo (ordinect-waitlist list).
  */
+import { orgRef } from '../lib/schema';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const structuredData = {
@@ -14,11 +15,7 @@ const structuredData = {
   "operatingSystem": "Web",
   "description": "Practice management platform built by accountants, for accountants. Integrates with Xero and Sage, provides a client portal, compliance tracking, automated workflows, and real-time dashboards.",
   "url": "https://www.beaconledger.com/ordinect",
-  "creator": {
-    "@type": "AccountingService",
-    "name": "Beacon & Ledger Consulting Ltd",
-    "url": "https://www.beaconledger.com"
-  },
+  "creator": orgRef,
   "offers": {
     "@type": "Offer",
     "price": "0",
