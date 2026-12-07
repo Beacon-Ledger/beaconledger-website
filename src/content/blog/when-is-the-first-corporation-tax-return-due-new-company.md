@@ -55,7 +55,7 @@ Say a company is incorporated on **15 March 2026** and starts trading the same d
 
 The first accounts for this company are due at Companies House by **15 December 2027** (21 months after incorporation), which is a separate deadline. See our guide to [Companies House filing for a new company](/blog/companies-house-filing-requirements-new-company).
 
-Your own dates depend on when you were incorporated and when you became active. Your accountant should confirm them, and HMRC shows them in your business tax account.
+Your own dates depend on when you were incorporated and when you became active. Your accountant should confirm them, and HMRC shows them in your business tax account (your company's online HMRC account).
 
 ## What happens if you file late?
 
@@ -76,7 +76,7 @@ Further, tax-based penalties can follow if a return is very late, and interest r
 3. **Know your dates:** write down both payment dates and both filing dates if your first period is split.
 4. **Set money aside** for tax each month. Corporation Tax is charged on profit, not on what is left in the bank.
 
-If you have recently incorporated and want your first-year dates worked out for you, [book a free 30-minute call](/contact).
+Just incorporated? Let's map out your first-year dates together. [Book a free 30-minute call](/contact) and we'll set out every deadline for your company.
 
 ## Sources
 
