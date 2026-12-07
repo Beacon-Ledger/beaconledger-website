@@ -8,6 +8,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Analytics from '../components/Analytics.astro';
 import '../styles/global.css';
+import { SITE, organization, website } from '../lib/schema';
 
 export interface Breadcrumb {
   name: string;
@@ -43,7 +44,6 @@ const {
   breadcrumbs,
 } = Astro.props;
 
-const SITE = 'https://www.beaconledger.com';
 const breadcrumbSchema =
   breadcrumbs && breadcrumbs.length > 0
     ? {
@@ -69,6 +69,12 @@ const breadcrumbSchema =
       ogImage={ogImage}
       ogType={ogType}
       noindex={noindex}
+    />
+
+    <!-- Site-wide: who the business is (src/lib/schema.ts) -->
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": [organization, website] })}
     />
 
     {structuredData && (

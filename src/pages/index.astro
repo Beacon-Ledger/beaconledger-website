@@ -19,28 +19,7 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
 const dateFmt = (d: Date) =>
   d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
-// LocalBusiness + AccountingService schema
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": ["AccountingService", "LocalBusiness"],
-  "name": "Beacon & Ledger Consulting Ltd",
-  "description": "Startup business advisor and Xero partner accountant. ACCA-qualified. AAT Licensed. We help founders establish, structure, and scale, from incorporation to fundraise.",
-  "url": "https://www.beaconledger.com",
-  "telephone": "+447579005639",
-  "email": "hello@beaconledger.com",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Birmingham",
-    "addressCountry": "GB"
-  },
-  "areaServed": ["London", "Birmingham", "United Kingdom"],
-  "priceRange": "££",
-  "hasCredential": [
-    { "@type": "EducationalOccupationalCredential", "credentialCategory": "AAT Licensed Accountant" },
-    { "@type": "EducationalOccupationalCredential", "credentialCategory": "ACCA Qualified" }
-  ],
-  "knowsAbout": ["Startup accounting", "Xero", "VAT", "Payroll", "Annual Accounts", "Corporation Tax", "Management Accounts", "Business Advisory"]
-};
+// Business schema (AccountingService) is emitted site-wide by BaseLayout from src/lib/schema.ts
 
 // Services preview data
 const featuredServices = [
@@ -79,7 +58,6 @@ const growthServices = [
 <BaseLayout
   title="Beacon & Ledger | Startup Accountants & Business Advisors UK"
   description="Your startup's financial partner from day one. ACCA-qualified, Xero Partner, AAT Licensed. Based in Birmingham, working UK-wide. Book a free 30-minute call."
-  structuredData={structuredData}
 >
 
   <!-- 1. Hero — H1 locked by board -->

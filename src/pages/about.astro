@@ -4,6 +4,7 @@
  * E-E-A-T building: Femi's story, credentials, approach.
  * Named team members required (NN-6 ethos). Real photos required before launch.
  */
+import { orgRef, FOUNDER_ID } from '../lib/schema';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const CALENDLY_URL = 'https://calendly.com/femi-dieni/1-to-1';
@@ -11,15 +12,12 @@ const CALENDLY_URL = 'https://calendly.com/femi-dieni/1-to-1';
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": FOUNDER_ID,
   "name": "Femi Dieni",
   "jobTitle": "Founder and Director, Beacon & Ledger Consulting Ltd",
   "description": "ACCA-qualified accountant and startup business advisor. Xero Partner. Founded Beacon & Ledger to give startup founders a genuine financial partner, not just a compliance service.",
   "url": "https://www.beaconledger.com/about",
-  "worksFor": {
-    "@type": "AccountingService",
-    "name": "Beacon & Ledger Consulting Ltd",
-    "url": "https://www.beaconledger.com"
-  },
+  "worksFor": orgRef,
   "hasCredential": [
     { "@type": "EducationalOccupationalCredential", "credentialCategory": "ACCA Qualified" },
     { "@type": "EducationalOccupationalCredential", "credentialCategory": "AAT Licensed" }
