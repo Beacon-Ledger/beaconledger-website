@@ -1,9 +1,9 @@
 ---
 /**
- * BookingSection — section wrapper around the Calendly inline embed.
+ * BookingSection — section wrapper around the booking card.
  * Used on service pages and the contact page.
  */
-import CalendlyEmbed from './CalendlyEmbed.astro';
+import BookingCard from './BookingCard.astro';
 
 export interface Props {
   heading?: string;
@@ -33,6 +33,6 @@ const {
       <p class="text-base max-w-xl mx-auto" style="color: #5C6478;">{subheading}</p>
     </div>
 
-    <CalendlyEmbed />
+    <BookingCard />
   </div>
 </section>

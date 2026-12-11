@@ -7,7 +7,7 @@
 import { orgRef, FOUNDER_ID } from '../lib/schema';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const CALENDLY_URL = 'https://calendly.com/femi-dieni/1-to-1';
+import { BOOKING_URL } from '../lib/booking';
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -215,7 +215,7 @@ const principles = [
         Let's have a conversation. Book a free 30-minute call. No obligation, no jargon.
       </p>
       <button
-        onclick={`bookCall('${CALENDLY_URL}'); return false;`}
+        onclick={`bookCall('${BOOKING_URL}'); return false;`}
         class="inline-flex items-center font-semibold text-base px-8 py-3.5 rounded-lg transition-all duration-150 cursor-pointer"
         style="background-color: #15213C; color: white;"
         type="button"

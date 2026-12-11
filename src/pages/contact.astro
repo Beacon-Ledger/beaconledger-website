@@ -1,17 +1,17 @@
 ---
 /**
  * Contact page — /contact
- * NN-8: Calendly inline embed is the primary contact mechanism, not a form.
+ * NN-8: booking a call (Google Calendar) is the primary contact mechanism, not a form.
  * NN-4: Phone number displayed prominently.
  * Form posts to /api/contact (self-hosted, Supabase-backed).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import CalendlyEmbed from '../components/CalendlyEmbed.astro';
+import BookingCard from '../components/BookingCard.astro';
 
 const PHONE = '07579 005639';
 const PHONE_HREF = 'tel:07579005639';
 const EMAIL = 'hello@beaconledger.com';
-const CALENDLY_URL = 'https://calendly.com/femi-dieni/1-to-1';
+import { BOOKING_URL } from '../lib/booking';
 
 // Show error banner if redirected back from failed submission
 const url = new URL(Astro.request.url);
@@ -67,7 +67,7 @@ const faqs = [
     </div>
   </section>
 
-  <!-- Primary: Calendly inline embed (NN-8) -->
+  <!-- Primary: book a call on Google Calendar (NN-8) -->
   <section class="py-16 bg-white" aria-labelledby="booking-heading">
     <div class="max-w-4xl mx-auto px-6 lg:px-12">
       <h2
@@ -78,10 +78,10 @@ const faqs = [
         Book a free 30-minute call
       </h2>
       <p class="text-sm mb-8" style="color: #5C6478;">
-        Pick a time that works for you. Calendly will collect your name, email, and a brief description of what you'd like to discuss. No preparation needed.
+        Pick a time that works for you. The booking page asks for your name, email and a short note on what you'd like to discuss. No preparation needed.
       </p>
 
-      <CalendlyEmbed url={CALENDLY_URL} />
+      <BookingCard url={BOOKING_URL} />
     </div>
   </section>
 
@@ -269,7 +269,7 @@ const faqs = [
           if (val) el.value = val;
         }
       });
-      // Persist UTMs into sessionStorage so they survive Calendly redirects
+      // Persist UTMs into sessionStorage so they survive a trip to the booking page
       fields.forEach(function (key) {
         const val = params.get(key);
         if (val) sessionStorage.setItem(key, val);

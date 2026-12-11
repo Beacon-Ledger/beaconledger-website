@@ -5,7 +5,7 @@
  * Hero background: Salford Quays / Manchester waterfront at night (Pexels 6199030, free commercial use).
  */
 
-const CALENDLY_URL = 'https://calendly.com/femi-dieni/1-to-1';
+import { BOOKING_URL } from '../lib/booking';
 ---
 
 <section
@@ -83,7 +83,7 @@ const CALENDLY_URL = 'https://calendly.com/femi-dieni/1-to-1';
 
         <!-- Primary CTA: commitment-ready visitor -->
         <button
-          onclick={`bookCall('${CALENDLY_URL}'); return false;`}
+          onclick={`bookCall('${BOOKING_URL}'); return false;`}
           class="inline-flex items-center justify-center font-semibold text-base px-7 py-3.5 rounded-lg transition-all duration-150 cursor-pointer"
           style="background-color: #53E9C5; color: #15213C;"
           type="button"

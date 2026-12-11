@@ -13,7 +13,7 @@ import { getCollection } from 'astro:content';
 // Set CDN cache: 5 minutes stale-while-revalidate
 Astro.response.headers.set('Cache-Control', 's-maxage=300, stale-while-revalidate=60');
 
-const CALENDLY_URL = 'https://calendly.com/femi-dieni/1-to-1';
+import { BOOKING_URL } from '../../lib/booking';
 
 let articles: Pick<NewsArticle, 'id' | 'slug' | 'title' | 'summary' | 'published_at' | 'tags'>[] = [];
 let fetchError = false;
@@ -147,7 +147,7 @@ const structuredData = {
         Book a free 30-minute call and get a clear answer.
       </p>
       <button
-        onclick={`bookCall('${CALENDLY_URL}'); return false;`}
+        onclick={`bookCall('${BOOKING_URL}'); return false;`}
         class="inline-flex items-center font-semibold text-sm px-7 py-3 rounded-lg transition-all duration-150 cursor-pointer"
         style="background-color: #15213C; color: white;"
         type="button"

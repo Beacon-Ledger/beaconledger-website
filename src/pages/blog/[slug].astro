@@ -20,7 +20,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const { data } = post;
 
-const CALENDLY_URL = 'https://calendly.com/femi-dieni/1-to-1';
+import { BOOKING_URL } from '../../lib/booking';
 const SITE = 'https://www.beaconledger.com';
 const url = `${SITE}/blog/${post.id}`;
 
@@ -175,7 +175,7 @@ const structuredData = {
         Book a free 30-minute call and get a clear, plain-English answer.
       </p>
       <button
-        onclick={`bookCall('${CALENDLY_URL}'); return false;`}
+        onclick={`bookCall('${BOOKING_URL}'); return false;`}
         class="inline-flex items-center font-semibold text-base px-8 py-3.5 rounded-lg transition-all duration-150 cursor-pointer"
         style="background-color: #15213C; color: white;"
         type="button"
