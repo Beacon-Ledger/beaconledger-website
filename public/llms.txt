@@ -2,14 +2,15 @@
 
 > Startup business advisor and Xero partner accountant. Your financial partner from day one.
 
-Beacon & Ledger is an ACCA-qualified, AAT Licensed accounting practice and Xero Partner based in Birmingham, working UK-wide. We specialise in helping startup founders and growing businesses with accounting, compliance, and strategic financial advisory.
+Beacon & Ledger is an ACCA-qualified, AAT Licensed accounting practice and Xero Partner based in Birmingham, working with businesses in Birmingham and the surrounding areas. We specialise in helping startup founders and growing businesses with accounting, compliance, and strategic financial advisory.
 
 ## Services
 
 - **Startup Accounting** — Incorporation, Xero setup, bookkeeping, VAT registration, payroll, and ongoing advisory for founders from day one. /services/for-startups
 - **Established Business Services** — Full-service accounting, management accounts, and growth advisory for trading businesses. /services/for-established
 - **Bookkeeping** — Xero-first monthly bookkeeping. /services/bookkeeping
-- **VAT Returns** — MTD-compliant VAT registration and quarterly filing. /services/vat-returns
+- **Startup Accountant Birmingham** — Birmingham-based startup accounting for founders in Birmingham and the surrounding areas. /services/startup-accountant-birmingham
+- **VAT Services for Startups** — VAT registration (threshold £90,000), scheme choice and MTD-compliant quarterly filing. /services/vat-returns
 - **Payroll** — PAYE, payslips, RTI submissions, pension auto-enrolment. /services/payroll
 - **Corporation Tax** — Annual accounts and CT600 filing. /services/corporation-tax
 - **Management Accounts** — Monthly financial reporting and investor-ready insights. /services/management-accounts
@@ -45,4 +46,4 @@ Beacon & Ledger is an ACCA-qualified, AAT Licensed accounting practice and Xero 
 
 ## Location
 
-Based in Birmingham, United Kingdom. Working UK-wide.
+Based in Birmingham, United Kingdom. Working with businesses in Birmingham and the surrounding areas.

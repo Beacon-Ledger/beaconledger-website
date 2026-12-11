@@ -4,7 +4,7 @@
  * Primary ICP page. Target keyword: "accountant for startups UK".
  * Xero Partner badge must appear prominently (NN-9).
  */
-import { orgRef } from '../../lib/schema';
+import { orgRef, AREA_SERVED } from '../../lib/schema';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BookingSection from '../../components/BookingSection.astro';
 import { BOOKING_URL } from '../../lib/booking';
@@ -15,7 +15,7 @@ const structuredData = {
   "name": "Startup Accounting and Advisory, Beacon & Ledger",
   "description": "Accounting and business advisory services for UK startups. From incorporation to fundraise: Xero setup, bookkeeping, VAT, payroll, management accounts, and ongoing strategic guidance.",
   "provider": orgRef,
-  "areaServed": "United Kingdom",
+  "areaServed": AREA_SERVED,
   "url": "https://www.beaconledger.com/services/for-startups"
 };
 
@@ -62,7 +62,7 @@ const faqs = [
 
 <BaseLayout
   title="Startup Accountant UK | Accounting & Advisory for Founders | Beacon & Ledger"
-  description="Startup accounting and business advisory from day one. Xero Partner, ACCA-qualified. Incorporation, bookkeeping, VAT, payroll, management accounts. Based in Birmingham, UK-wide."
+  description="Startup accounting and business advisory from day one. Xero Partner, ACCA-qualified. Incorporation, bookkeeping, VAT, payroll, management accounts. Based in Birmingham and the surrounding areas."
   structuredData={structuredData}
   breadcrumbs={[
     { name: "Home", href: "/" },
@@ -230,7 +230,7 @@ const faqs = [
               "ACCA-qualified with direct experience supporting early-stage businesses, not just compliance expertise.",
               "We speak founder language. No jargon. No monthly mystery in your P&L.",
               "We work with pre-revenue startups. You don't need to be making money to need an advisor.",
-              "Based in Birmingham. Working with founders UK-wide via Xero and Zoom.",
+              "Based in Birmingham. Working with founders in Birmingham and the surrounding areas via Xero and Zoom.",
             ].map(point => (
               <div class="flex gap-3">
                 <span class="shrink-0 font-bold" style="color: #53E9C5;">✓</span>
