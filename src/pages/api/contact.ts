@@ -14,14 +14,19 @@ const NOTIFY_EMAIL = 'hello@beaconledger.com';
 const MAX_MESSAGE_LENGTH = 5000;
 
 /**
- * Email a copy of a new contact message to the inbox via Brevo.
- * Never throws: the message is already saved in Supabase, so a failed
- * email must not show the visitor an error.
+ * Email the contact message to the inbox via Brevo. This is the primary
+ * delivery route: the message reaches the inbox even if the database copy
+ * fails. Never throws; returns whether Brevo accepted the email.
  */
-async function notifyByEmail(name: string, email: string, message: string, page: string | null) {
+async function notifyByEmail(
+  name: string,
+  email: string,
+  message: string,
+  page: string | null,
+): Promise<boolean> {
   if (!BREVO_API_KEY) {
-    console.error('[contact] Missing BREVO_API_KEY env var; email alert not sent');
-    return;
+    console.error('[contact] Missing BREVO_API_KEY env var; email not sent');
+    return false;
   }
   try {
     const res = await fetch('https://api.brevo.com/v3/smtp/email', {
@@ -49,9 +54,37 @@ async function notifyByEmail(name: string, email: string, message: string, page:
     });
     if (!res.ok) {
       console.error('[contact] Brevo email error:', res.status, await res.text());
+      return false;
     }
+    return true;
   } catch (err) {
     console.error('[contact] Brevo email fetch error:', err);
+    return false;
+  }
+}
+
+/**
+ * Keep a copy in Supabase when it is configured. Optional: the email above is
+ * what makes sure the message arrives. Never throws; returns whether it saved.
+ */
+async function saveToSupabase(row: Record<string, unknown>): Promise<boolean> {
+  if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
+    console.warn('[contact] Supabase not configured; message not stored (emailed only)');
+    return false;
+  }
+  try {
+    const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
+      auth: { persistSession: false },
+    });
+    const { error } = await supabase.from('contact_messages').insert(row);
+    if (error) {
+      console.error('[contact] Supabase insert error:', error.message);
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.error('[contact] Supabase error:', err);
+    return false;
   }
 }
 
@@ -119,12 +152,11 @@ export const POST: APIRoute = async ({ request }) => {
   if (utmContent)  utm.content  = utmContent;
   if (utmTerm)     utm.term     = utmTerm;
 
-  // Insert via service role — never exposed client-side
-  const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
-    auth: { persistSession: false },
-  });
-
-  const { error } = await supabase.from('contact_messages').insert({
+  // Email first, so the message always reaches the inbox; then keep a copy
+  // in Supabase if that is set up. Only if both fail does the visitor see an
+  // error and get asked to try again.
+  const emailed = await notifyByEmail(name, email, message, page);
+  const saved = await saveToSupabase({
     name,
     email,
     message,
@@ -132,15 +164,12 @@ export const POST: APIRoute = async ({ request }) => {
     utm: Object.keys(utm).length > 0 ? utm : null,
   });
 
-  if (error) {
-    console.error('[contact] Supabase insert error:', error.message);
+  if (!emailed && !saved) {
     return new Response(null, {
       status: 303,
       headers: { Location: '/contact?error=1' },
     });
   }
-
-  await notifyByEmail(name, email, message, page);
 
   return new Response(null, {
     status: 303,
