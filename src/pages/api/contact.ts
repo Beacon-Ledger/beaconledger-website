@@ -2,11 +2,12 @@ export const prerender = false;
 
 import type { APIRoute } from 'astro';
 import { createClient } from '@supabase/supabase-js';
+import { serverEnv } from '../../lib/server-env';
 
-const SUPABASE_URL = import.meta.env.SUPABASE_URL as string;
-const SUPABASE_SERVICE_ROLE_KEY = import.meta.env.SUPABASE_SERVICE_ROLE_KEY as string;
+const SUPABASE_URL = (serverEnv('SUPABASE_URL') ?? '');
+const SUPABASE_SERVICE_ROLE_KEY = (serverEnv('SUPABASE_SERVICE_ROLE_KEY') ?? '');
 
-const BREVO_API_KEY = import.meta.env.BREVO_API_KEY as string;
+const BREVO_API_KEY = (serverEnv('BREVO_API_KEY') ?? '');
 // Where new contact messages are emailed, and the Brevo-verified sender.
 const NOTIFY_EMAIL = 'hello@beaconledger.com';
 
