@@ -1,14 +1,15 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
+import { serverEnv } from '../../lib/server-env';
 
-const BREVO_API_KEY = import.meta.env.BREVO_API_KEY as string;
-const BREVO_LEAD_MAGNET_LIST_ID = Number(import.meta.env.BREVO_LEAD_MAGNET_LIST_ID);
-const BREVO_NEWSLETTER_LIST_ID = Number(import.meta.env.BREVO_NEWSLETTER_LIST_ID);
-const BREVO_ORDINECT_WAITLIST_LIST_ID = Number(import.meta.env.BREVO_ORDINECT_WAITLIST_LIST_ID);
+const BREVO_API_KEY = (serverEnv('BREVO_API_KEY') ?? '');
+const BREVO_LEAD_MAGNET_LIST_ID = Number(serverEnv('BREVO_LEAD_MAGNET_LIST_ID'));
+const BREVO_NEWSLETTER_LIST_ID = Number(serverEnv('BREVO_NEWSLETTER_LIST_ID'));
+const BREVO_ORDINECT_WAITLIST_LIST_ID = Number(serverEnv('BREVO_ORDINECT_WAITLIST_LIST_ID'));
 
 // Optional: Brevo template ID for the lead-magnet welcome email
-const BREVO_LEAD_MAGNET_TEMPLATE_ID = Number(import.meta.env.BREVO_LEAD_MAGNET_TEMPLATE_ID) || 0;
+const BREVO_LEAD_MAGNET_TEMPLATE_ID = Number(serverEnv('BREVO_LEAD_MAGNET_TEMPLATE_ID')) || 0;
 
 function isPlausibleEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
@@ -24,8 +25,8 @@ interface SubscribeBody {
 
 // Optional: who to tell when someone signs up from /event, and the verified
 // Brevo sender to send it from. If either is blank, no notification is sent.
-const BREVO_NOTIFY_TO = import.meta.env.BREVO_NOTIFY_TO as string | undefined;
-const BREVO_NOTIFY_SENDER = import.meta.env.BREVO_NOTIFY_SENDER as string | undefined;
+const BREVO_NOTIFY_TO = serverEnv('BREVO_NOTIFY_TO');
+const BREVO_NOTIFY_SENDER = serverEnv('BREVO_NOTIFY_SENDER');
 
 function escapeHtml(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
