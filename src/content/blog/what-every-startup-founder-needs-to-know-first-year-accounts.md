@@ -87,4 +87,4 @@ If you've recently incorporated and want to start on solid ground, [book a free 
 - [Late filing penalties](https://www.gov.uk/annual-accounts/penalties-for-late-filing) (GOV.UK)
 - [Filing your company's confirmation statement](https://www.gov.uk/guidance/filing-your-companys-confirmation-statement) (GOV.UK)
 
-For the dates in more detail, see [when your first Corporation Tax return is due](/blog/when-is-the-first-corporation-tax-return-due-new-company) and [Companies House filing for a new company](/blog/companies-house-filing-requirements-new-company).
+For the dates in more detail, see [when your first Corporation Tax return is due](/services/corporation-tax) and [Companies House filing for a new company](/services/for-startups).
