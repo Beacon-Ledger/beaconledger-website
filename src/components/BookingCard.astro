@@ -1,0 +1,33 @@
+---
+/**
+ * BookingCard — links to the Google Calendar booking page for a free
+ * 30-minute call. Google's booking page opens in a new tab, where visitors
+ * see Femi's real free times and the invite goes into both calendars.
+ */
+import { BOOKING_URL } from '../lib/booking';
+
+export interface Props {
+  url?: string;
+}
+
+const { url = BOOKING_URL } = Astro.props;
+---
+
+<div
+  class="w-full rounded-xl border p-8 text-center"
+  style="border-color: #E5E7EB; background: white;"
+>
+  <p class="text-base mb-6" style="color: #5C6478;">
+    Pick a time that suits you from Femi's calendar. You'll get a calendar invite
+    straight away.
+  </p>
+  <a
+    href={url}
+    target="_blank"
+    rel="noopener"
+    class="inline-flex items-center justify-center font-semibold text-base px-7 py-3.5 rounded-lg min-h-12"
+    style="background-color: #53E9C5; color: #15213C;"
+  >
+    See available times
+  </a>
+</div>

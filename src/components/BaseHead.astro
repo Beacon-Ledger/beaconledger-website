@@ -85,44 +85,10 @@ const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
   });
 </script>
 
-<!-- Calendly widget script — loaded async; popup CSS may not inject in all environments -->
-<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-
-<!-- Safe Calendly booking helper — falls back to new-tab if popup CSS fails to load -->
+<!-- Booking helper: every "Book a free call" button calls bookCall(url),
+     which opens the Google Calendar booking page (src/lib/booking.ts) in a new tab. -->
 <script is:inline>
-  /**
-   * bookCall(url) — safe Calendly CTA handler.
-   *
-   * Strategy:
-   * 1. Try Calendly.initPopupWidget — but only if the widget CSS has loaded
-   *    (detected by checking that .calendly-overlay gets position:fixed).
-   * 2. If the widget is unavailable or the overlay renders as position:static
-   *    (broken CSS), fall back to opening the URL in a new tab immediately.
-   *
-   * This prevents the page-freeze / invisible-overlay bug caused by Calendly's
-   * widget.css failing to inject in some environments.
-   */
   window.bookCall = function(url) {
-    var opened = false;
-    try {
-      if (typeof window.Calendly !== 'undefined' && typeof window.Calendly.initPopupWidget === 'function') {
-        window.Calendly.initPopupWidget({ url: url });
-        // Give the overlay 400 ms to appear with correct positioning
-        setTimeout(function() {
-          var overlay = document.querySelector('.calendly-overlay');
-          var pos = overlay ? window.getComputedStyle(overlay).position : null;
-          if (!overlay || pos === 'static' || pos === '' || pos === null) {
-            // CSS didn't load — close any broken overlay and open new tab
-            try { window.Calendly.closePopupWidget(); } catch(e) {}
-            var existing = document.querySelector('.calendly-overlay');
-            if (existing) existing.remove();
-            if (!opened) { opened = true; window.open(url, '_blank', 'noopener,noreferrer'); }
-          }
-        }, 400);
-        return;
-      }
-    } catch(e) { /* fall through */ }
-    // Calendly not loaded yet — open new tab
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 </script>

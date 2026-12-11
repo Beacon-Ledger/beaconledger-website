@@ -18,7 +18,7 @@ The official marketing website for Beacon & Ledger Consulting Ltd — an Astro s
 | Styling | Tailwind CSS | Utility-first, consistent spacing |
 | Fonts | Plus Jakarta Sans (headings) + Inter (body) | Via Google Fonts in BaseHead.astro |
 | Deployment | Vercel via `@astrojs/vercel` adapter | Static CDN hosting |
-| Booking | Calendly inline embed | `https://calendly.com/femi-dieni/1-to-1` |
+| Booking | Google Calendar appointment page ("30 minutes with Femi"), linked from `src/lib/booking.ts` | `https://calendar.app.google/Ui4W9MeLtBAJDM23A` |
 | Analytics | Google Analytics 4 | Placeholder `G-XXXXXXXXXX` in BaseHead.astro |
 | News CMS | Supabase (Phase 2) | Not yet wired — /news page is scaffolded only |
 
@@ -48,7 +48,7 @@ The official marketing website for Beacon & Ledger Consulting Ltd — an Astro s
 ```
 src/
 ├── components/
-│   ├── BaseHead.astro        # SEO meta, GA4 script, Calendly widget script, fonts
+│   ├── BaseHead.astro        # SEO meta, GA4 script, bookCall() helper, fonts
 │   ├── Header.astro          # Sticky nav — always navy bg, phone number + CTA
 │   ├── Footer.astro          # Links, credentials, Companies House number
 │   ├── HeroSection.astro     # Homepage hero — H1 is locked (see Key Decisions)
@@ -56,14 +56,14 @@ src/
 │   ├── ServiceCard.astro     # Reusable service card component
 │   ├── TestimonialCard.astro
 │   ├── TeamMemberCard.astro
-│   ├── CalendlyEmbed.astro   # Inline Calendly widget
+│   ├── BookingCard.astro     # "See available times" card → Google booking page
 │   └── BookingSection.astro  # CTA section with booking embed
 ├── layouts/
 │   └── BaseLayout.astro      # Page shell: Header + slot + Footer + WhatsApp FAB
 ├── pages/
 │   ├── index.astro            # Homepage
 │   ├── about.astro            # Femi's story + team + credentials
-│   ├── contact.astro          # Calendly embed (primary) + contact form (fallback)
+│   ├── contact.astro          # Booking card (primary) + contact form (fallback)
 │   ├── thank-you.astro        # Post-form confirmation (noindex)
 │   ├── news/index.astro       # News index — Phase 2 Supabase integration
 │   └── services/
@@ -86,9 +86,9 @@ public/
 | **Homepage H1** | "Your startup's financial partner from day one." — board approved, locked |
 | **Primary ICP** | Startups — "business advisor and partner to startups, helping them establish" |
 | **Location** | Birmingham, working UK-wide |
-| **Booking tool** | Calendly only — Cal.com self-hosted and Google Workspace were ruled out |
+| **Booking tool** | Google Calendar appointment schedules (owner decision, 11 December 2026; replaced Calendly). One link, in `src/lib/booking.ts` |
 | **Framework** | Astro static — not Next.js, not React |
-| **Calendly URL** | `https://calendly.com/femi-dieni/1-to-1` |
+| **Booking URL** | `https://calendar.app.google/Ui4W9MeLtBAJDM23A` (from `src/lib/booking.ts`) |
 | **Companies House** | 16537737 |
 | **Registered name** | Beacon & Ledger Consulting Ltd |
 

@@ -7,10 +7,11 @@
  * Offers the existing Startup Finance Checklist (same Brevo lead-magnet list
  * and delivery email as /resources/startup-finance-checklist), shows the PDF
  * at once so visitors at the stand get it straight away, then offers a free
- * call. Sign-ups are tagged source "event" so /api/subscribe can notify the
+ * call on the Google Calendar booking page. Sign-ups are tagged source "event" so /api/subscribe can notify the
  * owner.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { BOOKING_URL } from '../lib/booking';
 
 const points = [
   'Avoid the mistakes that cost founders thousands',
@@ -68,7 +69,9 @@ const points = [
             Download the checklist (PDF)
           </a>
           <a
-            href="/contact"
+            href={BOOKING_URL}
+            target="_blank"
+            rel="noopener"
             class="flex items-center justify-center w-full min-h-12 font-semibold text-sm rounded-lg border"
             style="border-color: #15213C; color: #15213C;"
           >

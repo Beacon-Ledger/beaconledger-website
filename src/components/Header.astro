@@ -1,6 +1,6 @@
 ---
 /**
- * Header — sticky nav with phone number, nav links, and Calendly CTA.
+ * Header — sticky nav with phone number, nav links, and the booking CTA (Google Calendar).
  * Phone number is visible on desktop at all times (NN-4).
  */
 const navLinks = [
@@ -14,7 +14,7 @@ const navLinks = [
 const PHONE = '07579 005639';
 const PHONE_HREF = 'tel:07579005639';
 
-const CALENDLY_URL = 'https://calendly.com/femi-dieni/1-to-1';
+import { BOOKING_URL } from '../lib/booking';
 
 const currentPath = Astro.url.pathname;
 ---
@@ -61,9 +61,9 @@ const currentPath = Astro.url.pathname;
           📞 {PHONE}
         </a>
 
-        <!-- Calendly popup CTA -->
+        <!-- Booking CTA: opens the Google Calendar booking page -->
         <button
-          onclick={`bookCall('${CALENDLY_URL}'); return false;`}
+          onclick={`bookCall('${BOOKING_URL}'); return false;`}
           class="bg-teal text-navy text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-teal-dark transition-colors duration-150"
           type="button"
         >
@@ -137,7 +137,7 @@ const currentPath = Astro.url.pathname;
 
       <!-- Mobile CTA -->
       <button
-        onclick={`bookCall('${CALENDLY_URL}'); return false;`}
+        onclick={`bookCall('${BOOKING_URL}'); return false;`}
         class="w-full bg-teal text-navy font-semibold py-3 rounded-lg hover:bg-teal-dark transition-colors"
         type="button"
       >

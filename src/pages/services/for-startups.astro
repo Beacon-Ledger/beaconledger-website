@@ -7,7 +7,7 @@
 import { orgRef } from '../../lib/schema';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BookingSection from '../../components/BookingSection.astro';
-const CALENDLY_URL = 'https://calendly.com/femi-dieni/1-to-1';
+import { BOOKING_URL } from '../../lib/booking';
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -94,7 +94,7 @@ const faqs = [
         </p>
         <div class="flex flex-col sm:flex-row gap-4">
           <button
-            onclick={`bookCall('${CALENDLY_URL}'); return false;`}
+            onclick={`bookCall('${BOOKING_URL}'); return false;`}
             class="inline-flex items-center justify-center font-semibold text-base px-7 py-3.5 rounded-lg transition-all duration-150 cursor-pointer"
             style="background-color: #53E9C5; color: #15213C;"
             type="button"
@@ -205,7 +205,7 @@ const faqs = [
 
       <div class="border-t pt-8" style="border-color: #e5e7eb;">
         <p class="text-sm font-semibold" style="color: #5C6478;">
-          One partner across all three. One relationship. <a href="https://calendly.com/femi-dieni/1-to-1" class="underline" style="color: #15213C;">Book a free call.</a>
+          One partner across all three. One relationship. <a href="https://calendar.app.google/Ui4W9MeLtBAJDM23A" target="_blank" rel="noopener" class="underline" style="color: #15213C;">Book a free call.</a>
         </p>
       </div>
 
@@ -304,7 +304,7 @@ const faqs = [
         Free 30-minute call. No obligation.
       </p>
       <button
-        onclick={`bookCall('${CALENDLY_URL}'); return false;`}
+        onclick={`bookCall('${BOOKING_URL}'); return false;`}
         class="inline-flex items-center font-semibold text-base px-8 py-3.5 rounded-lg transition-all duration-150 cursor-pointer"
         style="background-color: #15213C; color: white;"
         type="button"
