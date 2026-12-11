@@ -1,0 +1,155 @@
+---
+/**
+ * /event — where the QR code on the Beacon & Ledger roller banner lands
+ * (via the permanent /go redirect in vercel.json). Hidden: noindex and left
+ * out of the sitemap.
+ *
+ * Offers the existing Startup Finance Checklist (same Brevo lead-magnet list
+ * and delivery email as /resources/startup-finance-checklist), shows the PDF
+ * at once so visitors at the stand get it straight away, then offers a free
+ * call. Sign-ups are tagged source "event" so /api/subscribe can notify the
+ * owner.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const points = [
+  'Avoid the mistakes that cost founders thousands',
+  'Hit every HMRC and Companies House deadline',
+  'Start with financial foundations investors respect',
+];
+---
+
+<BaseLayout
+  title="Thanks for scanning | Free Startup Finance Checklist | Beacon & Ledger"
+  description="Great to meet you. Get the free Startup Finance Checklist: 15 things every UK founder should get right before they start trading."
+  noindex={true}
+>
+  <section class="py-12 lg:py-20" style="background-color: #15213C;">
+    <div class="max-w-xl mx-auto px-5">
+      <span
+        class="inline-flex items-center text-xs font-semibold px-3 py-1.5 rounded-full border mb-5"
+        style="border-color: rgba(83,233,197,0.5); color: #53E9C5; background: rgba(83,233,197,0.08);"
+      >
+        Great to meet you
+      </span>
+      <h1
+        class="text-3xl lg:text-4xl font-bold text-white mb-4 leading-tight"
+        style="font-family: 'Plus Jakarta Sans', sans-serif;"
+      >
+        Thanks for scanning. Here's your free checklist.
+      </h1>
+      <p class="text-lg text-white/80 leading-relaxed mb-6">
+        15 things every UK founder should get right before they start trading. Plain English,
+        no jargon.
+      </p>
+      <ul class="space-y-2.5 mb-8">
+        {points.map((point) => (
+          <li class="flex gap-3 text-sm text-white/85">
+            <span class="shrink-0 font-bold" style="color: #53E9C5;" aria-hidden="true">✓</span>
+            <span>{point}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div class="bg-white rounded-2xl p-6 sm:p-8">
+        <div id="ev-success" class="hidden" role="status">
+          <h2 class="text-xl font-bold mb-2" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">
+            Here it is
+          </h2>
+          <p class="text-sm mb-5" style="color: #5C6478;">
+            We've also emailed you a copy, so it's there when you're back at your desk.
+          </p>
+          <a
+            href="/downloads/startup-finance-checklist.pdf"
+            download
+            class="flex items-center justify-center w-full min-h-12 font-semibold text-sm rounded-lg mb-3"
+            style="background-color: #53E9C5; color: #15213C;"
+          >
+            Download the checklist (PDF)
+          </a>
+          <a
+            href="/contact"
+            class="flex items-center justify-center w-full min-h-12 font-semibold text-sm rounded-lg border"
+            style="border-color: #15213C; color: #15213C;"
+          >
+            Book a free call with Femi
+          </a>
+        </div>
+
+        <form id="event-form" class="space-y-4" aria-label="Get the Startup Finance Checklist">
+          <h2 class="text-xl font-bold" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">
+            Get the checklist
+          </h2>
+          <div aria-hidden="true" style="position: absolute; left: -9999px;">
+            <label for="ev-website">Leave blank</label>
+            <input id="ev-website" type="text" name="_honeypot" tabindex="-1" autocomplete="off" />
+          </div>
+          <div>
+            <label for="ev-name" class="block text-sm font-semibold mb-1.5" style="color: #15213C;">First name</label>
+            <input id="ev-name" type="text" name="name" autocomplete="given-name"
+              class="w-full min-h-12 rounded-lg border px-4 text-base focus:outline-none focus:ring-2"
+              style="border-color: #d1d5db; color: #15213C;" />
+          </div>
+          <div>
+            <label for="ev-email" class="block text-sm font-semibold mb-1.5" style="color: #15213C;">Email *</label>
+            <input id="ev-email" type="email" name="email" required autocomplete="email"
+              class="w-full min-h-12 rounded-lg border px-4 text-base focus:outline-none focus:ring-2"
+              style="border-color: #d1d5db; color: #15213C;" />
+          </div>
+          <button type="submit" id="ev-submit"
+            class="w-full min-h-12 font-semibold text-sm rounded-lg"
+            style="background-color: #15213C; color: #FFFFFF;">
+            Get my free checklist
+          </button>
+          <p id="ev-status" class="text-xs text-center" style="color: #5C6478;">
+            You'll also get occasional emails from Beacon &amp; Ledger. Unsubscribe any time.
+            See our <a href="/privacy-policy" class="underline" style="color: #15213C;">privacy policy</a>.
+          </p>
+        </form>
+      </div>
+
+      <p class="mt-8 text-sm text-white/70 text-center">
+        Prepared by Femi Dieni, AAT Licensed Accountant and ACCA qualified ·
+        Beacon &amp; Ledger, Birmingham
+      </p>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('event-form') as HTMLFormElement;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const honeypot = (form.querySelector('[name="_honeypot"]') as HTMLInputElement).value;
+      if (honeypot) return;
+
+      const email = (form.querySelector('[name="email"]') as HTMLInputElement).value.trim();
+      const name = (form.querySelector('[name="name"]') as HTMLInputElement).value.trim();
+      const btn = document.getElementById('ev-submit') as HTMLButtonElement;
+      const status = document.getElementById('ev-status') as HTMLElement;
+
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      try {
+        const res = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, name, list: 'lead-magnet', source: 'event' }),
+        });
+        const data = await res.json();
+        if (data.ok) {
+          form.style.display = 'none';
+          document.getElementById('ev-success')?.classList.remove('hidden');
+          return;
+        }
+        status.textContent = data.error || 'Something went wrong. Please try again.';
+        status.style.color = '#b91c1c';
+      } catch {
+        status.textContent = 'Network error. Please try again.';
+        status.style.color = '#b91c1c';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Get my free checklist';
+      }
+    });
+  </script>
+</BaseLayout>

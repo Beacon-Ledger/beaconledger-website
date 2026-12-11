@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "qr": "node scripts/qr.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.18",
@@ -21,6 +22,7 @@
     "tailwindcss": "^4.3.0"
   },
   "devDependencies": {
+    "qrcode": "1.5.4",
     "typescript": "^5.7.3"
   }
 }

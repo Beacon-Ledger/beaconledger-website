@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/go",
+      "destination": "/event?utm_source=fab27&utm_medium=banner",
+      "permanent": false
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/sitemap-index.xml",
       "permanent": true
