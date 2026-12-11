@@ -156,9 +156,26 @@ export const POST: APIRoute = async ({ request }) => {
     }
   }
 
-  // 3. Sign-ups from the event page also email the owner, so a conversation
-  // at the stand can be followed up the same day. Never fails the request.
-  if (body.source === 'event' && BREVO_NOTIFY_TO && BREVO_NOTIFY_SENDER) {
+  // 3. Every sign-up also emails the owner (owner decision, 11 December 2026):
+  // checklist downloads, newsletter sign-ups and event scans alike.
+  // Never fails the request.
+  const what =
+    body.source === 'event'
+      ? 'Someone scanned the banner and took the Startup Finance Checklist.'
+      : list === 'lead-magnet'
+        ? 'Someone downloaded the Startup Finance Checklist.'
+        : list === 'newsletter'
+          ? 'Someone joined the newsletter.'
+          : 'Someone joined the Ordinect waitlist from beaconledger.com.';
+  const label =
+    body.source === 'event'
+      ? 'Event sign-up'
+      : list === 'lead-magnet'
+        ? 'Checklist download'
+        : list === 'newsletter'
+          ? 'Newsletter sign-up'
+          : 'Waitlist sign-up';
+  if (BREVO_NOTIFY_TO && BREVO_NOTIFY_SENDER) {
     try {
       const notifyRes = await fetch('https://api.brevo.com/v3/smtp/email', {
         method: 'POST',
@@ -171,18 +188,18 @@ export const POST: APIRoute = async ({ request }) => {
           sender: { email: BREVO_NOTIFY_SENDER, name: 'Beacon & Ledger website' },
           to: [{ email: BREVO_NOTIFY_TO }],
           replyTo: { email },
-          subject: `Event sign-up: ${name || email}`,
+          subject: `${label}: ${name || email}`,
           htmlContent:
-            `<p>Someone scanned the banner and took the Startup Finance Checklist.</p>` +
+            `<p>${what}</p>` +
             `<p><strong>Name:</strong> ${escapeHtml(name || '(not given)')}<br>` +
             `<strong>Email:</strong> ${escapeHtml(email)}</p>`,
         }),
       });
       if (!notifyRes.ok) {
-        console.error('[subscribe] event notification error:', notifyRes.status, await notifyRes.text());
+        console.error('[subscribe] owner notification error:', notifyRes.status, await notifyRes.text());
       }
     } catch (err) {
-      console.error('[subscribe] event notification fetch error:', err);
+      console.error('[subscribe] owner notification fetch error:', err);
     }
   }
 
