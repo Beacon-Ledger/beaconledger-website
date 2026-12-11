@@ -6,7 +6,53 @@ import { createClient } from '@supabase/supabase-js';
 const SUPABASE_URL = import.meta.env.SUPABASE_URL as string;
 const SUPABASE_SERVICE_ROLE_KEY = import.meta.env.SUPABASE_SERVICE_ROLE_KEY as string;
 
+const BREVO_API_KEY = import.meta.env.BREVO_API_KEY as string;
+// Where new contact messages are emailed, and the Brevo-verified sender.
+const NOTIFY_EMAIL = 'hello@beaconledger.com';
+
 const MAX_MESSAGE_LENGTH = 5000;
+
+/**
+ * Email a copy of a new contact message to the inbox via Brevo.
+ * Never throws: the message is already saved in Supabase, so a failed
+ * email must not show the visitor an error.
+ */
+async function notifyByEmail(name: string, email: string, message: string, page: string | null) {
+  if (!BREVO_API_KEY) {
+    console.error('[contact] Missing BREVO_API_KEY env var; email alert not sent');
+    return;
+  }
+  try {
+    const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: {
+        'api-key': BREVO_API_KEY,
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        sender: { name: 'Beacon & Ledger website', email: NOTIFY_EMAIL },
+        to: [{ email: NOTIFY_EMAIL }],
+        replyTo: { email, name },
+        subject: `New website enquiry from ${name}`.slice(0, 150),
+        textContent: [
+          `Name: ${name}`,
+          `Email: ${email}`,
+          `Page: ${page ?? 'not recorded'}`,
+          '',
+          message,
+          '',
+          'Reply to this email to answer them directly.',
+        ].join('\n'),
+      }),
+    });
+    if (!res.ok) {
+      console.error('[contact] Brevo email error:', res.status, await res.text());
+    }
+  } catch (err) {
+    console.error('[contact] Brevo email fetch error:', err);
+  }
+}
 
 function isPlausibleEmail(email: string): boolean {
   // RFC-lightweight check: local@domain.tld pattern
@@ -92,6 +138,8 @@ export const POST: APIRoute = async ({ request }) => {
       headers: { Location: '/contact?error=1' },
     });
   }
+
+  await notifyByEmail(name, email, message, page);
 
   return new Response(null, {
     status: 303,

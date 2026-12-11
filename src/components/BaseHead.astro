@@ -65,10 +65,18 @@ const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
 <link rel="apple-touch-icon" href="/favicon.png" />
 
 <!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-MKD80GW8T9"></script>
+<!-- The tag only loads on the live site, so preview and Vercel deploy URLs
+     don't count as visits. gtag() is always defined so event calls stay safe. -->
 <script is:inline>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  var host = window.location.hostname;
+  if (host === 'www.beaconledger.com' || host === 'beaconledger.com') {
+    var ga = document.createElement('script');
+    ga.async = true;
+    ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-MKD80GW8T9';
+    document.head.appendChild(ga);
+  }
   gtag('js', new Date());
   // Cookieless mode — no consent banner required for Phase 1
   gtag('config', 'G-MKD80GW8T9', {
