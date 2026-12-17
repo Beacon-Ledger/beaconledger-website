@@ -59,7 +59,7 @@ Dividends are flexible, but there are rules:
 - **Paperwork.** Declare each dividend with a board minute and give each shareholder a dividend voucher.
 - **Dividends follow shares.** They are paid per share, so your share structure decides how they are split between shareholders.
 
-Once your dividends go over the £500 allowance, you need to tell HMRC about them, often through a Self Assessment tax return (your personal tax return) (see [Tax on dividends](https://www.gov.uk/tax-on-dividends) for the options).
+You need to tell HMRC about your dividends if they go over both your £500 dividend allowance and any Personal Allowance you have not used. For a director already taking a £12,570 salary, that usually means any dividends over £500. This is often done through a Self Assessment tax return (your personal tax return). [Tax on dividends](https://www.gov.uk/tax-on-dividends) on GOV.UK sets out the options.
 
 ## Look at the company's tax and your own tax together
 
