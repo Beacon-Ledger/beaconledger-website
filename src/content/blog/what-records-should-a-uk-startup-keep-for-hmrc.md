@@ -68,7 +68,11 @@ HMRC can fine a company **£3,000** for not keeping accounting records, and a di
 4. **Throwing records away too soon.** Keep most records for 6 years from the end of the financial year they relate to, and payroll records for 3 years from the end of the tax year.
 5. **Forgetting the company records.** Keep share certificates, board minutes and dividend paperwork together in one folder.
 
-> **From experience:** I worked with a business owner who waited too long to sort out their records. They did not have all their receipts, and the spreadsheets they kept over two years were incomplete. The business was also run through their personal account and personal credit card, so separating business from personal spending took time. Pulling the transactions together from their selling account was expensive, and work that should have taken about a week took us about three months longer. Keeping records as you go avoids that cost.
+> **From experience:** I worked with a business owner who waited too long to sort out their records. They did not have all their receipts, and the spreadsheets they kept over two years were incomplete. The business was also run through their personal account and personal credit card, so separating business from personal spending took time. Pulling the transactions together from their selling account was expensive, and work that should have taken about a week took us about three months longer.
+>
+> Another client we still work with runs business transactions through their personal account and is not good at keeping receipts. Every month, we have to export their transactions to a spreadsheet and ask them which are business and which are not.
+>
+> Keeping records as you go avoids that cost.
 
 We keep records in order for founders through our [bookkeeping service](/services/bookkeeping), so their records are ready whenever HMRC or Companies House asks. Want help setting it up? [Book a free 30-minute call](/contact) and we'll get you started.
 
