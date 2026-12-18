@@ -12,6 +12,7 @@ const PHONE = '07579 005639';
 const PHONE_HREF = 'tel:07579005639';
 const EMAIL = 'hello@beaconledger.com';
 import { BOOKING_URL } from '../lib/booking';
+import { GOOGLE_PROFILE_URL, GOOGLE_REVIEW_URL } from '../lib/google-profile';
 
 // Show error banner if redirected back from failed submission
 const url = new URL(Astro.request.url);
@@ -124,6 +125,16 @@ const faqs = [
             <p class="text-xs mt-4" style="color: #5C6478;">
               Based in Birmingham. Working with businesses in Birmingham and the surrounding areas.
             </p>
+            <div class="border-t mt-6 pt-6" style="border-color: #e5e7eb;">
+              <h3 class="font-bold text-sm mb-2" style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;">
+                Find us on Google
+              </h3>
+              <p class="text-sm" style="color: #5C6478;">
+                <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:opacity-80" style="color: #15213C;">View our Google profile</a>
+                <span aria-hidden="true"> · </span>
+                <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:opacity-80" style="color: #15213C;">Leave us a review</a>
+              </p>
+            </div>
           </div>
         </div>
 

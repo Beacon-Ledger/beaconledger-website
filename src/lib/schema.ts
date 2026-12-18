@@ -7,7 +7,11 @@
  *
  * Only facts already stated on the site belong here: no ratings, reviews,
  * street address or social profiles until they are real and on the site.
+ * The Google Business Profile is real and linked from the footer and contact
+ * page, so it is listed in sameAs.
  */
+
+import { GOOGLE_PROFILE_URL } from './google-profile';
 
 export const SITE = 'https://www.beaconledger.com';
 export const ORG_ID = `${SITE}/#organization`;
@@ -30,7 +34,7 @@ export const organization = {
   '@type': 'AccountingService',
   '@id': ORG_ID,
   name: 'Beacon & Ledger',
-  legalName: 'Beacon & Ledger Consulting Ltd',
+  legalName: 'Beacon & Ledger Accounting and Consulting Ltd',
   url: `${SITE}/`,
   logo: {
     '@type': 'ImageObject',
@@ -64,6 +68,7 @@ export const organization = {
     value: '16537737',
   },
   founder: founderRef,
+  sameAs: [GOOGLE_PROFILE_URL],
   hasCredential: [
     {
       '@type': 'EducationalOccupationalCredential',

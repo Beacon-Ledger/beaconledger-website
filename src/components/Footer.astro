@@ -7,6 +7,7 @@
 
 const PHONE = '07579 005639';
 const EMAIL = 'hello@beaconledger.com';
+import { GOOGLE_PROFILE_URL, GOOGLE_REVIEW_URL } from '../lib/google-profile';
 ---
 
 <footer class="bg-navy text-white" style="background-color: #15213C;">
@@ -64,7 +65,7 @@ const EMAIL = 'hello@beaconledger.com';
           Startup business advisor and Xero partner accountant. Your financial partner from day one.
         </p>
         <p class="text-white/50 text-xs leading-relaxed">
-          Beacon &amp; Ledger Consulting Ltd<br />
+          Beacon &amp; Ledger Accounting and Consulting Ltd<br />
           Registered in England &amp; Wales<br />
           Company No. 16537737
         </p>
@@ -119,6 +120,15 @@ const EMAIL = 'hello@beaconledger.com';
           <li class="text-white/50 text-xs">
             Based in Birmingham. Working with businesses in Birmingham and the surrounding areas.
           </li>
+          <li>
+            <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" class="hover:text-teal transition-colors underline">
+              Find us on Google
+            </a>
+            <span class="text-white/40" aria-hidden="true"> · </span>
+            <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer" class="hover:text-teal transition-colors underline">
+              Leave us a review
+            </a>
+          </li>
         </ul>
 
         <!-- Trust badges -->
@@ -136,7 +146,7 @@ const EMAIL = 'hello@beaconledger.com';
   <!-- Bottom bar -->
   <div class="border-t border-white/10">
     <div class="max-w-7xl mx-auto px-6 lg:px-12 py-5 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-white/40">
-      <p>© {new Date().getFullYear()} Beacon &amp; Ledger Consulting Ltd. All rights reserved.</p>
+      <p>© {new Date().getFullYear()} Beacon &amp; Ledger Accounting and Consulting Ltd. All rights reserved.</p>
       <p>
         Beacon &amp; Ledger is an AAT Licensed accounting practice and ACCA registered firm.
         Registered with the <a href="https://ico.org.uk/" target="_blank" rel="noopener noreferrer" class="hover:text-white/60 underline">ICO</a>: ZC007396

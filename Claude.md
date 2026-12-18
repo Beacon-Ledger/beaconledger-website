@@ -2,7 +2,7 @@
 
 ## What this project is
 
-The official marketing website for Beacon & Ledger Consulting Ltd — an Astro static site targeting startup founders who need a close business advisor and financial partner, not just an accountant.
+The official marketing website for Beacon & Ledger Accounting and Consulting Ltd — an Astro static site targeting startup founders who need a close business advisor and financial partner, not just an accountant.
 
 **Deploy target:** Vercel
 **Local dev:** `npm run dev` → http://localhost:4321
@@ -90,7 +90,7 @@ public/
 | **Framework** | Astro static — not Next.js, not React |
 | **Booking URL** | `https://calendar.app.google/Ui4W9MeLtBAJDM23A` (from `src/lib/booking.ts`) |
 | **Companies House** | 16537737 |
-| **Registered name** | Beacon & Ledger Consulting Ltd |
+| **Registered name** | Beacon & Ledger Accounting and Consulting Ltd |
 
 ---
 
