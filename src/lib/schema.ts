@@ -34,7 +34,7 @@ export const organization = {
   '@type': 'AccountingService',
   '@id': ORG_ID,
   name: 'Beacon & Ledger',
-  legalName: 'Beacon & Ledger Consulting Ltd',
+  legalName: 'Beacon & Ledger Accounting and Consulting Ltd',
   url: `${SITE}/`,
   logo: {
     '@type': 'ImageObject',
