@@ -1,6 +1,6 @@
 ---
 title: "What records should a UK startup keep for HMRC?"
-description: "The accounting, company and payroll records a UK limited company must keep, how long HMRC requires you to keep them, and a simple way to stay on top of them from day one."
+description: "The accounting, company and payroll records a UK limited company must keep, how long HMRC requires you to keep them, and the mistakes to avoid."
 answer: "A UK limited company must keep records of all money it receives and spends, what it owns and owes, its stock, and the goods it buys and sells, plus the receipts, invoices and bank statements behind them. HMRC requires these to be kept for 6 years from the end of the last company financial year they relate to, and payroll records for 3 years from the end of the tax year."
 pubDate: 2026-12-07
 reviewedDate: 2026-12-07
@@ -60,16 +60,15 @@ The general rule is **6 years from the end of the last company financial year th
 
 HMRC can fine a company **£3,000** for not keeping accounting records, and a director can be disqualified. Poor records also make your accounts slower and more expensive to prepare, and make it harder to answer HMRC's questions.
 
-## A simple system from day one
+## Mistakes to avoid
 
-1. **Open a separate business bank account,** so every company transaction is in one place.
-2. **Use cloud accounting software,** such as Xero, with a bank feed, so transactions arrive automatically.
-3. **Photograph receipts** when you get them and attach them to the transaction in your software.
-4. **Raise every sales invoice** from your software, so sales records build themselves.
-5. **Reconcile monthly,** which means checking your records match your bank statement, rather than once a year. A month of transactions takes minutes; a year takes days.
-6. **Keep company records together:** share certificates, board minutes and dividend vouchers in one shared folder.
+1. **Mixing business and personal money.** Use a separate business bank account, so every company transaction is in one place.
+2. **Losing receipts.** Take a photo when you get one and attach it to the transaction in your accounting software.
+3. **Leaving it all to year end.** Check your records against your bank statement every month. A month takes minutes; a year takes days.
+4. **Throwing records away too soon.** Keep most records for 6 years from the end of the financial year they relate to, and payroll records for 3 years from the end of the tax year.
+5. **Forgetting the company records.** Keep share certificates, board minutes and dividend paperwork together in one folder.
 
-We run this routine for founders through our [bookkeeping service](/services/bookkeeping), so their records are ready whenever HMRC or Companies House asks. Want help setting it up? [Book a free 30-minute call](/contact) and we'll get you started.
+We keep records in order for founders through our [bookkeeping service](/services/bookkeeping), so their records are ready whenever HMRC or Companies House asks. Want help setting it up? [Book a free 30-minute call](/contact) and we'll get you started.
 
 ## Sources
 
