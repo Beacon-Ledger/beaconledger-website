@@ -79,6 +79,11 @@
       "source": "/company-formation",
       "destination": "/services/for-startups",
       "permanent": true
+    },
+    {
+      "source": "/case-studies",
+      "destination": "/about",
+      "permanent": false
     }
   ]
 }

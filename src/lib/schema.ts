@@ -61,7 +61,6 @@ export const organization = {
       closes: '17:00',
     },
   ],
-  priceRange: '££',
   identifier: {
     '@type': 'PropertyValue',
     propertyID: 'Companies House company number',
