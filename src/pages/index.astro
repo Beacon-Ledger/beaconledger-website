@@ -22,18 +22,26 @@ const dateFmt = (d: Date) =>
 // Business schema (AccountingService) is emitted site-wide by BaseLayout from src/lib/schema.ts
 
 // Services preview data
-const featuredServices = [
+// "Who we help" doors: Femi's confirmed target clients, in priority order (19 Dec 2026).
+// Contractors and landlords link to /contact until their own pages exist.
+const whoWeHelp = [
   {
-    title: "For Startups",
-    description: "From incorporation to your first fundraise. We're the financial partner every startup founder needs. Xero setup, bookkeeping, VAT, payroll, and ongoing advisory in one package.",
+    title: "Startups and new businesses",
+    description: "Thinking of starting, just set up, or in your first couple of years of trading. We help you choose between sole trader and limited company, get registered, and keep your books simple. A good fit for trades like joiners and decorators, and service businesses.",
     href: "/services/for-startups",
-    featured: true,
+    cta: "See startup services",
   },
   {
-    title: "For Established Businesses",
-    description: "Already trading and ready to grow? We handle the financial complexity so you can focus on what you do best.",
-    href: "/services/for-established",
-    featured: true,
+    title: "Contractors and freelancers",
+    description: "IT contractors, consultants and freelance creatives. We look after your limited company accounts, tax returns, salary and dividends, and help you decide whether going limited makes sense.",
+    href: "/contact",
+    cta: "Talk to us",
+  },
+  {
+    title: "Landlords",
+    description: "Building a portfolio, or holding property in a limited company? We handle your property income, company accounts and tax, and help you get ready for Making Tax Digital.",
+    href: "/contact",
+    cta: "Talk to us",
   },
 ];
 
@@ -42,16 +50,10 @@ const services = [
   { title: "VAT Returns", description: "MTD-compliant VAT registration and quarterly returns filed accurately and on time.", href: "/services/vat-returns" },
   { title: "Payroll", description: "PAYE, payslips, RTI submissions, and pension auto-enrolment handled for you.", href: "/services/payroll" },
   { title: "Corporation Tax", description: "Annual accounts and CT600 filing for Ltd companies. No nasty surprises.", href: "/services/corporation-tax" },
-  { title: "Management Accounts", description: "Monthly financial insights that help you make better decisions and impress investors.", href: "/services/management-accounts" },
+  { title: "Management Accounts", description: "Monthly financial insights that help you make better decisions and see where your business is heading.", href: "/services/management-accounts" },
   { title: "Business Advisory", description: "Strategic financial guidance from an advisor who knows the startup journey.", href: "/services/business-advisory" },
 ];
 
-const growthServices = [
-  { title: "R&D Tax Relief", description: "Claim back the cost of innovation. We manage your R&D tax relief claim end to end, working with specialist advisers, so you recover cash to reinvest in growth, built to withstand HMRC scrutiny.", href: "/services/rd-tax-relief" },
-  { title: "SEIS/EIS & Fundraising", description: "Get investment-ready. From SEIS/EIS advance assurance to investor-ready numbers, we prepare you for your raise and coordinate the right specialists so it all joins up.", href: "/services/seis-eis-fundraising" },
-  { title: "Fractional CFO", description: "Board-level finance without the full-time hire. Management reporting, cash flow and runway, fundraising support and strategic guidance, on tap as you scale.", href: "/services/fractional-cfo" },
-  { title: "Cash Flow Forecasting", description: "Know your runway. Rolling cash flow forecasts that show how long your money lasts and what each decision really costs.", href: "/services/cash-flow-forecasting" },
-];
 
 ---
 
@@ -66,6 +68,44 @@ const growthServices = [
   <!-- 2. Trust bar — professional body credentials above the fold -->
   <TrustBar />
 
+  <!-- 2a. Who we help: the three client types, in priority order -->
+  <section class="py-16 lg:py-20 bg-white" aria-labelledby="who-we-help-heading">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <h2
+        id="who-we-help-heading"
+        class="text-2xl lg:text-3xl font-bold mb-3"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+      >
+        Who we help
+      </h2>
+      <p class="text-base mb-10 max-w-2xl" style="color: #5C6478;">
+        We work with three kinds of clients in Birmingham and the surrounding areas. Find yours below.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {whoWeHelp.map(c => (
+          <a
+            href={c.href}
+            class="group flex flex-col rounded-xl p-8 border-2 transition-all duration-200 hover:shadow-lg"
+            style="border-color: #53E9C5; background: white;"
+          >
+            <h3
+              class="text-xl font-bold mb-3"
+              style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+            >
+              {c.title}
+            </h3>
+            <p class="text-sm leading-relaxed mb-4 flex-1" style="color: #5C6478;">
+              {c.description}
+            </p>
+            <span class="text-sm font-semibold" style="color: #15213C;">
+              {c.cta} &rarr;
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- 2b. One partner band -->
   <section class="py-16 lg:py-20" style="background-color: #15213C;" aria-labelledby="one-partner-heading">
     <div class="max-w-7xl mx-auto px-6 lg:px-12">
@@ -78,7 +118,7 @@ const growthServices = [
           One partner. Your whole finance function.
         </h2>
         <p class="text-base leading-relaxed" style="color: rgba(255,255,255,0.75);">
-          You work directly with Femi, backed by trusted specialists where you need them, from day-to-day bookkeeping and VAT to R&amp;D, SEIS/EIS and your next raise. One relationship, everything joined up, so you can focus on building.
+          You work directly with Femi, backed by trusted specialists where you need them, from day-to-day bookkeeping and VAT to payroll, tax returns and year-end accounts. One relationship, everything joined up, so you can focus on building.
         </p>
       </div>
       <div class="flex flex-col sm:flex-row gap-4">
@@ -92,7 +132,7 @@ const growthServices = [
           class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold"
           style="background: rgba(83,233,197,0.12); border: 1px solid rgba(83,233,197,0.35); color: #53E9C5;"
         >
-          <span style="color: #53E9C5;">✓</span> Raise your round
+          <span style="color: #53E9C5;">✓</span> Stay on top of tax
         </div>
         <div
           class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold"
@@ -115,39 +155,14 @@ const growthServices = [
         What we do
       </h2>
       <p class="text-base mb-10 max-w-2xl" style="color: #5C6478;">
-        Whether you're pre-revenue or scaling fast, we've got the expertise and the tools to support your financial journey.
+        The everyday accounting and tax work that keeps your business, contracting company or property portfolio in good order.
       </p>
-
-      <!-- Client-type featured cards (NN-7) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-        {featuredServices.map(s => (
-          <ServiceCard title={s.title} description={s.description} href={s.href} featured={true} />
-        ))}
-      </div>
 
       <!-- Standard service cards -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {services.map(s => (
           <ServiceCard title={s.title} description={s.description} href={s.href} />
         ))}
-      </div>
-
-      <!-- Growth and fundraising services -->
-      <div class="mt-12">
-        <h3
-          class="text-lg font-bold mb-2"
-          style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
-        >
-          Growth and fundraising
-        </h3>
-        <p class="text-sm mb-6 max-w-2xl" style="color: #5C6478;">
-          From R&amp;D claims to your first raise, and the strategic finance layer that ties it all together.
-        </p>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {growthServices.map(s => (
-            <ServiceCard title={s.title} description={s.description} href={s.href} />
-          ))}
-        </div>
       </div>
     </div>
   </section>
