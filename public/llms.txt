@@ -14,7 +14,7 @@ Beacon & Ledger is an ACCA-qualified, AAT Licensed accounting practice and Xero 
 - **Payroll** — PAYE, payslips, RTI submissions, pension auto-enrolment. /services/payroll
 - **Corporation Tax** — Annual accounts and CT600 filing. /services/corporation-tax
 - **Management Accounts** — Monthly financial reporting and investor-ready insights. /services/management-accounts
-- **Business Advisory** — Strategic financial guidance for founders. /services/business-advisory
+- **Fractional CFO** — Management reporting, cash flow and fundraising support for growing startups. /services/fractional-cfo
 
 ## Key Pages
 
@@ -22,7 +22,6 @@ Beacon & Ledger is an ACCA-qualified, AAT Licensed accounting practice and Xero 
 - About Us: https://www.beaconledger.com/about
 - Services: https://www.beaconledger.com/services
 - News & Insights (Blog): https://www.beaconledger.com/news
-- Case Studies: https://www.beaconledger.com/case-studies
 - Contact: https://www.beaconledger.com/contact
 - Free Startup Finance Checklist: https://www.beaconledger.com/resources/startup-finance-checklist
 - Privacy Policy: https://www.beaconledger.com/privacy-policy
@@ -33,7 +32,7 @@ Beacon & Ledger is an ACCA-qualified, AAT Licensed accounting practice and Xero 
 - Phone: +44 7579 005639
 - Email: hello@beaconledger.com
 - WhatsApp: https://wa.me/447579005639
-- Book a free consultation: https://calendly.com/femi-dieni/1-to-1
+- Book a free consultation: https://calendar.app.google/Ui4W9MeLtBAJDM23A
 
 ## Credentials
 
