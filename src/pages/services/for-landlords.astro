@@ -1,0 +1,284 @@
+---
+/**
+ * Landlords — /services/for-landlords
+ * Target client type 3 (Femi, 19 Dec 2026): portfolio landlords (4+ properties in own
+ * name), property held in a limited company or thinking of moving, MTD readiness.
+ * Not 1-3 property landlords, holiday lets or CGT-on-sale as a focus.
+ * MTD thresholds checked against gov.uk, 20 Dec 2026.
+ */
+import { orgRef, AREA_SERVED } from '../../lib/schema';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BookingSection from '../../components/BookingSection.astro';
+import { BOOKING_URL } from '../../lib/booking';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Accounting for Landlords and Property Companies, Beacon & Ledger",
+  "description": "Accounting for portfolio landlords and property companies: rental income records, self assessment, property company accounts and corporation tax, and Making Tax Digital for Income Tax.",
+  "provider": orgRef,
+  "areaServed": AREA_SERVED,
+  "url": "https://www.beaconledger.com/services/for-landlords"
+};
+
+// Structure / Run / MTD
+const runServices = [
+  { name: "Bookkeeping", href: "/services/bookkeeping" },
+  { name: "Corporation Tax", href: "/services/corporation-tax" },
+];
+
+// FAQ — FAQPage schema
+const faqs = [
+  {
+    q: "Should I move my rental properties into a limited company?",
+    a: "It depends on your portfolio and plans. A company pays corporation tax on its profits and can deduct mortgage interest in full, which can help if you plan to reinvest. But moving properties you already own into a company can trigger Capital Gains Tax and Stamp Duty Land Tax, and taking money out of a company is taxed too. We'll look at the numbers for your portfolio before you decide.",
+  },
+  {
+    q: "Does Making Tax Digital apply to me?",
+    a: "Making Tax Digital for Income Tax applies to rental and self-employment income you receive personally. It started in April 2026 for people with qualifying income over £50,000, and the threshold falls to £30,000 from April 2027 and £20,000 from April 2028. It does not apply to property held in a limited company.",
+  },
+  {
+    q: "Can you look after both my personal and company properties?",
+    a: "Yes. If you own some properties in your own name and some through a company, we can handle your self assessment and the company's accounts together, so everything joins up.",
+  },
+  {
+    q: "How does pricing work?",
+    a: "We tailor quotes to each client. Book a free intro call and we'll give you a clear picture of what it costs.",
+  },
+];
+
+---
+
+<BaseLayout
+  title="Accountant for Landlords and Property Companies in Birmingham | Beacon & Ledger"
+  description="Accounting for portfolio landlords and property companies. Rental income, self assessment, property company accounts and Making Tax Digital. Xero Partner, ACCA-qualified. Based in Birmingham."
+  structuredData={structuredData}
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "Services", href: "/services" },
+    { name: "For Landlords", href: "/services/for-landlords" },
+  ]}
+>
+
+  <!-- Page hero -->
+  <section class="py-16 lg:py-24" style="background-color: #15213C;">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl">
+        <!-- Xero badge — NN-9 above fold -->
+        <span
+          class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border mb-6"
+          style="border-color: rgba(83,233,197,0.5); color: #53E9C5; background: rgba(83,233,197,0.08);"
+        >
+          ✓ Xero Certified Partner
+        </span>
+
+        <h1
+          class="text-4xl lg:text-5xl font-bold text-white mb-5"
+          style="font-family: 'Plus Jakarta Sans', sans-serif;"
+        >
+          Accounting for landlords and property companies
+        </h1>
+        <p class="text-lg text-white/75 leading-relaxed mb-8">
+                    For landlords with a growing portfolio, in your own name or through a limited company. We handle your property accounts and tax, and help you get ready for Making Tax Digital.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <button
+            onclick={`bookCall('${BOOKING_URL}'); return false;`}
+            class="inline-flex items-center justify-center font-semibold text-base px-7 py-3.5 rounded-lg transition-all duration-150 cursor-pointer"
+            style="background-color: #53E9C5; color: #15213C;"
+            type="button"
+          >
+            Book a free call
+          </button>
+          <a
+            href="/contact"
+            class="inline-flex items-center justify-center font-semibold text-base px-7 py-3.5 rounded-lg border-2 transition-all duration-150"
+            style="border-color: rgba(255,255,255,0.4); color: white;"
+          >
+            Get a quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Start / Run / Grow services -->
+  <section class="py-16 bg-white" aria-labelledby="landlord-services-heading">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+
+      <!-- Start -->
+      <div class="mb-12">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider" style="background: rgba(83,233,197,0.12); color: #15213C; border: 1px solid rgba(83,233,197,0.4);">Structure</span>
+          <h2
+            id="landlord-services-heading"
+            class="text-xl font-bold"
+            style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+          >
+            Own name or limited company?
+          </h2>
+        </div>
+        <p class="text-sm leading-relaxed mb-6 max-w-2xl" style="color: #5C6478;">
+          Holding property in a limited company suits some landlords and not others. We look at your portfolio, your plans and your tax position, and talk you through the options before you buy your next property or move existing ones.
+        </p>
+      </div>
+
+      <div class="border-t mb-12" style="border-color: #e5e7eb;"></div>
+
+      <!-- Run -->
+      <div class="mb-12">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider" style="background: rgba(83,233,197,0.12); color: #15213C; border: 1px solid rgba(83,233,197,0.4);">Run</span>
+          <h2
+            class="text-xl font-bold"
+            style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+          >
+            Your portfolio, handled
+          </h2>
+        </div>
+        <p class="text-sm leading-relaxed mb-6 max-w-2xl" style="color: #5C6478;">
+          Rental income and expenses recorded properly and your self assessment tax return. For property companies, annual accounts and corporation tax too. Accurate, on time, and off your plate.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          {runServices.map(s => (
+            <a
+              href={s.href}
+              class="inline-flex items-center text-sm font-semibold px-4 py-2 rounded-lg border transition-colors hover:border-teal/40"
+              style="border-color: #e5e7eb; color: #15213C;"
+            >
+              {s.name} →
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="border-t mb-12" style="border-color: #e5e7eb;"></div>
+
+      <!-- Grow -->
+      <div class="mb-10">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider" style="background: rgba(83,233,197,0.12); color: #15213C; border: 1px solid rgba(83,233,197,0.4);">MTD</span>
+          <h2
+            class="text-xl font-bold"
+            style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+          >
+            Ready for Making Tax Digital
+          </h2>
+        </div>
+        <p class="text-sm leading-relaxed mb-6 max-w-2xl" style="color: #5C6478;">
+          If your rental and self-employment income, before expenses, is over £50,000, Making Tax Digital for Income Tax already applies to you, and the threshold falls to £30,000 from April 2027. We set you up with compatible software and send your quarterly updates to HMRC.
+        </p>
+      </div>
+
+      <div class="border-t pt-8" style="border-color: #e5e7eb;">
+        <p class="text-sm font-semibold" style="color: #5C6478;">
+          One accountant for your whole portfolio. <a href="https://calendar.app.google/Ui4W9MeLtBAJDM23A" target="_blank" rel="noopener" class="underline" style="color: #15213C;">Book a free call.</a>
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Why B&L for landlords -->
+  <section class="py-16" style="background-color: #F4F5F7;" aria-labelledby="why-landlords-heading">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2
+            id="why-landlords-heading"
+            class="text-2xl font-bold mb-5"
+            style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+          >
+            Why landlords choose Beacon &amp; Ledger
+          </h2>
+          <div class="space-y-4">
+            {[
+              "We're a Xero Partner. We configure, run, and explain your Xero account from day one.",
+              "ACCA-qualified and AAT Licensed, so your property accounts and tax are in qualified hands.",
+              "We speak plain English. No jargon, and no surprises when your tax bill arrives.",
+              "Good for landlords with several properties in their own name, and landlords who own property through a limited company.",
+              "Based in Birmingham. Working with clients in Birmingham and the surrounding areas via Xero and Zoom.",
+            ].map(point => (
+              <div class="flex gap-3">
+                <span class="shrink-0 font-bold" style="color: #53E9C5;">✓</span>
+                <p class="text-sm leading-relaxed" style="color: #5C6478;">{point}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <!-- Xero partner callout -->
+        <div class="rounded-xl p-8 text-center" style="background-color: #15213C;">
+          {/* [PLACEHOLDER: replace with Xero Partner badge SVG] */}
+          <div class="text-4xl mb-4">🔷</div>
+          <p class="text-2xl font-bold text-white mb-2" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+            Xero Certified Partner
+          </p>
+          <p class="text-sm leading-relaxed" style="color: rgba(255,255,255,0.7);">
+            As a Xero Partner, we set up your Xero account correctly, run your bookkeeping inside it, and give you real-time financial visibility. You can see where you stand at any time, even from your phone.
+          </p>
+          {/* [PLACEHOLDER: swap placeholder icon for official Xero Partner badge SVG from Xero partner portal] */}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <BookingSection
+    heading="Talk to us about your portfolio"
+    subheading="Book a free 30-minute discovery call. We'll look at your properties and tell you exactly what you need."
+  />
+
+  <!-- FAQ -->
+  <section class="py-16 bg-white" aria-labelledby="faq-heading">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12">
+      <h2
+        id="faq-heading"
+        class="text-2xl font-bold mb-8"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+      >
+        Common questions
+      </h2>
+
+      <!-- FAQPage schema -->
+      <script type="application/ld+json" set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": faqs.map(f => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a }
+        }))
+      })} />
+
+      <div class="space-y-6">
+        {faqs.map(faq => (
+          <div class="border-b pb-6" style="border-color: #e5e7eb;">
+            <h3 class="font-semibold text-base mb-2" style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;">{faq.q}</h3>
+            <p class="text-sm leading-relaxed" style="color: #5C6478;">{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA banner -->
+  <section class="py-14" style="background-color: #53E9C5;">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12 text-center">
+      <h2 class="text-2xl font-bold mb-3" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">
+        Ready to hand over the paperwork?
+      </h2>
+      <p class="text-sm mb-6" style="color: rgba(21,33,60,0.7);">
+        Free 30-minute call. No obligation.
+      </p>
+      <button
+        onclick={`bookCall('${BOOKING_URL}'); return false;`}
+        class="inline-flex items-center font-semibold text-base px-8 py-3.5 rounded-lg transition-all duration-150 cursor-pointer"
+        style="background-color: #15213C; color: white;"
+        type="button"
+      >
+        Book a free call
+      </button>
+    </div>
+  </section>
+
+</BaseLayout>

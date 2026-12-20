@@ -32,6 +32,12 @@ const clientTypeServices = [
     featured: true,
   },
   {
+    title: "For Landlords →",
+    description: "Portfolio landlords and property companies. Rental income, self assessment, company accounts and Making Tax Digital.",
+    href: "/services/for-landlords",
+    featured: true,
+  },
+  {
     title: "For Established Businesses →",
     description: "Already trading and growing? We handle the financial complexity: management accounts, payroll teams, multi-entity structures. You focus on the business.",
     href: "/services/for-established",
@@ -123,7 +129,7 @@ const allServices = [
       >
         Find the right fit for your business
       </h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
         {clientTypeServices.map(s => (
           <ServiceCard title={s.title} description={s.description} href={s.href} featured={true} />
         ))}
