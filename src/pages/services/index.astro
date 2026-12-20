@@ -21,8 +21,14 @@ const structuredData = {
 const clientTypeServices = [
   {
     title: "For Startups →",
-    description: "From incorporation and Xero setup to your first fundraise. We're the financial partner every startup founder needs from day one.",
+    description: "Thinking of starting, just set up, or in your first couple of years? Structure, registration, Xero and bookkeeping, done properly from day one.",
     href: "/services/for-startups",
+    featured: true,
+  },
+  {
+    title: "For Contractors and Freelancers →",
+    description: "IT contractors, consultants and freelance creatives. Limited company accounts, salary and dividends, and your self assessment, all joined up.",
+    href: "/services/for-contractors",
     featured: true,
   },
   {
@@ -117,7 +123,7 @@ const allServices = [
       >
         Find the right fit for your business
       </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
         {clientTypeServices.map(s => (
           <ServiceCard title={s.title} description={s.description} href={s.href} featured={true} />
         ))}

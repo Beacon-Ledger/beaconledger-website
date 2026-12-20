@@ -1,0 +1,314 @@
+---
+/**
+ * Contractors and freelancers — /services/for-contractors
+ * Target client type 2 (Femi, 19 Dec 2026): IT/tech Ltd contractors, consultants,
+ * freelance creatives, freelancers deciding whether to go limited. Not CIS or IR35-led.
+ */
+import { orgRef, AREA_SERVED } from '../../lib/schema';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BookingSection from '../../components/BookingSection.astro';
+import { BOOKING_URL } from '../../lib/booking';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Accounting for Contractors and Freelancers, Beacon & Ledger",
+  "description": "Accounting for IT contractors, consultants and freelance creatives: limited company accounts, corporation tax, salary and dividends, director payroll, VAT and self assessment.",
+  "provider": orgRef,
+  "areaServed": AREA_SERVED,
+  "url": "https://www.beaconledger.com/services/for-contractors"
+};
+
+// Start / Run / Pay yourself
+const startLinks = [
+  { name: "Sole trader vs limited company", href: "/blog/sole-trader-vs-limited-company" },
+];
+
+const runServices = [
+  { name: "Bookkeeping", href: "/services/bookkeeping" },
+  { name: "VAT Returns", href: "/services/vat-returns" },
+  { name: "Corporation Tax", href: "/services/corporation-tax" },
+];
+
+const payServices = [
+  { name: "Payroll", href: "/services/payroll" },
+  { name: "Salary vs dividends explained", href: "/blog/how-to-pay-yourself-limited-company-salary-vs-dividends" },
+];
+
+// FAQ — FAQPage schema
+const faqs = [
+  {
+    q: "Should I set up a limited company as a contractor or freelancer?",
+    a: "It depends on how much you earn, who your clients are and how much admin you're happy with. A limited company keeps business and personal money separate and can be more tax-efficient as your income grows, but it comes with more paperwork. We'll compare both for your situation on a free call.",
+  },
+  {
+    q: "Can you help me pay myself tax-efficiently?",
+    a: "Yes. Many limited company directors pay themselves through a mix of salary and dividends. We'll work out a sensible mix for your income, run your director's payroll and keep the paperwork in order.",
+  },
+  {
+    q: "Do you do my personal tax return too?",
+    a: "Yes. We can complete your self assessment alongside your company accounts, so your personal and company tax join up.",
+  },
+  {
+    q: "How does pricing work?",
+    a: "We tailor quotes to each client. Book a free intro call and we'll give you a clear picture of what it costs.",
+  },
+];
+
+---
+
+<BaseLayout
+  title="Accountant for Contractors and Freelancers in Birmingham | Beacon & Ledger"
+  description="Accounting for IT contractors, consultants and freelance creatives. Limited company accounts, salary and dividends, VAT and self assessment. Xero Partner, ACCA-qualified. Based in Birmingham."
+  structuredData={structuredData}
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "Services", href: "/services" },
+    { name: "For Contractors and Freelancers", href: "/services/for-contractors" },
+  ]}
+>
+
+  <!-- Page hero -->
+  <section class="py-16 lg:py-24" style="background-color: #15213C;">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl">
+        <!-- Xero badge — NN-9 above fold -->
+        <span
+          class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border mb-6"
+          style="border-color: rgba(83,233,197,0.5); color: #53E9C5; background: rgba(83,233,197,0.08);"
+        >
+          ✓ Xero Certified Partner
+        </span>
+
+        <h1
+          class="text-4xl lg:text-5xl font-bold text-white mb-5"
+          style="font-family: 'Plus Jakarta Sans', sans-serif;"
+        >
+          Accounting for contractors and freelancers
+        </h1>
+        <p class="text-lg text-white/75 leading-relaxed mb-8">
+                    IT contractors, consultants and freelance creatives. We look after your limited company and your personal tax, so you can focus on your clients.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <button
+            onclick={`bookCall('${BOOKING_URL}'); return false;`}
+            class="inline-flex items-center justify-center font-semibold text-base px-7 py-3.5 rounded-lg transition-all duration-150 cursor-pointer"
+            style="background-color: #53E9C5; color: #15213C;"
+            type="button"
+          >
+            Book a free call
+          </button>
+          <a
+            href="/contact"
+            class="inline-flex items-center justify-center font-semibold text-base px-7 py-3.5 rounded-lg border-2 transition-all duration-150"
+            style="border-color: rgba(255,255,255,0.4); color: white;"
+          >
+            Get a quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Start / Run / Grow services -->
+  <section class="py-16 bg-white" aria-labelledby="contractor-services-heading">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+
+      <!-- Start -->
+      <div class="mb-12">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider" style="background: rgba(83,233,197,0.12); color: #15213C; border: 1px solid rgba(83,233,197,0.4);">Start</span>
+          <h2
+            id="contractor-services-heading"
+            class="text-xl font-bold"
+            style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+          >
+            Going limited
+          </h2>
+        </div>
+        <p class="text-sm leading-relaxed mb-6 max-w-2xl" style="color: #5C6478;">
+          Not sure whether to stay a sole trader or set up a limited company? We'll compare both for your situation. If going limited makes sense, we set up the company, register you with HMRC and get Xero running.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          {startLinks.map(s => (
+            <a
+              href={s.href}
+              class="inline-flex items-center text-sm font-semibold px-4 py-2 rounded-lg border transition-colors hover:border-teal/40"
+              style="border-color: #e5e7eb; color: #15213C;"
+            >
+              {s.name} →
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="border-t mb-12" style="border-color: #e5e7eb;"></div>
+
+      <!-- Run -->
+      <div class="mb-12">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider" style="background: rgba(83,233,197,0.12); color: #15213C; border: 1px solid rgba(83,233,197,0.4);">Run</span>
+          <h2
+            class="text-xl font-bold"
+            style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+          >
+            Your company, handled
+          </h2>
+        </div>
+        <p class="text-sm leading-relaxed mb-6 max-w-2xl" style="color: #5C6478;">
+          Annual accounts, corporation tax, VAT returns and your confirmation statement. Accurate, on time, and off your plate, so you can focus on your clients.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          {runServices.map(s => (
+            <a
+              href={s.href}
+              class="inline-flex items-center text-sm font-semibold px-4 py-2 rounded-lg border transition-colors hover:border-teal/40"
+              style="border-color: #e5e7eb; color: #15213C;"
+            >
+              {s.name} →
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="border-t mb-12" style="border-color: #e5e7eb;"></div>
+
+      <!-- Grow -->
+      <div class="mb-10">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider" style="background: rgba(83,233,197,0.12); color: #15213C; border: 1px solid rgba(83,233,197,0.4);">Pay</span>
+          <h2
+            class="text-xl font-bold"
+            style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+          >
+            Paying yourself
+          </h2>
+        </div>
+        <p class="text-sm leading-relaxed mb-6 max-w-2xl" style="color: #5C6478;">
+          We help you work out a sensible mix of salary and dividends, run your director's payroll, and complete your self assessment tax return.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          {payServices.map(s => (
+            <a
+              href={s.href}
+              class="inline-flex items-center text-sm font-semibold px-4 py-2 rounded-lg border transition-colors hover:border-teal/40"
+              style="border-color: #e5e7eb; color: #15213C;"
+            >
+              {s.name} →
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="border-t pt-8" style="border-color: #e5e7eb;">
+        <p class="text-sm font-semibold" style="color: #5C6478;">
+          One accountant for your company and your personal tax. <a href="https://calendar.app.google/Ui4W9MeLtBAJDM23A" target="_blank" rel="noopener" class="underline" style="color: #15213C;">Book a free call.</a>
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Why B&L for contractors -->
+  <section class="py-16" style="background-color: #F4F5F7;" aria-labelledby="why-contractors-heading">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2
+            id="why-contractors-heading"
+            class="text-2xl font-bold mb-5"
+            style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+          >
+            Why contractors and freelancers choose Beacon &amp; Ledger
+          </h2>
+          <div class="space-y-4">
+            {[
+              "We're a Xero Partner. We configure, run, and explain your Xero account from day one.",
+              "ACCA-qualified and AAT Licensed, so your company and personal tax are in qualified hands.",
+              "We speak plain English. No jargon, and no surprises when your tax bill arrives.",
+              "Good for IT contractors, consultants, interim managers and freelance creatives in design, marketing and media.",
+              "Based in Birmingham. Working with clients in Birmingham and the surrounding areas via Xero and Zoom.",
+            ].map(point => (
+              <div class="flex gap-3">
+                <span class="shrink-0 font-bold" style="color: #53E9C5;">✓</span>
+                <p class="text-sm leading-relaxed" style="color: #5C6478;">{point}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <!-- Xero partner callout -->
+        <div class="rounded-xl p-8 text-center" style="background-color: #15213C;">
+          {/* [PLACEHOLDER: replace with Xero Partner badge SVG] */}
+          <div class="text-4xl mb-4">🔷</div>
+          <p class="text-2xl font-bold text-white mb-2" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+            Xero Certified Partner
+          </p>
+          <p class="text-sm leading-relaxed" style="color: rgba(255,255,255,0.7);">
+            As a Xero Partner, we set up your Xero account correctly, run your bookkeeping inside it, and give you real-time financial visibility. You can see where you stand at any time, even from your phone.
+          </p>
+          {/* [PLACEHOLDER: swap placeholder icon for official Xero Partner badge SVG from Xero partner portal] */}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <BookingSection
+    heading="Talk to us about your contracting company"
+    subheading="Book a free 30-minute discovery call. We'll look at how you work and tell you exactly what you need."
+  />
+
+  <!-- FAQ -->
+  <section class="py-16 bg-white" aria-labelledby="faq-heading">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12">
+      <h2
+        id="faq-heading"
+        class="text-2xl font-bold mb-8"
+        style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;"
+      >
+        Common questions
+      </h2>
+
+      <!-- FAQPage schema -->
+      <script type="application/ld+json" set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": faqs.map(f => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a }
+        }))
+      })} />
+
+      <div class="space-y-6">
+        {faqs.map(faq => (
+          <div class="border-b pb-6" style="border-color: #e5e7eb;">
+            <h3 class="font-semibold text-base mb-2" style="color: #15213C; font-family: 'Plus Jakarta Sans', sans-serif;">{faq.q}</h3>
+            <p class="text-sm leading-relaxed" style="color: #5C6478;">{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA banner -->
+  <section class="py-14" style="background-color: #53E9C5;">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12 text-center">
+      <h2 class="text-2xl font-bold mb-3" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #15213C;">
+        Ready to hand over the paperwork?
+      </h2>
+      <p class="text-sm mb-6" style="color: rgba(21,33,60,0.7);">
+        Free 30-minute call. No obligation.
+      </p>
+      <button
+        onclick={`bookCall('${BOOKING_URL}'); return false;`}
+        class="inline-flex items-center font-semibold text-base px-8 py-3.5 rounded-lg transition-all duration-150 cursor-pointer"
+        style="background-color: #15213C; color: white;"
+        type="button"
+      >
+        Book a free call
+      </button>
+    </div>
+  </section>
+
+</BaseLayout>
