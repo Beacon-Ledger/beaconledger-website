@@ -8,7 +8,9 @@
  * Only facts already stated on the site belong here: no ratings, reviews,
  * street address or social profiles until they are real and on the site.
  * The Google Business Profile is real and linked from the footer and contact
- * page, so it is listed in sameAs.
+ * page, so it is listed in sameAs, with the Companies House record. These
+ * also tell search engines and AI assistants which "Beacon" business this is,
+ * since other firms use similar names and domains.
  */
 
 import { GOOGLE_PROFILE_URL } from './google-profile';
@@ -34,6 +36,7 @@ export const organization = {
   '@type': 'AccountingService',
   '@id': ORG_ID,
   name: 'Beacon & Ledger',
+  alternateName: ['Beacon & Ledger Accounting and Consulting', 'Beacon and Ledger'],
   legalName: 'Beacon & Ledger Accounting and Consulting Ltd',
   url: `${SITE}/`,
   logo: {
@@ -44,12 +47,13 @@ export const organization = {
   },
   image: `${SITE}/og-image.png`,
   description:
-    'Startup business advisor and Xero partner accountant. ACCA-qualified. AAT Licensed. We help founders establish, structure, and scale, from incorporation to fundraise.',
+    'Birmingham-based accountants and business advisors for startups and new businesses. Xero partner. ACCA-qualified. AAT Licensed. Website: beaconledger.com.',
   telephone: '+447579005639',
   email: 'hello@beaconledger.com',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Birmingham',
+    addressRegion: 'West Midlands',
     addressCountry: 'GB',
   },
   areaServed: AREA_SERVED,
@@ -67,7 +71,10 @@ export const organization = {
     value: '16537737',
   },
   founder: founderRef,
-  sameAs: [GOOGLE_PROFILE_URL],
+  sameAs: [
+    GOOGLE_PROFILE_URL,
+    'https://find-and-update.company-information.service.gov.uk/company/16537737',
+  ],
   hasCredential: [
     {
       '@type': 'EducationalOccupationalCredential',
