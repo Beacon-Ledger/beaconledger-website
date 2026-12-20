@@ -10,12 +10,14 @@
  * The Google Business Profile is real and linked from the footer and contact
  * page, so it is listed in sameAs, with the Companies House record. These
  * also tell search engines and AI assistants which "Beacon" business this is,
- * since other firms use similar names and domains.
+ * since other firms use similar names and domains. The LinkedIn company page
+ * is real (supplied by Femi, 20 Dec 2026) and linked from the footer.
  */
 
 import { GOOGLE_PROFILE_URL } from './google-profile';
 
 export const SITE = 'https://www.beaconledger.com';
+export const LINKEDIN_URL = 'https://www.linkedin.com/company/107739500';
 export const ORG_ID = `${SITE}/#organization`;
 export const WEBSITE_ID = `${SITE}/#website`;
 export const FOUNDER_ID = `${SITE}/about#femi-dieni`;
@@ -74,6 +76,7 @@ export const organization = {
   sameAs: [
     GOOGLE_PROFILE_URL,
     'https://find-and-update.company-information.service.gov.uk/company/16537737',
+    LINKEDIN_URL,
   ],
   hasCredential: [
     {
