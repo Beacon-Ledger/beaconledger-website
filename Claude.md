@@ -74,7 +74,7 @@ src/
     └── global.css
 public/
 └── images/
-    └── femi-dieni.jpg          # Real headshot
+    └── femi-dieni-full.jpg     # Real headshot (About page)
 ```
 
 ---
