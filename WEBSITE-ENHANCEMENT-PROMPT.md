@@ -30,7 +30,7 @@ The footer links to `/privacy-policy` but the page doesn't exist. Create `src/pa
 ### 1.2 Create Terms of Engagement page
 Footer links to `/terms` but page doesn't exist. Create `src/pages/terms.astro` with:
 - Standard UK accounting practice terms of engagement
-- Sections: scope of services, client responsibilities, fees and payment, confidentiality, data protection, limitation of liability, termination, complaints procedure, regulatory information (AAT, ACCA)
+- Sections: scope of services, client responsibilities, fees and payment, confidentiality, data protection, limitation of liability, termination, complaints procedure, regulatory information (AAT)
 - Same layout pattern
 
 ### 1.3 Wire up the contact form
@@ -225,7 +225,7 @@ Search for `[PLACEHOLDER` across the codebase and systematically address each on
 - GA4 ID → from GA4 dashboard
 - ICO number → from ICO certificate
 - Testimonials → collect 3 real testimonials from existing clients
-- Trust badges → download real AAT, ACCA, Xero SVGs
+- Trust badges → download real AAT, Xero SVGs
 
 ### 5.3 Performance audit
 Run Lighthouse on every page. Target:

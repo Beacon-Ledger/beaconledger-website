@@ -15,11 +15,10 @@ const structuredData = {
   "@id": FOUNDER_ID,
   "name": "Femi Dieni",
   "jobTitle": "Founder and Director, Beacon & Ledger Accounting and Consulting Ltd",
-  "description": "ACCA-qualified accountant and startup business advisor. Xero Partner. Founded Beacon & Ledger to give startup founders a genuine financial partner, not just a compliance service.",
+  "description": "AAT Licensed accountant and startup business advisor. Xero Partner. Founded Beacon & Ledger to give startup founders a genuine financial partner, not just a compliance service.",
   "url": "https://www.beaconledger.com/about",
   "worksFor": orgRef,
   "hasCredential": [
-    { "@type": "EducationalOccupationalCredential", "credentialCategory": "ACCA Qualified" },
     { "@type": "EducationalOccupationalCredential", "credentialCategory": "AAT Licensed" }
   ]
 };
@@ -29,11 +28,6 @@ const credentials = [
     name: "AAT Licensed",
     full: "Association of Accounting Technicians",
     explanation: "AAT licensed status means Beacon & Ledger is authorised to provide accountancy services. It's the accounting equivalent of a medical registration: we're regulated, insured, and accountable."
-  },
-  {
-    name: "ACCA Qualified",
-    full: "Association of Chartered Certified Accountants",
-    explanation: "Femi is ACCA-qualified, the globally recognised gold standard for professional accountants. This means rigorous technical training, ongoing CPD, and adherence to a strict professional code of conduct."
   },
   {
     name: "Xero Partner",
@@ -69,8 +63,8 @@ const principles = [
 ---
 
 <BaseLayout
-  title="About Beacon & Ledger | ACCA-Qualified Startup Accountants Birmingham"
-  description="Meet Femi Dieni, founder of Beacon & Ledger. ACCA-qualified, AAT Licensed, Xero Partner. We founded B&L to give startup founders the financial partner they actually need."
+  title="About Beacon & Ledger | AAT Licensed Startup Accountants Birmingham"
+  description="Meet Femi Dieni, founder of Beacon & Ledger. AAT Licensed, Xero Partner. We founded B&L to give startup founders the financial partner they actually need."
   structuredData={structuredData}
   breadcrumbs={[
     { name: "Home", href: "/" },
@@ -120,7 +114,7 @@ const principles = [
           >
             Femi Dieni
             <span class="block text-base font-semibold mt-1" style="color: #53E9C5;">
-              Founder &amp; Director, AAT Licensed | ACCA Qualified
+              Founder &amp; Director, AAT Licensed
             </span>
           </h2>
 
@@ -135,7 +129,7 @@ const principles = [
               No two clients look alike, because no two founders are on the same journey. Some are pre-revenue, figuring out the right structure before they launch. Some are scaling fast and need real-time visibility to make bold decisions. Some are preparing for their first fundraise. Every engagement we take on is built around you, not a package you're squeezed into.
             </p>
             <p>
-              I'm ACCA-qualified, AAT Licensed, and a certified Xero Partner. I'm based in Birmingham and work with founders in Birmingham and the surrounding areas. But credentials aren't the point. The point is that when you work with Beacon &amp; Ledger, you get a genuine business partner: someone who cares about your growth, not just your accounts.
+              I'm AAT Licensed and a certified Xero Partner. I'm based in Birmingham and work with founders in Birmingham and the surrounding areas. But credentials aren't the point. The point is that when you work with Beacon &amp; Ledger, you get a genuine business partner: someone who cares about your growth, not just your accounts.
             </p>
             <p class="font-medium" style="color: #15213C;">
               Femi Dieni<br />
@@ -157,7 +151,7 @@ const principles = [
       >
         Qualifications and registrations
       </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {credentials.map(cred => (
           <div class="rounded-xl p-6 border" style="border-color: #e5e7eb;">
             <div class="flex items-start gap-3 mb-3">
