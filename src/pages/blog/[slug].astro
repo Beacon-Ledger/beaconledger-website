@@ -27,7 +27,7 @@ const url = `${SITE}/blog/${post.id}`;
 const reviewed = data.reviewedDate ?? data.updatedDate;
 const modified = reviewed ?? data.pubDate;
 // Credentials as stated on /about. Only shown for Femi.
-const authorCredentials = data.author === 'Femi Dieni' ? 'ACCA Qualified, AAT Licensed' : '';
+const authorCredentials = data.author === 'Femi Dieni' ? 'AAT Licensed' : '';
 
 const dateFmt = (d: Date) =>
   d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });

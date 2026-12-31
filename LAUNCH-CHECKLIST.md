@@ -29,7 +29,7 @@ account** before go-live. Search the codebase for `PLACEHOLDER` to jump to each.
 
 ### Trust & social proof
 - [ ] **Real testimonials** (×3) — `index.astro`, `services/for-startups.astro`. Remove the placeholder warning notes.
-- [ ] **Trust badge SVGs** — AAT, ACCA, Xero Partner in `TrustBar.astro` (and the Xero callout in `for-startups.astro`).
+- [ ] **Trust badge SVGs** — AAT, Xero Partner in `TrustBar.astro` (and the Xero callout in `for-startups.astro`).
 - [ ] **Case studies** — `case-studies.astro` uses anonymised examples; replace with real, client-approved ones and remove the notice.
 - [ ] **Team photos / details** — `TeamMemberCard.astro`, `about.astro`.
 

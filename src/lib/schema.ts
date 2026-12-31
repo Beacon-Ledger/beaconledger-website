@@ -49,7 +49,7 @@ export const organization = {
   },
   image: `${SITE}/og-image.png`,
   description:
-    'Birmingham-based accountants and business advisors for startups and new businesses. Xero partner. ACCA-qualified. AAT Licensed. Website: beaconledger.com.',
+    'Birmingham-based accountants and business advisors for startups and new businesses. Xero partner. AAT Licensed. Website: beaconledger.com.',
   telephone: '+447579005639',
   email: 'hello@beaconledger.com',
   address: {

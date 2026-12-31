@@ -52,7 +52,7 @@ src/
 │   ├── Header.astro          # Sticky nav — always navy bg, phone number + CTA
 │   ├── Footer.astro          # Links, credentials, Companies House number
 │   ├── HeroSection.astro     # Homepage hero — H1 is locked (see Key Decisions)
-│   ├── TrustBar.astro        # AAT / ACCA / Xero / ICO / ACSP trust badges
+│   ├── TrustBar.astro        # AAT / Xero / ICO / ACSP trust badges
 │   ├── ServiceCard.astro     # Reusable service card component
 │   ├── TestimonialCard.astro
 │   ├── TeamMemberCard.astro
@@ -105,7 +105,6 @@ Search for `[PLACEHOLDER` anywhere in the codebase to find all outstanding items
 | GA4 Measurement ID | `BaseHead.astro` — `G-XXXXXXXXXX` | From Google Analytics dashboard |
 | ICO registration number | `Footer.astro` | From ICO registration certificate |
 | AAT logo SVG | `TrustBar.astro` | Download from AAT member portal |
-| ACCA logo SVG | `TrustBar.astro` | Download from ACCA member portal (logo@accaglobal.com) |
 | Xero Partner badge | `TrustBar.astro` | Download from Xero Partner Central |
 | 3 client testimonials | `index.astro`, `for-startups.astro` | Real name + company + 2-sentence quote |
 | Contact form endpoint | `contact.astro` | Wire to Formspree or similar form service |
